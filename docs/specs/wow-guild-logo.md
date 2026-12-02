@@ -1,4 +1,4 @@
-# Tool: logo della gilda per Azeroth Accord
+# Tool: Crea emblema gilda (Azeroth Accord)
 
 Specifica del tool `wow-guild-logo` del sito. Stato: **implementato** (2026-12-02).
 
@@ -50,12 +50,12 @@ Il codice contiene solo colori di pixel: niente che possa essere eseguito.
 
 ## 4. Pagina
 
-Il tool sta nella categoria **Gaming**, icona `shield`, slug `wow-guild-logo`.
+Il tool si chiama **Crea emblema gilda** (*Create guild emblem*), sta nella categoria **Gaming**, icona `shield`, slug `wow-guild-logo` (l'indirizzo non cambia con il nome).
 
 1. **Immagine**: zona in cui trascinare un file, clic o tastiera (Invio, Spazio) per sceglierlo, oppure incolla
    (Ctrl+V). PNG, JPG o WebP, al più 4096 px per lato. Messaggi chiari per un formato sbagliato, un'immagine illeggibile
    o troppo grande.
-2. **Adattamento**: *Whole image* (predefinito) o *Fill the shield*; zone trasparenti **nere** (predefinito) o
+2. **Adattamento**: *Whole image* (predefinito), *Fill the shield* o *Centered* (l'immagine intera in un riquadro al 72% dello scudo, alzato del 5% della sua altezza perché lo scudo si stringe in basso; è solo un modo di campionare, il formato del codice non cambia); zone trasparenti **nere** (predefinito) o
    **bianche**; cursore dei colori 2–32 (predefinito 32), con il numero accanto.
 3. **Anteprima**: lo scudo come lo disegna Accord, sulla pagina della gilda (300 px, con lucentezza e cornice metallica)
    e nelle liste (48 px, senza cornice), disegnato con gli stessi rettangoli (`placed`) che usa l'addon. Le immagini

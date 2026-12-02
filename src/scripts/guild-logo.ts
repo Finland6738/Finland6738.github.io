@@ -13,7 +13,7 @@ export type Grid = (RGB | null)[][];
 export type Cells = number[][];
 /** [x, y, w, h, index] */
 export type Rect = [number, number, number, number, number];
-export type Fit = 'contain' | 'cover';
+export type Fit = 'contain' | 'cover' | 'center';
 export type Background = 'black' | 'white';
 
 export interface Result {
@@ -36,6 +36,9 @@ const BOX_W = 86;
 const BOX_H = 116;
 const CELL_W = BOX_W / W;
 const CELL_H = BOX_H / H;
+/** 'center': the whole image in a smaller box (INNER of the shield's), lifted by LIFT of its height (the shield narrows at the bottom). */
+const INNER = 0.72;
+const LIFT = 0.05;
 const BACKGROUNDS: Record<Background, RGB> = { black: [0, 0, 0], white: [255, 255, 255] };
 /** Empty cells on each side of each row (the shield's shape). */
 export const INSET = [24, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2,
@@ -51,8 +54,10 @@ export const inside = (x: number, y: number) => INSET[y] <= x && x <= W - 1 - IN
 /** pixels: RGBA bytes (ImageData.data), iw x ih. */
 export function sample(pixels: ArrayLike<number>, iw: number, ih: number, fit: Fit, bg: Background): Grid {
   const [br, bgc, bb] = BACKGROUNDS[bg] ?? BACKGROUNDS.black;
-  const k = fit === 'contain' ? Math.min(BOX_W / iw, BOX_H / ih) : Math.max(BOX_W / iw, BOX_H / ih);
-  const ox = (BOX_W - iw * k) / 2, oy = (BOX_H - ih * k) / 2;
+  const k = fit === 'cover' ? Math.max(BOX_W / iw, BOX_H / ih)
+    : fit === 'center' ? Math.min(BOX_W * INNER / iw, BOX_H * INNER / ih)
+    : Math.min(BOX_W / iw, BOX_H / ih);
+  const ox = (BOX_W - iw * k) / 2, oy = (BOX_H - ih * k) / 2 - (fit === 'center' ? BOX_H * LIFT : 0);
   const n = SAMPLES * SAMPLES;
   const grid: Grid = [];
   for (let cy = 0; cy < H; cy++) {

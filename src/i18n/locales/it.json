@@ -286,7 +286,7 @@
       }
     },
     "wow-guild-logo": {
-      "name": "Logo della gilda di WoW",
+      "name": "Crea emblema gilda",
       "desc": "Trasforma un'immagine in un codice per il logo nello stemma della tua gilda, nell'addon Azeroth Accord per WoW Forever.",
       "image": "Immagine",
       "drop": "Trascina qui un'immagine, incollala o fai clic per scegliere un file",
@@ -295,6 +295,7 @@
       "fit": "Adattamento",
       "contain": "Immagine intera",
       "cover": "Riempi lo scudo",
+      "center": "Centrata",
       "background": "Zone trasparenti",
       "black": "Nere",
       "white": "Bianche",

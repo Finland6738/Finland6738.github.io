@@ -286,7 +286,7 @@
       }
     },
     "wow-guild-logo": {
-      "name": "Logo de hermandad de WoW",
+      "name": "Crear emblema de hermandad",
       "desc": "Convierte una imagen en un código de logo para el emblema de tu hermandad en el addon Azeroth Accord para WoW Forever.",
       "image": "Imagen",
       "drop": "Suelta una imagen aquí, pégala o haz clic para elegir un archivo",
@@ -295,6 +295,7 @@
       "fit": "Ajuste",
       "contain": "Imagen completa",
       "cover": "Llenar el escudo",
+      "center": "Centrada",
       "background": "Zonas transparentes",
       "black": "Negras",
       "white": "Blancas",

@@ -286,7 +286,7 @@
       }
     },
     "wow-guild-logo": {
-      "name": "魔兽世界公会徽标",
+      "name": "创建公会徽章",
       "desc": "把一张图片转换成徽标代码，用在 WoW Forever 插件 Azeroth Accord 的公会徽章里。",
       "image": "图片",
       "drop": "把图片拖到这里、粘贴，或点击选择文件",
@@ -295,6 +295,7 @@
       "fit": "适配",
       "contain": "完整图片",
       "cover": "填满盾牌",
+      "center": "居中",
       "background": "透明区域",
       "black": "黑色",
       "white": "白色",

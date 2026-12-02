@@ -286,7 +286,7 @@
       }
     },
     "wow-guild-logo": {
-      "name": "WoW-Gildenlogo",
+      "name": "Gildenwappen erstellen",
       "desc": "Verwandle ein Bild in einen Logo-Code für das Wappen deiner Gilde im Addon Azeroth Accord für WoW Forever.",
       "image": "Bild",
       "drop": "Bild hierher ziehen, einfügen oder klicken, um eine Datei zu wählen",
@@ -295,6 +295,7 @@
       "fit": "Anpassung",
       "contain": "Ganzes Bild",
       "cover": "Schild füllen",
+      "center": "Zentriert",
       "background": "Transparente Bereiche",
       "black": "Schwarz",
       "white": "Weiß",

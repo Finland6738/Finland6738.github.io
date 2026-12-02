@@ -286,7 +286,7 @@
       }
     },
     "wow-guild-logo": {
-      "name": "Logo de guilda do WoW",
+      "name": "Criar brasão da guilda",
       "desc": "Transforme uma imagem em um código de logo para o brasão da sua guilda no addon Azeroth Accord para WoW Forever.",
       "image": "Imagem",
       "drop": "Solte uma imagem aqui, cole-a ou clique para escolher um arquivo",
@@ -295,6 +295,7 @@
       "fit": "Ajuste",
       "contain": "Imagem inteira",
       "cover": "Preencher o escudo",
+      "center": "Centralizada",
       "background": "Áreas transparentes",
       "black": "Pretas",
       "white": "Brancas",

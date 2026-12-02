@@ -286,7 +286,7 @@
       }
     },
     "wow-guild-logo": {
-      "name": "WoW guild logo",
+      "name": "Create guild emblem",
       "desc": "Turn an image into a logo code for your guild's emblem in the Azeroth Accord addon for WoW Forever.",
       "image": "Image",
       "drop": "Drop an image here, paste it, or click to choose a file",
@@ -295,6 +295,7 @@
       "fit": "Fit",
       "contain": "Whole image",
       "cover": "Fill the shield",
+      "center": "Centered",
       "background": "Transparent areas",
       "black": "Black",
       "white": "White",

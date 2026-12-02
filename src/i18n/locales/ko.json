@@ -286,7 +286,7 @@
       }
     },
     "wow-guild-logo": {
-      "name": "WoW 길드 로고",
+      "name": "길드 문장 만들기",
       "desc": "이미지를 WoW Forever 애드온 Azeroth Accord의 길드 문장에 넣을 로고 코드로 바꿉니다.",
       "image": "이미지",
       "drop": "이미지를 여기에 끌어다 놓거나, 붙여넣거나, 클릭해서 파일을 고르세요",
@@ -295,6 +295,7 @@
       "fit": "맞춤",
       "contain": "이미지 전체",
       "cover": "방패 채우기",
+      "center": "가운데",
       "background": "투명한 영역",
       "black": "검은색",
       "white": "흰색",

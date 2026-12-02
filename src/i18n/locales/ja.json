@@ -286,7 +286,7 @@
       }
     },
     "wow-guild-logo": {
-      "name": "WoW ギルドロゴ",
+      "name": "ギルド紋章を作成",
       "desc": "画像を、WoW Forever 用アドオン Azeroth Accord のギルド紋章に入れるロゴコードに変換します。",
       "image": "画像",
       "drop": "ここに画像をドロップ、貼り付け、またはクリックしてファイルを選択",
@@ -295,6 +295,7 @@
       "fit": "合わせ方",
       "contain": "画像全体",
       "cover": "盾を埋める",
+      "center": "中央",
       "background": "透明な部分",
       "black": "黒",
       "white": "白",
