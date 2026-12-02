@@ -1,0 +1,412 @@
+{
+  "meta": {
+    "title": "Finland · 개발자, 게이머, 커뮤니티 빌더",
+    "description": "Finland의 작은 인터넷 공간: 월드 오브 워크래프트: Forever 애드온, Discord·게임·TRPG용 무료 도구, 제가 운영하는 커뮤니티, 그리고 Twitch 방송."
+  },
+  "nav": {
+    "home": "Finland 홈",
+    "main": "주 메뉴",
+    "about": "소개",
+    "projects": "프로젝트",
+    "gaming": "게임",
+    "community": "커뮤니티",
+    "stream": "방송",
+    "tools": "도구",
+    "live": "생방송",
+    "language": "언어",
+    "toDark": "다크 테마로 전환",
+    "toLight": "라이트 테마로 전환",
+    "motionScenic": "화려한 애니메이션",
+    "motionReduced": "시스템에서 움직임 줄이기를 요청해서 화려한 모드는 꺼진 상태로 유지됩니다.",
+    "motionOn": "화려한 모드 켜짐",
+    "motionOff": "균형 모드 켜짐",
+    "menu": "메뉴",
+    "close": "닫기",
+    "skip": "본문으로 건너뛰기"
+  },
+  "hero": {
+    "eyebrow": "개발자 · 게이머 · 커뮤니티 빌더",
+    "tagline": "일로도 취미로도 코드를 쓰고, 밤에는 길드와 레이드를 돌고, 그 사이에 Discord 커뮤니티를 만듭니다.",
+    "ctaTools": "도구 상자 열기",
+    "ctaCommunity": "{name} 참여하기",
+    "chipsLabel": "하는 일",
+    "chipDev": "소프트웨어 & 에이전트 엔지니어",
+    "chipGamer": "MMORPG, MOBA, RTS, FPS",
+    "chipCommunity": "Discord 창립자 겸 관리자",
+    "chipStream": "Twitch 방송",
+    "bearLabel": "북극곰이에요. 몇 번 눌러 보세요.",
+    "scroll": "스크롤"
+  },
+  "about": {
+    "kicker": "소개",
+    "title": "플레이어 원, 준비 완료",
+    "p1": "저는 이탈리아에 사는 소프트웨어 & 에이전트 엔지니어 Finland입니다. 낮에는 기업용 시스템을 만들고, 밤에는 제가 좋아하는 게임과 커뮤니티를 위한 것들을 만듭니다.",
+    "p2": "월드 오브 워크래프트: Forever 애드온, Discord 서버용 도구, TRPG 캠페인, 그리고 수많은 세계관 설정이 그것입니다. 요즘은 AI 에이전트와 함께 일하고 모델을 파인튜닝해서 더 빠르게 프로토타입을 만들고 있어요.",
+    "p3": "무엇보다 함께 만드는 걸 좋아합니다. 제 커뮤니티에 계신 분이라면, 이 사이트의 상당 부분은 당신을 위해 만들었어요.",
+    "sheetTitle": "캐릭터 시트",
+    "level": "60레벨",
+    "sheet": {
+      "class": "직업",
+      "classValue": "소프트웨어 & 에이전트 엔지니어",
+      "guild": "주 길드",
+      "guildValue": "Nebula",
+      "faction": "진영",
+      "factionValue": "호드",
+      "origin": "거주지",
+      "originValue": "이탈리아"
+    },
+    "statsTitle": "능력치",
+    "stats": {
+      "code": "코드",
+      "design": "게임 디자인",
+      "lore": "세계관과 서사",
+      "community": "커뮤니티",
+      "ai": "AI와 에이전트"
+    },
+    "questTitle": "퀘스트 일지",
+    "quests": {
+      "q1": "WoW: Forever 애드온 다듬기",
+      "q2": "이 사이트에 새 도구 추가하기",
+      "q3": "시간 날 때 Twitch 방송하기"
+    }
+  },
+  "projects": {
+    "kicker": "프로젝트",
+    "title": "Lua와 세계관으로 벼려낸 것들",
+    "intro": "여가 시간에 만드는 것들입니다. WoW: Forever 애드온은 P2P 방식이라 서버가 필요 없어요. 설치하고 바로 플레이하세요.",
+    "wowTitle": "월드 오브 워크래프트: Forever 애드온",
+    "otherTitle": "디자인, 세계관, AI",
+    "stars": "스타",
+    "updated": "업데이트: {date}",
+    "allRepos": "모든 저장소 보기",
+    "items": {
+      "accord": "더 풍부한 길드 창: 확장된 길드원 목록, 전문 기술과 제조법, 길드 은행 요청, 레이드·전리품 도구, 길드 찾기. 9개 언어 지원.",
+      "threatwarden": "위협 수준 모니터이자 전투 코치: 어그로를 끌기 전에 경고하고, 전투를 기록해 무슨 일이 있었는지 설명합니다.",
+      "prestige": "완료한 것에 보상하는 명성 등급, 배지, 순위표: 8개 분야 35개 등급.",
+      "guildFinder": "게임 내 길드 찾기: 언어, 활동량, 일정, 필요한 직업으로 길드를 찾고 클릭 한 번으로 지원하세요.",
+      "unspoken": "플레이하는 동안 말하지 못한 생각과 들려주지 않은 이야기에 생명을 불어넣는 서사 동반자.",
+      "dkp": "레이드용 크레딧 기반 전리품 시스템: 공정하고 검증 가능한 분배. 이탈리아 길드 Nebula를 위해 만들었습니다.",
+      "wowProposal": "커뮤니티 디자인 제안: 파티 중심의 60레벨 모험, 수평적 성장, 살아 있는 세계.",
+      "loreforge": "출판, 서사 개발, 연구 자료, 장기 문서화를 위한 지식 허브.",
+      "runeterra": "LLM이 관리하는 룬테라 세계관 지식 베이스로, 오리지널 소설 집필을 돕습니다."
+    }
+  },
+  "gaming": {
+    "kicker": "게임",
+    "title": "게임에서 저를 찾으려면",
+    "intro": "긴 MMORPG 레이드부터 빠른 MOBA 한 판까지, 이것저것 다 합니다. 접속해 있는 걸 보면 인사해 주세요.",
+    "filterLabel": "장르별 필터",
+    "all": "전체",
+    "genres": {
+      "mmorpg": "MMORPG",
+      "moba": "MOBA",
+      "rts": "RTS",
+      "survival": "생존",
+      "fps": "FPS"
+    },
+    "favorite": "주력 게임",
+    "fields": {
+      "faction": "진영",
+      "realm": "서버",
+      "role": "포지션",
+      "civ": "선호 문명",
+      "main": "주캐",
+      "playstyle": "주로 하는 것"
+    },
+    "values": {
+      "horde": "호드",
+      "normal": "일반",
+      "support": "서포터",
+      "huns": "훈족",
+      "killjoy": "킬조이",
+      "lucio": "루시우",
+      "albion": "안전 지역 PvE, 특히 던전",
+      "valheim": "건축: 기지, 연회장, 마을"
+    },
+    "moreSoon": "새 게임을 시작하면 여기에 계속 추가할게요."
+  },
+  "community": {
+    "kicker": "커뮤니티",
+    "title": "제가 운영하는 길드와 서버",
+    "intro": "Discord 커뮤니티를 만들고, 설계하고, 운영합니다. 하나 골라서 인사하러 오세요.",
+    "main": "주 커뮤니티",
+    "lang": {
+      "it": "이탈리아어",
+      "intl": "국제",
+      "multi": "누구나 환영"
+    },
+    "items": {
+      "nebula": "이탈리아 커뮤니티이자 제 주 커뮤니티: 길드 생활, 레이드, 이벤트, 그리고 좋은 사람들.",
+      "finland": "제 개인 허브: 애드온, 도구, 방송, 그리고 제가 만드는 모든 것의 소식.",
+      "sparkle": "예전부터 운영해 온 국제 커뮤니티로, 지금도 누구나 들를 수 있어요."
+    },
+    "rolesLabel": "제 역할",
+    "roles": {
+      "founder": "창립자",
+      "admin": "관리자",
+      "designer": "디자이너"
+    },
+    "members": { "one": "멤버 {n}명", "other": "멤버 {n}명" },
+    "online": "{n}명 접속 중",
+    "join": "{name} 참여하기"
+  },
+  "stream": {
+    "kicker": "방송",
+    "title": "가끔 Twitch에서 생방송",
+    "intro": "시간이 날 때 방송을 켭니다. 들러서 채팅으로 인사하고, 다음엔 뭘 할지 알려 주세요.",
+    "checking": "상태 확인 중…",
+    "live": "지금 생방송 중",
+    "offline": "지금은 오프라인",
+    "liveFor": "생방송 중, {time} 경과",
+    "follow": "Twitch에서 팔로우",
+    "loadPlayer": "Twitch 플레이어 불러오기",
+    "privacy": "플레이어는 클릭할 때만 불러옵니다. 그 전까지 Twitch는 방문 데이터를 받지 않아요.",
+    "playerTitle": "Finland의 Twitch 방송"
+  },
+  "tools": {
+    "pageTitle": "도구 상자",
+    "kicker": "도구 상자",
+    "title": "게이머와 개발자를 위한 무료 도구",
+    "intro": "저와 제 커뮤니티를 위해 만든 작은 유틸리티입니다. 브라우저에서 실행되므로, 입력한 내용은 기기 밖으로 나가지 않아요.",
+    "viewAll": "모든 도구 보기",
+    "search": "도구 검색",
+    "noResults": "일치하는 도구가 없어요. 다른 단어로 검색해 보세요.",
+    "open": "열기",
+    "moreSoon": "더 많은 도구가 준비 중입니다. 아이디어가 있나요? Discord로 알려 주세요.",
+    "privacy": "브라우저에서 로컬로 실행",
+    "back": "도구",
+    "breadcrumb": "현재 위치",
+    "related": "{category} 도구 더 보기",
+    "categories": {
+      "discord": { "name": "Discord", "desc": "타임스탬프, 컬러 텍스트, 관리자와 멤버를 위한 도우미." },
+      "gaming": { "name": "게임", "desc": "공정한 팀 나누기, 전리품 주사위, 빌드 오더 코치." },
+      "ttrpg": { "name": "TRPG와 D&D", "desc": "다음 세션을 위한 주사위, 우선권, 이름." },
+      "dev": { "name": "개발자", "desc": "JSON, 인코딩, 색상을 위한 일상 도우미." }
+    },
+    "common": {
+      "copy": "복사",
+      "copied": "클립보드에 복사했어요",
+      "clear": "지우기",
+      "input": "입력",
+      "output": "출력"
+    },
+    "discord-timestamp": {
+      "name": "Discord 타임스탬프",
+      "desc": "날짜를 각자 자기 시간대로 보이는 Discord 타임스탬프로 바꿉니다.",
+      "date": "날짜와 시간",
+      "now": "지금",
+      "formatsLabel": "타임스탬프 형식",
+      "formats": {
+        "t": "짧은 시간",
+        "T": "긴 시간",
+        "d": "짧은 날짜",
+        "D": "긴 날짜",
+        "f": "날짜와 시간",
+        "F": "전체 날짜와 시간",
+        "R": "상대 시간"
+      },
+      "tip": "코드를 Discord 메시지에 붙여 넣으세요. 멤버마다 자기 시간대와 언어로 보게 됩니다."
+    },
+    "discord-ansi": {
+      "name": "Discord 컬러 텍스트",
+      "desc": "ANSI 코드 블록으로 Discord에 색상, 굵게, 밑줄 텍스트를 씁니다.",
+      "editor": "텍스트",
+      "help": "텍스트 일부를 선택한 다음 색상이나 스타일을 고르세요.",
+      "sample": "Nebula에 오신 걸 환영해요! 오늘 밤 21:00 레이드.",
+      "fg": "글자 색",
+      "bg": "배경",
+      "colors": {
+        "gray": "회색", "red": "빨강", "green": "초록", "yellow": "노랑",
+        "blue": "파랑", "pink": "분홍", "cyan": "청록", "white": "흰색",
+        "darkBlue": "남색", "orange": "주황", "slate": "슬레이트", "grayBlue": "회청색",
+        "lightGray": "연회색", "indigo": "인디고", "silver": "은색", "cream": "크림색"
+      },
+      "bold": "굵게",
+      "underline": "밑줄",
+      "resetStyle": "스타일 제거",
+      "output": "Discord에 붙여 넣을 메시지"
+    },
+    "team-balancer": {
+      "name": "팀 밸런서",
+      "desc": "플레이어를 무작위로 또는 점수 기준으로 공정한 팀으로 나눕니다.",
+      "players": "플레이어",
+      "placeholder": "Thrall, 1800\nJaina, 1650\nSylvanas\n…",
+      "playersHelp": "한 줄에 한 명씩. 실력으로 나누려면 쉼표 뒤에 점수를 적으세요. 예: Thrall, 1800",
+      "teams": "팀 수",
+      "make": "팀 만들기",
+      "copyAll": "Discord용으로 복사",
+      "needPlayers": "플레이어를 두 명 이상 추가하세요.",
+      "team": "{n}팀",
+      "total": "합계"
+    },
+    "loot-roll": {
+      "name": "전리품 주사위",
+      "desc": "레이드 전리품을 위한 공정한 1–100 주사위. 결과를 채팅에 바로 붙여 넣을 수 있어요.",
+      "item": "아이템",
+      "itemPlaceholder": "전설의 검",
+      "players": "주사위 굴릴 사람",
+      "playersHelp": "한 줄에 이름 하나.",
+      "roll": "굴리기",
+      "copyResult": "Discord용으로 복사",
+      "needPlayers": "이름을 하나 이상 추가하세요.",
+      "winner": "당첨",
+      "fairness": "주사위는 브라우저의 암호학적 난수 생성기를 사용합니다. 1등 동점은 자동으로 다시 굴립니다."
+    },
+    "aoe2-coach": {
+      "name": "AoE2 빌드 오더 코치",
+      "desc": "마을 회관의 생산 타이밍에 맞춰 새 주민을 어디로 보낼지 알려 줍니다.",
+      "build": "빌드 오더",
+      "builds": {
+        "scouts": "정찰 기병, 주민 21명에서 봉건 시대",
+        "archers": "궁수, 주민 23명에서 봉건 시대"
+      },
+      "speed": "게임 속도",
+      "speedNormal": "보통 (1.7×)",
+      "speedSlow": "느림 (1.0×)",
+      "start": "시작",
+      "pause": "일시정지",
+      "skip": "다음 주민",
+      "reset": "초기화",
+      "sound": "주민마다 알림음",
+      "showAll": "전체 빌드 보기",
+      "villager": "주민 {n}",
+      "next": "다음",
+      "done": "빌드 완료. 행운을 빌어요!",
+      "note": "게임이 시작될 때 코치를 시작하세요. 주민 1~3명은 마을 회관과 함께 주어집니다. 학습용으로 단순화한 빌드이며 프로 수준의 타이밍은 아닙니다.",
+      "tasks": {
+        "sheep": "양",
+        "lumberCamp": "나무 (벌목 캠프 건설)",
+        "lureBoar": "멧돼지 유인",
+        "millBerries": "열매 옆에 방앗간 건설",
+        "berries": "열매",
+        "lureBoar2": "두 번째 멧돼지 유인 후 식량",
+        "lumberCamp2": "나무 (두 번째 벌목 캠프)",
+        "goldCamp": "금 (채광 캠프 건설)",
+        "feudal": "봉건 시대로 발전"
+      }
+    },
+    "dice-roller": {
+      "name": "주사위 굴리기",
+      "desc": "2d6+3, 4d6kh3, 이점 굴림 d20처럼 표준 표기법으로 어떤 주사위든 굴립니다.",
+      "quick": "빠른 굴림",
+      "notation": "주사위",
+      "notationHelp": "예: 1d20, 2d6+3, 4d6kh3 (높은 3개 유지), 2d20kl1",
+      "roll": "굴리기",
+      "d20mode": "d20 모드",
+      "advantage": "이점",
+      "disadvantage": "불리점",
+      "total": "합계",
+      "history": "기록",
+      "clear": "지우기",
+      "invalid": "올바르지 않은 굴림이에요. 2d6+3처럼 입력해 보세요."
+    },
+    "initiative-tracker": {
+      "name": "우선권 트래커",
+      "desc": "전투 중 턴 순서, 라운드, 생명력을 관리합니다.",
+      "nameLabel": "이름",
+      "init": "우선권",
+      "hp": "HP",
+      "add": "추가",
+      "needFields": "이름과 우선권 값을 입력하세요.",
+      "next": "다음 턴",
+      "clearAll": "모두 지우기",
+      "round": "{n}라운드",
+      "current": "현재 턴",
+      "empty": "파티와 몬스터를 추가해서 전투를 시작하세요.",
+      "amount": "수치",
+      "damage": "피해",
+      "heal": "치유",
+      "remove": "제거"
+    },
+    "fantasy-names": {
+      "name": "판타지 이름 생성기",
+      "desc": "캐릭터, NPC, 장소를 위한 몇 가지 고전 판타지 스타일의 이름.",
+      "style": "스타일",
+      "styles": {
+        "elf": "엘프",
+        "dwarf": "드워프",
+        "orc": "오크",
+        "human": "인간",
+        "place": "지명"
+      },
+      "generate": "생성",
+      "tip": "이름을 선택하면 복사됩니다."
+    },
+    "json-formatter": {
+      "name": "JSON 포매터",
+      "desc": "JSON을 정리, 압축, 정렬, 검증하고 오류 위치를 정확히 알려 줍니다.",
+      "format": "정리",
+      "minify": "압축",
+      "sortKeys": "키 정렬",
+      "indent": "들여쓰기",
+      "valid": "올바른 JSON",
+      "invalidAt": "잘못된 JSON: {line}행 {col}열을 확인하세요.",
+      "invalid": "잘못된 JSON입니다."
+    },
+    "encoder": {
+      "name": "인코더 & 디코더",
+      "desc": "Base64, URL, 16진수 인코딩. 유니코드와 이모지를 완벽 지원합니다.",
+      "mode": "형식",
+      "direction": "방향",
+      "encode": "인코딩",
+      "decode": "디코딩",
+      "swap": "바꾸기",
+      "error": "이 텍스트는 {format} 형식으로 디코딩할 수 없어요."
+    },
+    "color-converter": {
+      "name": "색상 변환기",
+      "desc": "HEX, RGB, HSL을 변환하고, Discord 임베드용 10진수 값을 얻고, 대비를 확인합니다.",
+      "color": "색상",
+      "picker": "선택",
+      "discordInt": "Discord 임베드 (10진수)",
+      "contrastWhite": "흰색 글자와의 대비",
+      "contrastBlack": "검은색 글자와의 대비",
+      "pass": "AA 통과",
+      "fail": "AA 미통과",
+      "invalid": "#00E1FF, rgb(0, 225, 255), hsl(187, 100%, 50%) 같은 형식을 사용하세요."
+    }
+  },
+  "contact": {
+    "kicker": "연락처",
+    "title": "저를 찾을 수 있는 곳",
+    "intro": "가장 빠른 연락 방법은 Discord예요. 메시지를 보내거나 제 서버에 들어오세요. Twitch와 GitHub에서도 만날 수 있어요.",
+    "discordUser": "Discord 사용자명",
+    "copyUser": "복사",
+    "joinServer": "Finland 서버 참여하기",
+    "visitors": "다녀간 모험가"
+  },
+  "footer": {
+    "madeWith": "Astro, 과한 커피, 그리고 북극곰 한 마리로 만들었습니다.",
+    "links": "다른 곳",
+    "source": "소스 코드",
+    "terminalHint": "쉿: {key}를 누르면 터미널이 열려요",
+    "backToTop": "맨 위로"
+  },
+  "common": {
+    "copied": "클립보드에 복사했어요"
+  },
+  "egg": {
+    "roar": "크아앙! 곰을 찾았어요.",
+    "snow": "눈이 내려요"
+  },
+  "terminal": {
+    "title": "finland@nebula: 터미널",
+    "placeholder": "help를 입력하고 Enter",
+    "welcome": "어서 오세요, 모험가님. help를 입력하면 할 수 있는 걸 볼 수 있어요.",
+    "help": "help             이 목록\nwhoami           Finland는 누구인가\nls / cd <이름>   섹션 목록과 이동\nroll <주사위>    주사위 굴리기, 예: roll 2d6+3\ntheme dark|light 테마 전환\nmotion scenic|balanced\nlang <코드>      en it de es fr pt zh ko ja\ndiscord twitch github\nroar · snow · gg · date · clear · exit",
+    "whoami": "Finland: 소프트웨어 & 에이전트 엔지니어, 호드 유저, Discord 창립자, 가끔 방송하는 사람. 이탈리아 거주.",
+    "noSection": "{name}라는 섹션은 없어요. ls를 입력해 보세요.",
+    "rollUsage": "사용법: roll 2d6+3",
+    "done": "완료: {v}",
+    "snowOn": "눈이 내리고 있어요. 멈추려면 snow를 다시 입력하세요.",
+    "snowOff": "눈이 그쳤어요.",
+    "sudo": "좋은 시도였어요. sudo는 길드장만 쓸 수 있어요.",
+    "bye": "아제로스에서 만나요. o7",
+    "unknown": "명령어를 찾을 수 없어요: {cmd}. help를 입력하세요."
+  },
+  "notFound": {
+    "title": "전장의 안개 속에서 길을 잃었어요",
+    "text": "이 페이지는 존재하지 않거나 자리를 비웠어요.",
+    "home": "기지로 돌아가기"
+  }
+}

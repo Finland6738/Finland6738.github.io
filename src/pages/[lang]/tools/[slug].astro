@@ -1,0 +1,88 @@
+---
+import Base from '../../../layouts/Base.astro';
+import '../../../styles/tools.css';
+import Icon from '../../../components/Icon.astro';
+import { useTranslations, localePath } from '../../../i18n';
+import { LOCALES, type Locale } from '../../../i18n/config';
+import { tools, categories } from '../../../tools/registry';
+import { toolComponents } from '../../../tools/components';
+
+export function getStaticPaths() {
+  return LOCALES.flatMap((lang) => tools.map((tool) => ({ params: { lang, slug: tool.slug } })));
+}
+
+const lang = Astro.params.lang as Locale;
+const slug = Astro.params.slug as string;
+const t = useTranslations(lang);
+const tool = tools.find((x) => x.slug === slug)!;
+const category = categories.find((c) => c.id === tool.category)!;
+const related = tools.filter((x) => x.category === tool.category && x.slug !== slug);
+const Tool = toolComponents[slug];
+const strings = { ...t.tree('tools.common'), ...t.tree(`tools.${slug}`) };
+---
+<Base lang={lang} title={t(`tools.${slug}.name`)} description={t(`tools.${slug}.desc`)}>
+  <article class="section tool-page" aria-labelledby="tool-title">
+    <div class="container">
+      <nav class="crumbs meta" aria-label={t('tools.breadcrumb')}>
+        <ol>
+          <li><a href={localePath(lang, '/tools/')}>{t('tools.back')}</a></li>
+          <li><a href={`${localePath(lang, '/tools/')}#${category.id}`}>{t(`tools.categories.${category.id}.name`)}</a></li>
+          <li aria-current="page">{t(`tools.${slug}.name`)}</li>
+        </ol>
+      </nav>
+
+      <header class="tool-head">
+        <span class="card-icon big"><Icon name={tool.icon} /></span>
+        <div>
+          <h1 id="tool-title">{t(`tools.${slug}.name`)}</h1>
+          <p class="section-intro">{t(`tools.${slug}.desc`)}</p>
+        </div>
+      </header>
+      <p class="chip local"><Icon name="shield" />{t('tools.privacy')}</p>
+
+      <div class="card tool-body">
+        <Tool lang={lang} strings={strings} />
+      </div>
+
+      {related.length > 0 && (
+        <section class="related" aria-labelledby="related-title">
+          <h2 id="related-title" class="related-title">{t('tools.related', { category: t(`tools.categories.${category.id}.name`) })}</h2>
+          <ul class="grid grid-3" role="list">
+            {related.map((r) => (
+              <li class="card interactive rel" data-tilt>
+                <span class="card-icon"><Icon name={r.icon} /></span>
+                <div>
+                  <h3><a class="stretched" href={localePath(lang, `/tools/${r.slug}/`)}>{t(`tools.${r.slug}.name`)}</a></h3>
+                  <p>{t(`tools.${r.slug}.desc`)}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+    </div>
+  </article>
+</Base>
+
+<style>
+  .tool-page { padding-top: 2.5rem; }
+  .crumbs ol { display: flex; flex-wrap: wrap; gap: 0.4rem; list-style: none; padding: 0; margin: 0 0 2rem; }
+  .crumbs li + li::before { content: '/'; margin-right: 0.4rem; color: var(--text-3); }
+  .crumbs a { color: var(--text-2); }
+  .crumbs [aria-current] { color: var(--text); }
+  .tool-head { display: flex; gap: 1.25rem; align-items: flex-start; margin-bottom: 1rem; }
+  .tool-head h1 { font-size: clamp(1.9rem, 4.5vw, 2.8rem); margin-bottom: 0.5rem; }
+  .card-icon.big { width: 64px; height: 64px; border-radius: 18px; font-size: 1.6rem; }
+  .local { margin-bottom: 1.75rem; }
+  .tool-body { padding: clamp(1rem, 3.5vw, 2.25rem); }
+  .related { margin-top: 4rem; }
+  .related-title { font-size: 1.3rem; margin-bottom: 1.25rem; }
+  .related ul { list-style: none; padding: 0; margin: 0; }
+  .rel { display: flex; gap: 1rem; align-items: flex-start; }
+  .rel h3 { font-size: 1.05rem; margin-bottom: 0.3rem; }
+  .rel h3 a { color: var(--text); text-decoration: none; }
+  .rel p { color: var(--text-2); font-size: 0.95rem; }
+  .rel:has(a:focus-visible) { box-shadow: var(--focus); }
+  .rel :global(a:focus-visible) { box-shadow: none; }
+  @media (max-width: 560px) { .tool-head { flex-direction: column; } }
+</style>

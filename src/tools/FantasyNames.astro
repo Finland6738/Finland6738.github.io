@@ -1,0 +1,102 @@
+---
+import Icon from '../components/Icon.astro';
+interface Props { lang: string; strings: Record<string, any> }
+const { strings: s } = Astro.props;
+const styles = ['elf', 'dwarf', 'orc', 'human', 'place'];
+---
+<div class="tool" data-tool="fantasy-names" data-i18n={JSON.stringify(s)}>
+  <fieldset class="segmented" aria-label={s.style}>
+    <legend class="sr-only">{s.style}</legend>
+    {styles.map((st, i) => (
+      <label><input type="radio" name="fn-style" value={st} checked={i === 0} />{s.styles[st]}</label>
+    ))}
+  </fieldset>
+  <div class="tool-actions">
+    <button class="btn btn-primary" type="button" data-gen><Icon name="auto_awesome" />{s.generate}</button>
+  </div>
+  <ul class="names" data-out aria-live="polite"></ul>
+  <p class="hint">{s.tip}</p>
+</div>
+
+<style>
+  .names { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: 0.5rem; }
+  .names button {
+    width: 100%;
+    min-height: 52px;
+    padding: 0.6rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--bg-2);
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.05rem;
+    text-align: left;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    animation: name-in 400ms var(--ease-out) both;
+  }
+  .names button:hover { border-color: var(--accent); color: var(--accent); }
+  @keyframes name-in { from { opacity: 0; transform: translateY(8px); } }
+</style>
+
+<script>
+  import { copy, randInt } from '../scripts/util';
+  const pick = <T,>(a: T[]) => a[randInt(0, a.length - 1)];
+  const cap = (w: string) => w.charAt(0).toUpperCase() + w.slice(1);
+  const T: Record<string, () => string> = {
+    elf: () => {
+      const a = ['ae', 'ela', 'syl', 'thal', 'lia', 'fin', 'gal', 'ilu', 'nae', 'ser', 'vae', 'eri', 'cel', 'lor', 'mir'];
+      const b = ['ri', 'an', 'el', 'is', 'wen', 'ith', 'ae', 'nor', 'la', 'thas', 'ion', 'riel', 'dir', 'wyn'];
+      return cap(pick(a) + pick(b) + (randInt(0, 2) ? '' : pick(['a', 'iel', 'or', 'ra'])));
+    },
+    dwarf: () => {
+      const a = ['bal', 'dur', 'thor', 'grim', 'brom', 'dol', 'kaz', 'mor', 'thrain', 'bor', 'gund', 'har'];
+      const b = ['in', 'ek', 'rik', 'dal', 'grum', 'nar', 'ok', 'bur', 'gar', 'li', 'din'];
+      const clan = ['Ironbeard', 'Stonehelm', 'Deepforge', 'Ambershield', 'Coalhammer', 'Frostdelve', 'Goldvein'];
+      return `${cap(pick(a) + pick(b))} ${pick(clan)}`;
+    },
+    orc: () => {
+      const a = ['gro', 'thra', 'zug', 'mok', 'gar', 'ruk', 'dur', 'kra', 'naz', 'ug', 'bol', 'shak'];
+      const b = ['mash', 'gul', 'thak', 'nak', 'rok', 'osh', 'grim', 'zag', 'kul', 'gor'];
+      const epi = ['Skullsplitter', 'Bloodfang', 'the Unbroken', 'Ashtusk', 'Ironhide', 'Stormcaller'];
+      return `${cap(pick(a) + pick(b))}${randInt(0, 1) ? ' ' + pick(epi) : ''}`;
+    },
+    human: () => {
+      const first = ['Aldric', 'Mara', 'Edwin', 'Liora', 'Cedric', 'Isolde', 'Rowan', 'Elena', 'Gareth', 'Selene', 'Tobias', 'Wren', 'Aurelio', 'Nadia'];
+      const last = ['Ashford', 'Blackwood', 'Marlowe', 'Vance', 'Holloway', 'Thorne', 'Wyndham', 'Rivers', 'Calloway', 'Dunmore'];
+      return `${pick(first)} ${pick(last)}`;
+    },
+    place: () => {
+      const a = ['Frost', 'Shadow', 'Storm', 'Raven', 'Silver', 'Ember', 'Mist', 'Thorn', 'Wolf', 'Star', 'Iron', 'Moon'];
+      const b = ['hollow', 'reach', 'vale', 'keep', 'watch', 'fall', 'spire', 'moor', 'haven', 'crest', 'gate', 'mere'];
+      return pick(a) + pick(b);
+    },
+  };
+
+  document.querySelectorAll<HTMLElement>('[data-tool="fantasy-names"]').forEach((root) => {
+    const s = JSON.parse(root.dataset.i18n!);
+    const out = root.querySelector<HTMLElement>('[data-out]')!;
+    const gen = () => {
+      const style = root.querySelector<HTMLInputElement>('input[name="fn-style"]:checked')!.value;
+      const names = new Set<string>();
+      let guard = 0;
+      while (names.size < 12 && guard++ < 200) names.add(T[style]());
+      out.replaceChildren(...[...names].map((n, i) => {
+        const li = document.createElement('li');
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.style.animationDelay = `${i * 30}ms`;
+        b.textContent = n;
+        b.title = s.copy;
+        b.setAttribute('aria-label', `${s.copy}: ${n}`);
+        b.onclick = () => copy(n, s.copied);
+        li.append(b);
+        return li;
+      }));
+    };
+    root.querySelector('[data-gen]')!.addEventListener('click', gen);
+    root.querySelectorAll('input[name="fn-style"]').forEach((r) => r.addEventListener('change', gen));
+    gen();
+  });
+</script>

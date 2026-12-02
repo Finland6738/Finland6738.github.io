@@ -1,0 +1,68 @@
+---
+import { Image } from 'astro:assets';
+import bear from '../../assets/brand/bear.png';
+import Icon from '../Icon.astro';
+import BrandIcon from '../BrandIcon.astro';
+import type { Locale } from '../../i18n/config';
+import { useTranslations } from '../../i18n';
+import { site } from '../../data/site';
+
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+<section id="stream" class="section stream" aria-labelledby="stream-title">
+  <div class="container stream-grid">
+    <div class="stream-copy" data-reveal>
+      <p class="kicker">{t('stream.kicker')}</p>
+      <h2 id="stream-title" class="section-title">{t('stream.title')}</h2>
+      <p class="section-intro">{t('stream.intro')}</p>
+      <p class="status" data-stream-status aria-live="polite">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span data-stream-text>{t('stream.checking')}</span>
+      </p>
+      <a class="btn" href={`https://www.twitch.tv/${site.twitch}`} target="_blank" rel="noopener">
+        <BrandIcon name="twitch" size={18} />{t('stream.follow')}<Icon name="arrow_outward" />
+      </a>
+    </div>
+
+    <div class="player card" data-reveal style="--i:1" data-twitch-player data-channel={site.twitch} data-title={t('stream.playerTitle')}>
+      <div class="facade">
+        <Image src={bear} alt="" width={140} height={140} class="facade-bear" />
+        <p class="facade-name mono">twitch.tv/{site.twitch}</p>
+        <button class="btn btn-primary" type="button" data-load-player><Icon name="play_arrow" filled />{t('stream.loadPlayer')}</button>
+        <p class="hint facade-note">{t('stream.privacy')}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .stream-grid { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(2rem, 5vw, 4rem); align-items: center; }
+  .stream-copy { display: grid; gap: 1rem; justify-items: start; }
+  .status { display: inline-flex; align-items: center; gap: 0.6rem; font-family: var(--font-mono); font-size: 0.95rem; color: var(--text-2); }
+  .status-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--text-3); }
+  :global([data-stream-status].is-live) .status-dot { background: #ff4d6d; animation: pulse 1.8s infinite; }
+  :global([data-stream-status].is-live) { color: var(--text); }
+  .player { padding: 0; overflow: hidden; aspect-ratio: 16 / 9; }
+  .player :global(iframe) { width: 100%; height: 100%; border: 0; display: block; }
+  .facade {
+    height: 100%;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 0.75rem;
+    padding: 1.5rem;
+    text-align: center;
+    background:
+      radial-gradient(circle at 50% 35%, color-mix(in oklab, #9146ff 30%, transparent), transparent 60%),
+      linear-gradient(160deg, var(--surface-2), var(--surface));
+  }
+  .facade-bear { width: clamp(72px, 14vw, 120px); height: auto; filter: drop-shadow(0 10px 30px rgb(145 70 255 / 0.4)); }
+  .facade-name { color: var(--text-2); font-size: 0.9rem; }
+  .facade-note { max-width: 42ch; }
+  @media (max-width: 900px) {
+    .stream-grid { grid-template-columns: 1fr; }
+    .player { aspect-ratio: auto; min-height: 320px; }
+  }
+</style>

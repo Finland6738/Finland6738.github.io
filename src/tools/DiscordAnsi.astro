@@ -1,0 +1,162 @@
+---
+import Icon from '../components/Icon.astro';
+interface Props { lang: string; strings: Record<string, any> }
+const { strings: s } = Astro.props;
+const fg = [
+  ['30', '#4f545c', 'gray'], ['31', '#dc322f', 'red'], ['32', '#859900', 'green'], ['33', '#b58900', 'yellow'],
+  ['34', '#268bd2', 'blue'], ['35', '#d33682', 'pink'], ['36', '#2aa198', 'cyan'], ['37', '#ffffff', 'white'],
+];
+const bg = [
+  ['40', '#002b36', 'darkBlue'], ['41', '#cb4b16', 'orange'], ['42', '#586e75', 'slate'], ['43', '#657b83', 'grayBlue'],
+  ['44', '#839496', 'lightGray'], ['45', '#6c71c4', 'indigo'], ['46', '#93a1a1', 'silver'], ['47', '#fdf6e3', 'cream'],
+];
+---
+<div class="tool" data-tool="discord-ansi" data-i18n={JSON.stringify(s)}>
+  <div class="field">
+    <span class="label" id="ansi-label">{s.editor}</span>
+    <span class="hint" id="ansi-hint">{s.help}</span>
+    <div class="ansi-editor" contenteditable="true" role="textbox" aria-multiline="true" aria-labelledby="ansi-label" aria-describedby="ansi-hint" spellcheck="false" data-editor>{s.sample}</div>
+  </div>
+
+  <div class="palette">
+    <div>
+      <p class="label">{s.fg}</p>
+      <div class="swatches">
+        {fg.map(([code, hex, name]) => <button type="button" class="swatch" style={`--c:${hex}`} data-fg={code} aria-label={`${s.fg}: ${s.colors[name]}`} title={s.colors[name]}></button>)}
+      </div>
+    </div>
+    <div>
+      <p class="label">{s.bg}</p>
+      <div class="swatches">
+        {bg.map(([code, hex, name]) => <button type="button" class="swatch" style={`--c:${hex}`} data-bg={code} aria-label={`${s.bg}: ${s.colors[name]}`} title={s.colors[name]}></button>)}
+      </div>
+    </div>
+    <div class="tool-actions">
+      <button type="button" class="btn btn-sm" data-style="1"><strong>B</strong> {s.bold}</button>
+      <button type="button" class="btn btn-sm" data-style="4"><u>U</u> {s.underline}</button>
+      <button type="button" class="btn btn-sm" data-clear-style><Icon name="restart_alt" />{s.resetStyle}</button>
+    </div>
+  </div>
+
+  <div class="field">
+    <span class="label">{s.output}</span>
+    <pre class="out-box" data-out></pre>
+    <div class="tool-actions">
+      <button type="button" class="btn btn-primary" data-copy-out><Icon name="content_copy" />{s.copy}</button>
+    </div>
+  </div>
+</div>
+
+<style>
+  .ansi-editor {
+    min-height: 140px;
+    padding: 1rem;
+    border: 1px solid var(--border-strong);
+    border-radius: 12px;
+    background: #2f3136;
+    color: #b9bbbe;
+    font-family: var(--font-mono);
+    font-size: 0.95rem;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+  .ansi-editor:focus-visible { border-color: var(--accent); }
+  .palette { display: grid; gap: 1rem; }
+  .swatches { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.4rem; }
+  .swatch { width: 44px; height: 44px; border-radius: 10px; border: 2px solid var(--border-strong); background: var(--c); }
+  .swatch:hover { transform: translateY(-2px); border-color: var(--accent); }
+</style>
+
+<script>
+  import { copy } from '../scripts/util';
+  const FG: Record<string, string> = { 30: '#4f545c', 31: '#dc322f', 32: '#859900', 33: '#b58900', 34: '#268bd2', 35: '#d33682', 36: '#2aa198', 37: '#ffffff' };
+  const BG: Record<string, string> = { 40: '#002b36', 41: '#cb4b16', 42: '#586e75', 43: '#657b83', 44: '#839496', 45: '#6c71c4', 46: '#93a1a1', 47: '#fdf6e3' };
+
+  document.querySelectorAll<HTMLElement>('[data-tool="discord-ansi"]').forEach((root) => {
+    const s = JSON.parse(root.dataset.i18n!);
+    const editor = root.querySelector<HTMLElement>('[data-editor]')!;
+    const out = root.querySelector<HTMLElement>('[data-out]')!;
+    let saved: Range | null = null;
+
+    const insertText = (text: string) => {
+      const sel = getSelection();
+      if (!sel || !sel.rangeCount) return;
+      const r = sel.getRangeAt(0);
+      r.deleteContents();
+      const node = document.createTextNode(text);
+      r.insertNode(node);
+      r.setStartAfter(node);
+      r.collapse(true);
+      sel.removeAllRanges();
+      sel.addRange(r);
+      render();
+    };
+    editor.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); insertText('\n'); } });
+    editor.addEventListener('paste', (e) => { e.preventDefault(); insertText(e.clipboardData?.getData('text/plain') ?? ''); });
+    editor.addEventListener('input', render);
+    document.addEventListener('selectionchange', () => {
+      const sel = getSelection();
+      if (sel && sel.rangeCount && editor.contains(sel.anchorNode)) saved = sel.getRangeAt(0).cloneRange();
+    });
+
+    const wrap = (attrs: Record<string, string> | null) => {
+      if (!saved || saved.collapsed || !editor.contains(saved.commonAncestorContainer)) return;
+      const text = saved.toString();
+      saved.deleteContents();
+      let node: Node;
+      if (attrs) {
+        const span = document.createElement('span');
+        // inherit what the surrounding span already has
+        const parent = (saved.startContainer.nodeType === 1 ? saved.startContainer : saved.startContainer.parentElement) as HTMLElement;
+        const host = parent?.closest('[data-ansi]') as HTMLElement | null;
+        const base = host && editor.contains(host) ? JSON.parse(host.dataset.ansi!) : {};
+        const merged = { ...base, ...attrs };
+        span.dataset.ansi = JSON.stringify(merged);
+        span.textContent = text;
+        style(span, merged);
+        node = span;
+      } else node = document.createTextNode(text);
+      saved.insertNode(node);
+      editor.normalize();
+      render();
+    };
+    const style = (el: HTMLElement, a: Record<string, string>) => {
+      el.style.color = a.fg ? FG[a.fg] : '';
+      el.style.background = a.bg ? BG[a.bg] : '';
+      el.style.fontWeight = a.b ? '700' : '';
+      el.style.textDecoration = a.u ? 'underline' : '';
+    };
+
+    root.querySelectorAll<HTMLElement>('[data-fg]').forEach((b) => b.addEventListener('click', () => wrap({ fg: b.dataset.fg! })));
+    root.querySelectorAll<HTMLElement>('[data-bg]').forEach((b) => b.addEventListener('click', () => wrap({ bg: b.dataset.bg! })));
+    root.querySelectorAll<HTMLElement>('[data-style]').forEach((b) => b.addEventListener('click', () => wrap(b.dataset.style === '1' ? { b: '1' } : { u: '1' })));
+    root.querySelector('[data-clear-style]')!.addEventListener('click', () => wrap(null));
+
+    function codesFor(node: Node): string {
+      let el = node.parentElement;
+      const a: Record<string, string> = {};
+      const chain: HTMLElement[] = [];
+      while (el && el !== editor) { if (el.dataset.ansi) chain.unshift(el); el = el.parentElement; }
+      for (const c of chain) Object.assign(a, JSON.parse(c.dataset.ansi!));
+      return [a.b && '1', a.u && '4', a.fg, a.bg].filter(Boolean).join(';');
+    }
+    function render() {
+      let body = '';
+      let current = '';
+      const walk = (n: Node) => {
+        if (n.nodeType === Node.TEXT_NODE) {
+          const codes = codesFor(n);
+          if (codes !== current) { body += `\u001b[0${codes ? ';' + codes : ''}m`; current = codes; }
+          body += n.textContent;
+        } else if ((n as HTMLElement).tagName === 'BR') body += '\n';
+        else n.childNodes.forEach(walk);
+      };
+      editor.childNodes.forEach(walk);
+      if (current) body += '\u001b[0m';
+      out.textContent = '```ansi\n' + body + '\n```';
+    }
+    root.querySelector('[data-copy-out]')!.addEventListener('click', () => copy(out.textContent ?? '', s.copied));
+    render();
+  });
+</script>

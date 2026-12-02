@@ -1,0 +1,120 @@
+---
+import '@fontsource-variable/sora';
+import '@fontsource-variable/atkinson-hyperlegible-next';
+import '@fontsource-variable/jetbrains-mono';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Terminal from '../components/Terminal.astro';
+import { LOCALES, LOCALE_META, type Locale } from '../i18n/config';
+import { useTranslations, switchLocalePath } from '../i18n';
+import { site } from '../data/site';
+
+interface Props {
+  lang: Locale;
+  title?: string;
+  description?: string;
+}
+const { lang, title, description } = Astro.props;
+const t = useTranslations(lang);
+const meta = LOCALE_META[lang];
+const fullTitle = title ? `${title} · Finland` : t('meta.title');
+const desc = description ?? t('meta.description');
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const path = Astro.url.pathname;
+const clientStrings = {
+  copied: t('common.copied'),
+  roar: t('egg.roar'),
+  snow: t('egg.snow'),
+  liveFor: t('stream.liveFor'),
+  live: t('stream.live'),
+  offline: t('stream.offline'),
+  members: t('community.members.other'),
+  membersOne: t('community.members.one'),
+  online: t('community.online'),
+  intl: meta.intl,
+  lang,
+  motionReduced: t('nav.motionReduced'),
+  motionOn: t('nav.motionOn'),
+  motionOff: t('nav.motionOff'),
+};
+---
+<!doctype html>
+<html lang={meta.htmlLang} data-theme="dark" data-motion="balanced">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={desc} />
+    <link rel="canonical" href={canonical} />
+    {LOCALES.map((l) => (
+      <link rel="alternate" hreflang={LOCALE_META[l].htmlLang} href={new URL(switchLocalePath(path, l), Astro.site)} />
+    ))}
+    <link rel="alternate" hreflang="x-default" href={new URL(switchLocalePath(path, 'en'), Astro.site)} />
+    <meta name="theme-color" content="#030b1f" />
+    <meta name="color-scheme" content="dark light" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="preload" href="/fonts/material-symbols-rounded.woff2" as="font" type="font/woff2" crossorigin />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Finland" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={desc} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL('/og-image.jpg', Astro.site)} />
+    <meta property="og:locale" content={meta.og} />
+    <meta name="twitter:card" content="summary_large_image" />
+    {site.x && <meta name="twitter:site" content={`@${site.x}`} />}
+    <script is:inline>
+      (function () {
+        var d = document.documentElement, theme, motion;
+        d.classList.add('js');
+        try { theme = localStorage.getItem('theme'); motion = localStorage.getItem('motion'); } catch (e) {}
+        if (theme !== 'light' && theme !== 'dark') theme = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        if (motion !== 'scenic') motion = 'balanced';
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) motion = 'balanced';
+        d.dataset.theme = theme;
+        d.dataset.motion = motion;
+      })();
+    </script>
+    {site.goatcounter && (
+      <script is:inline async data-goatcounter={`https://${site.goatcounter}.goatcounter.com/count`} src="https://gc.zgo.at/count.js"></script>
+    )}
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main">{t('nav.skip')}</a>
+    <div class="fx-layer" aria-hidden="true" data-fx-layer></div>
+    <Header lang={lang} />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer lang={lang} />
+    <Terminal lang={lang} />
+    <div class="toast-region" data-toasts role="status" aria-live="polite"></div>
+    <script type="application/json" id="client-strings" set:html={JSON.stringify(clientStrings)} />
+    <script>
+      import '../scripts/app';
+    </script>
+  </body>
+</html>
+
+<style>
+  .skip-link {
+    position: fixed;
+    top: 0.75rem;
+    left: 0.75rem;
+    z-index: 100;
+    padding: 0.7rem 1rem;
+    border-radius: 12px;
+    background: var(--accent);
+    color: var(--accent-ink);
+    font-weight: 700;
+    text-decoration: none;
+    transform: translateY(-160%);
+    transition: transform var(--dur) var(--ease-out);
+  }
+  .skip-link:focus-visible { transform: none; }
+  main:focus { outline: none; }
+  .fx-layer { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+</style>

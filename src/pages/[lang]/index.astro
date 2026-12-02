@@ -1,0 +1,26 @@
+---
+import Base from '../../layouts/Base.astro';
+import Hero from '../../components/sections/Hero.astro';
+import About from '../../components/sections/About.astro';
+import Projects from '../../components/sections/Projects.astro';
+import Gaming from '../../components/sections/Gaming.astro';
+import Community from '../../components/sections/Community.astro';
+import Stream from '../../components/sections/Stream.astro';
+import ToolsTeaser from '../../components/sections/ToolsTeaser.astro';
+import Contact from '../../components/sections/Contact.astro';
+import { localeStaticPaths } from '../../i18n';
+import type { Locale } from '../../i18n/config';
+
+export const getStaticPaths = localeStaticPaths;
+const lang = Astro.params.lang as Locale;
+---
+<Base lang={lang}>
+  <Hero lang={lang} />
+  <About lang={lang} />
+  <Projects lang={lang} />
+  <Gaming lang={lang} />
+  <Community lang={lang} />
+  <Stream lang={lang} />
+  <ToolsTeaser lang={lang} />
+  <Contact lang={lang} />
+</Base>

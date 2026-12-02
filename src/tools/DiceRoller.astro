@@ -1,0 +1,108 @@
+---
+import Icon from '../components/Icon.astro';
+interface Props { lang: string; strings: Record<string, any> }
+const { strings: s } = Astro.props;
+const quick = [4, 6, 8, 10, 12, 20, 100];
+---
+<div class="tool" data-tool="dice-roller" data-i18n={JSON.stringify(s)}>
+  <div class="quick" role="group" aria-label={s.quick}>
+    {quick.map((d) => <button type="button" class="die" data-quick={`1d${d}`}><span>d{d}</span></button>)}
+  </div>
+  <form class="tool-row" data-form>
+    <div class="field">
+      <label for="dice-in">{s.notation}</label>
+      <input id="dice-in" class="input mono" value="1d20" autocomplete="off" spellcheck="false" aria-describedby="dice-help dice-err" data-in />
+      <span class="hint" id="dice-help">{s.notationHelp}</span>
+    </div>
+    <button class="btn btn-primary" type="submit"><Icon name="casino" />{s.roll}</button>
+  </form>
+  <div class="segmented" role="group" aria-label={s.d20mode}>
+    <button type="button" aria-pressed="false" data-adv="kh1">{s.advantage}</button>
+    <button type="button" aria-pressed="false" data-adv="kl1">{s.disadvantage}</button>
+  </div>
+  <p class="error-text" id="dice-err" data-error role="alert"></p>
+
+  <div class="result card" aria-live="polite">
+    <p class="meta">{s.total}</p>
+    <p class="result-big" data-total>–</p>
+    <p class="mono breakdown" data-breakdown></p>
+  </div>
+
+  <div>
+    <div class="tool-row" style="justify-content:space-between;align-items:center">
+      <h2 class="label">{s.history}</h2>
+      <button type="button" class="btn btn-sm btn-ghost" data-clear><Icon name="delete" />{s.clear}</button>
+    </div>
+    <ol class="list-plain" data-history></ol>
+  </div>
+</div>
+
+<style>
+  .quick { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .die {
+    width: 64px;
+    height: 64px;
+    border: 1px solid var(--border-strong);
+    border-radius: 16px;
+    background: linear-gradient(160deg, var(--surface-2), var(--bg-2));
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1.05rem;
+    transition: transform 300ms var(--ease-spring), border-color var(--dur);
+  }
+  .die:hover { border-color: var(--accent); transform: translateY(-3px) rotate(-6deg); }
+  .result { text-align: center; display: grid; gap: 0.5rem; justify-items: center; }
+  .result-big.spin { animation: dice-spin 450ms var(--ease-spring); }
+  @keyframes dice-spin { from { transform: rotate(-200deg) scale(0.4); opacity: 0; } }
+  .breakdown { color: var(--text-2); word-break: break-word; }
+  h2.label { font-size: 1rem; }
+</style>
+
+<script>
+  import { roll, describe } from '../scripts/dice';
+  import { store } from '../scripts/util';
+  document.querySelectorAll<HTMLElement>('[data-tool="dice-roller"]').forEach((root) => {
+    const s = JSON.parse(root.dataset.i18n!);
+    const input = root.querySelector<HTMLInputElement>('[data-in]')!;
+    const err = root.querySelector<HTMLElement>('[data-error]')!;
+    const totalEl = root.querySelector<HTMLElement>('[data-total]')!;
+    const breakdown = root.querySelector<HTMLElement>('[data-breakdown]')!;
+    const hist = root.querySelector<HTMLElement>('[data-history]')!;
+    let adv = '';
+    let history: string[] = JSON.parse(store.get('dice-history') ?? '[]');
+
+    const drawHistory = () => {
+      hist.replaceChildren(...history.map((h) => {
+        const li = document.createElement('li');
+        li.className = 'row-item mono';
+        li.textContent = h;
+        return li;
+      }));
+    };
+    const doRoll = (notation: string) => {
+      let n = notation.trim();
+      if (adv && /^1?d20$/i.test(n)) n = `2d20${adv}`;
+      const r = roll(n);
+      if (!r) { err.textContent = s.invalid; input.setAttribute('aria-invalid', 'true'); return; }
+      err.textContent = '';
+      input.removeAttribute('aria-invalid');
+      totalEl.textContent = String(r.total);
+      totalEl.classList.remove('spin');
+      void totalEl.offsetWidth;
+      totalEl.classList.add('spin');
+      breakdown.textContent = describe(r);
+      history = [`${r.notation} → ${r.total}   ${describe(r)}`, ...history].slice(0, 15);
+      store.set('dice-history', JSON.stringify(history));
+      drawHistory();
+    };
+    root.querySelector('[data-form]')!.addEventListener('submit', (e) => { e.preventDefault(); doRoll(input.value); });
+    root.querySelectorAll<HTMLElement>('[data-quick]').forEach((b) => b.addEventListener('click', () => { input.value = b.dataset.quick!; doRoll(b.dataset.quick!); }));
+    root.querySelectorAll<HTMLButtonElement>('[data-adv]').forEach((b) => b.addEventListener('click', () => {
+      adv = adv === b.dataset.adv ? '' : b.dataset.adv!;
+      root.querySelectorAll('[data-adv]').forEach((x) => x.setAttribute('aria-pressed', String((x as HTMLElement).dataset.adv === adv)));
+    }));
+    root.querySelector('[data-clear]')!.addEventListener('click', () => { history = []; store.remove('dice-history'); drawHistory(); });
+    input.addEventListener('input', () => { err.textContent = ''; input.removeAttribute('aria-invalid'); });
+    drawHistory();
+  });
+</script>

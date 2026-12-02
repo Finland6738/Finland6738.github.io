@@ -1,0 +1,114 @@
+---
+import Icon from '../Icon.astro';
+import type { Locale } from '../../i18n/config';
+import { useTranslations } from '../../i18n';
+
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+const sheet = [
+  { k: 'class', icon: 'badge' },
+  { k: 'guild', icon: 'groups' },
+  { k: 'faction', icon: 'shield' },
+  { k: 'origin', icon: 'language' },
+] as const;
+const stats = [
+  { k: 'code', v: 92 },
+  { k: 'design', v: 84 },
+  { k: 'lore', v: 80 },
+  { k: 'community', v: 95 },
+  { k: 'ai', v: 88 },
+];
+const quests = ['q1', 'q2', 'q3'];
+---
+<section id="about" class="section" aria-labelledby="about-title">
+  <div class="container about-grid">
+    <div class="about-copy" data-reveal>
+      <p class="kicker">{t('about.kicker')}</p>
+      <h2 id="about-title" class="section-title">{t('about.title')}</h2>
+      <div class="prose">
+        <p>{t('about.p1')}</p>
+        <p>{t('about.p2')}</p>
+        <p>{t('about.p3')}</p>
+      </div>
+    </div>
+
+    <aside class="card sheet" aria-labelledby="sheet-title" data-reveal style="--i:1">
+      <header class="sheet-head">
+        <h3 id="sheet-title">{t('about.sheetTitle')}</h3>
+        <span class="level meta">{t('about.level')}</span>
+      </header>
+      <dl class="sheet-list">
+        {sheet.map((row) => (
+          <div>
+            <dt><Icon name={row.icon} />{t(`about.sheet.${row.k}`)}</dt>
+            <dd>{t(`about.sheet.${row.k}Value`)}</dd>
+          </div>
+        ))}
+      </dl>
+      <h4 class="sheet-sub">{t('about.statsTitle')}</h4>
+      <ul class="stats">
+        {stats.map((s, i) => (
+          <li>
+            <span class="stat-name">{t(`about.stats.${s.k}`)}</span>
+            <span class="bar" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow={s.v} aria-label={t(`about.stats.${s.k}`)}>
+              <span class="fill" style={`--v:${s.v}%; --i:${i}`}></span>
+            </span>
+            <span class="stat-val meta" aria-hidden="true">{s.v}</span>
+          </li>
+        ))}
+      </ul>
+      <h4 class="sheet-sub">{t('about.questTitle')}</h4>
+      <ul class="quests">
+        {quests.map((q) => <li><Icon name="star" />{t(`about.quests.${q}`)}</li>)}
+      </ul>
+    </aside>
+  </div>
+</section>
+
+<style>
+  .about-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: clamp(2rem, 5vw, 4rem); align-items: start; }
+  .about-copy { display: grid; gap: 1rem; }
+  .prose { display: grid; gap: 1.1rem; margin-top: 0.75rem; font-size: 1.125rem; color: var(--text-2); max-width: 62ch; }
+  .prose p:first-child { color: var(--text); font-size: 1.25rem; }
+
+  .sheet { display: grid; gap: 1rem; }
+  .sheet-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+  .sheet-head h3 { font-size: 1.25rem; }
+  .level { color: var(--accent); }
+  .sheet-list { display: grid; gap: 0.15rem; margin: 0; }
+  .sheet-list div { display: flex; justify-content: space-between; gap: 1rem; padding: 0.55rem 0; border-bottom: 1px dashed var(--border); }
+  .sheet-list dt { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--text-3); }
+  .sheet-list dt :global(.icon) { color: var(--accent); font-size: 1.15rem; }
+  .sheet-list dd { margin: 0; font-weight: 700; text-align: right; }
+  .sheet-sub { font-family: var(--font-mono); font-size: 0.8rem; font-weight: 500; letter-spacing: 0.04em; color: var(--text-3); text-transform: uppercase; margin-top: 0.5rem; }
+
+  .stats { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.65rem; }
+  .stats li { display: grid; grid-template-columns: 9.5rem 1fr 2rem; align-items: center; gap: 0.75rem; font-size: 0.95rem; }
+  .bar { height: 8px; border-radius: 99px; background: var(--surface-2); overflow: hidden; }
+  .fill {
+    display: block;
+    height: 100%;
+    width: var(--v);
+    border-radius: inherit;
+    background: linear-gradient(90deg, var(--blue-600), var(--cyan-400));
+    transform-origin: left;
+    transition: transform 1.2s var(--ease-out);
+    transition-delay: calc(300ms + var(--i) * 90ms);
+  }
+  :global(.js) [data-reveal]:not(.in) .fill { transform: scaleX(0); }
+  .stat-val { text-align: right; }
+
+  .quests { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.5rem; }
+  .quests li { display: flex; gap: 0.6rem; align-items: flex-start; color: var(--text-2); }
+  .quests :global(.icon) { color: #ffc65c; font-size: 1.15rem; margin-top: 0.2rem; font-variation-settings: 'FILL' 1; }
+
+  @media (max-width: 900px) {
+    .about-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 420px) {
+    .stats li { grid-template-columns: 1fr 2rem; }
+    .stats .bar { grid-column: 1 / -1; grid-row: 2; }
+  }
+</style>

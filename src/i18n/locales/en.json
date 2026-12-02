@@ -1,0 +1,412 @@
+{
+  "meta": {
+    "title": "Finland · Developer, gamer, community builder",
+    "description": "Finland's corner of the internet: World of Warcraft: Forever addons, free tools for Discord, gaming and TTRPG, the communities I run and my Twitch streams."
+  },
+  "nav": {
+    "home": "Finland, home page",
+    "main": "Main",
+    "about": "About",
+    "projects": "Projects",
+    "gaming": "Gaming",
+    "community": "Community",
+    "stream": "Stream",
+    "tools": "Tools",
+    "live": "Live",
+    "language": "Language",
+    "toDark": "Switch to dark theme",
+    "toLight": "Switch to light theme",
+    "motionScenic": "Scenic animations",
+    "motionReduced": "Your system asks for reduced motion, so the scenic mode stays off.",
+    "motionOn": "Scenic mode on",
+    "motionOff": "Balanced mode on",
+    "menu": "Menu",
+    "close": "Close",
+    "skip": "Skip to content"
+  },
+  "hero": {
+    "eyebrow": "Developer · Gamer · Community builder",
+    "tagline": "I write code for a living and for fun, raid with my guild at night and build Discord communities in between.",
+    "ctaTools": "Open the toolbox",
+    "ctaCommunity": "Join {name}",
+    "chipsLabel": "What I do",
+    "chipDev": "Software & agentic engineer",
+    "chipGamer": "MMORPG, MOBA, RTS, FPS",
+    "chipCommunity": "Discord founder & admin",
+    "chipStream": "Streams on Twitch",
+    "bearLabel": "The polar bear. Poke it a few times.",
+    "scroll": "Scroll"
+  },
+  "about": {
+    "kicker": "about",
+    "title": "Player one, ready",
+    "p1": "I'm Finland, a software and agentic engineer from Italy. By day I build enterprise systems; by night I build things for the games and communities I love.",
+    "p2": "That means World of Warcraft: Forever addons, tools for Discord servers, tabletop campaigns and a lot of lore. Lately I pair with AI agents and fine-tune models to prototype faster.",
+    "p3": "Most of all I like building things together. If you're in one of my communities, a good chunk of this site was made with you in mind.",
+    "sheetTitle": "Character sheet",
+    "level": "lvl 60",
+    "sheet": {
+      "class": "Class",
+      "classValue": "Software & Agentic Engineer",
+      "guild": "Main guild",
+      "guildValue": "Nebula",
+      "faction": "Faction",
+      "factionValue": "Horde",
+      "origin": "Home",
+      "originValue": "Italy"
+    },
+    "statsTitle": "Stats",
+    "stats": {
+      "code": "Code",
+      "design": "Game design",
+      "lore": "Lore & narrative",
+      "community": "Community",
+      "ai": "AI & agents"
+    },
+    "questTitle": "Quest log",
+    "quests": {
+      "q1": "Polishing my WoW: Forever addons",
+      "q2": "Adding new tools to this site",
+      "q3": "Going live on Twitch when time allows"
+    }
+  },
+  "projects": {
+    "kicker": "projects",
+    "title": "Forged in Lua and lore",
+    "intro": "What I build in my spare time. The WoW: Forever addons are peer-to-peer: no server needed, just install and play.",
+    "wowTitle": "World of Warcraft: Forever addons",
+    "otherTitle": "Design, lore and AI",
+    "stars": "stars",
+    "updated": "Updated {date}",
+    "allRepos": "All my repositories",
+    "items": {
+      "accord": "A richer guild window: extended roster, professions and recipes, guild bank requests, raid and loot tools, guild discovery. In 9 languages.",
+      "threatwarden": "Threat monitor and combat coach: warns you before you pull aggro, records fights and explains what happened.",
+      "prestige": "Prestige ranks, badges and leaderboards that reward what you complete: 35 ranks across 8 categories.",
+      "guildFinder": "In-game guild finder: browse guilds by language, activity, schedule and needed classes, then apply with one click.",
+      "unspoken": "A narrative companion that brings unspoken thoughts and untold stories to life while you play.",
+      "dkp": "Credit-based loot system for raids: fair, verifiable loot by credits. Made for the Italian guild Nebula.",
+      "wowProposal": "A community design proposal: group-first level 60 adventures, horizontal progression and a living world.",
+      "loreforge": "A knowledge hub for publishing, narrative development, research archives and long-term documentation.",
+      "runeterra": "An LLM-maintained knowledge base of Runeterra lore, built to help write original fiction."
+    }
+  },
+  "gaming": {
+    "kicker": "gaming",
+    "title": "Where you'll find me in game",
+    "intro": "I play a bit of everything, from long MMORPG raids to quick MOBA matches. If you see me online, say hi.",
+    "filterLabel": "Filter by genre",
+    "all": "All",
+    "genres": {
+      "mmorpg": "MMORPG",
+      "moba": "MOBA",
+      "rts": "RTS",
+      "survival": "Survival",
+      "fps": "FPS"
+    },
+    "favorite": "Main game",
+    "fields": {
+      "faction": "Faction",
+      "realm": "Realm",
+      "role": "Role",
+      "civ": "Favorite civ",
+      "main": "Main",
+      "playstyle": "What I do"
+    },
+    "values": {
+      "horde": "Horde",
+      "normal": "Normal",
+      "support": "Support",
+      "huns": "Huns",
+      "killjoy": "Killjoy",
+      "lucio": "Lúcio",
+      "albion": "PvE in the safe zones, dungeons first",
+      "valheim": "Building: bases, halls and villages"
+    },
+    "moreSoon": "More games will land here as I pick them up."
+  },
+  "community": {
+    "kicker": "community",
+    "title": "Guilds and servers I run",
+    "intro": "I found, design and run Discord communities. Pick one and come say hi.",
+    "main": "Main community",
+    "lang": {
+      "it": "Italian",
+      "intl": "International",
+      "multi": "Everyone welcome"
+    },
+    "items": {
+      "nebula": "The Italian community, and my main one: guild life, raids, events and good company.",
+      "finland": "My personal hub: news about addons, tools, streams and everything I build.",
+      "sparkle": "My older international community, still open for anyone who wants to drop by."
+    },
+    "rolesLabel": "My role",
+    "roles": {
+      "founder": "Founder",
+      "admin": "Admin",
+      "designer": "Designer"
+    },
+    "members": { "one": "{n} member", "other": "{n} members" },
+    "online": "{n} online",
+    "join": "Join {name}"
+  },
+  "stream": {
+    "kicker": "stream",
+    "title": "Live on Twitch, now and then",
+    "intro": "When I have some free time I go live. Drop by, say hi in chat and tell me what to play next.",
+    "checking": "Checking status…",
+    "live": "Live now",
+    "offline": "Offline right now",
+    "liveFor": "Live now, for {time}",
+    "follow": "Follow on Twitch",
+    "loadPlayer": "Load the Twitch player",
+    "privacy": "The player loads only when you click: until then, Twitch gets no data from your visit.",
+    "playerTitle": "Finland's Twitch stream"
+  },
+  "tools": {
+    "pageTitle": "Toolbox",
+    "kicker": "toolbox",
+    "title": "Free tools for players and devs",
+    "intro": "Small utilities I made for myself and my communities. They run in your browser: what you type never leaves your device.",
+    "viewAll": "Browse all tools",
+    "search": "Search tools",
+    "noResults": "No tools match that. Try another word.",
+    "open": "Open",
+    "moreSoon": "More tools are on the way. Got an idea? Tell me on Discord.",
+    "privacy": "Runs locally in your browser",
+    "back": "Tools",
+    "breadcrumb": "Breadcrumb",
+    "related": "More {category} tools",
+    "categories": {
+      "discord": { "name": "Discord", "desc": "Timestamps, colored text and helpers for server admins and members." },
+      "gaming": { "name": "Gaming", "desc": "Fair teams, loot rolls and a build order coach." },
+      "ttrpg": { "name": "Tabletop & D&D", "desc": "Dice, initiative and names for your next session." },
+      "dev": { "name": "Developer", "desc": "Everyday helpers for JSON, encoding and colors." }
+    },
+    "common": {
+      "copy": "Copy",
+      "copied": "Copied to clipboard",
+      "clear": "Clear",
+      "input": "Input",
+      "output": "Output"
+    },
+    "discord-timestamp": {
+      "name": "Discord timestamps",
+      "desc": "Turn a date into a Discord timestamp that shows up in everyone's own time zone.",
+      "date": "Date and time",
+      "now": "Now",
+      "formatsLabel": "Timestamp formats",
+      "formats": {
+        "t": "Short time",
+        "T": "Long time",
+        "d": "Short date",
+        "D": "Long date",
+        "f": "Date and time",
+        "F": "Full date and time",
+        "R": "Relative"
+      },
+      "tip": "Paste the code in any Discord message: each member sees it in their own time zone and language."
+    },
+    "discord-ansi": {
+      "name": "Colored Discord text",
+      "desc": "Write colored, bold and underlined text for Discord using ANSI code blocks.",
+      "editor": "Your text",
+      "help": "Select part of the text, then pick a color or style.",
+      "sample": "Welcome to Nebula! Raid tonight at 21:00.",
+      "fg": "Text color",
+      "bg": "Background",
+      "colors": {
+        "gray": "Gray", "red": "Red", "green": "Green", "yellow": "Yellow",
+        "blue": "Blue", "pink": "Pink", "cyan": "Cyan", "white": "White",
+        "darkBlue": "Dark blue", "orange": "Orange", "slate": "Slate", "grayBlue": "Gray blue",
+        "lightGray": "Light gray", "indigo": "Indigo", "silver": "Silver", "cream": "Cream"
+      },
+      "bold": "Bold",
+      "underline": "Underline",
+      "resetStyle": "Remove style",
+      "output": "Message to paste in Discord"
+    },
+    "team-balancer": {
+      "name": "Team balancer",
+      "desc": "Split players into fair teams, at random or by skill rating.",
+      "players": "Players",
+      "placeholder": "Thrall, 1800\nJaina, 1650\nSylvanas\n…",
+      "playersHelp": "One per line. Add a rating after a comma to balance by skill, like Thrall, 1800.",
+      "teams": "Number of teams",
+      "make": "Make teams",
+      "copyAll": "Copy for Discord",
+      "needPlayers": "Add at least two players.",
+      "team": "Team {n}",
+      "total": "Total"
+    },
+    "loot-roll": {
+      "name": "Loot roll",
+      "desc": "Fair 1–100 rolls for raid loot, with a result you can paste in chat.",
+      "item": "Item",
+      "itemPlaceholder": "Legendary sword",
+      "players": "Who's rolling",
+      "playersHelp": "One name per line.",
+      "roll": "Roll",
+      "copyResult": "Copy for Discord",
+      "needPlayers": "Add at least one name.",
+      "winner": "Winner",
+      "fairness": "Rolls use your browser's cryptographic random generator. Ties for first place are re-rolled automatically."
+    },
+    "aoe2-coach": {
+      "name": "AoE2 build order coach",
+      "desc": "Tells you where each new villager goes, in time with your town center.",
+      "build": "Build order",
+      "builds": {
+        "scouts": "Scouts, Feudal at 21 villagers",
+        "archers": "Archers, Feudal at 23 villagers"
+      },
+      "speed": "Game speed",
+      "speedNormal": "Normal (1.7×)",
+      "speedSlow": "Slow (1.0×)",
+      "start": "Start",
+      "pause": "Pause",
+      "skip": "Next villager",
+      "reset": "Reset",
+      "sound": "Beep on each villager",
+      "showAll": "Show the whole build",
+      "villager": "Villager {n}",
+      "next": "Then",
+      "done": "Build complete. Good luck!",
+      "note": "Start the coach when the game starts. Villagers 1 to 3 come with your town center. These are simplified builds for learning, not pro-level timings.",
+      "tasks": {
+        "sheep": "Sheep",
+        "lumberCamp": "Wood (build a lumber camp)",
+        "lureBoar": "Lure the boar",
+        "millBerries": "Build a mill at the berries",
+        "berries": "Berries",
+        "lureBoar2": "Lure the second boar, then food",
+        "lumberCamp2": "Wood (second lumber camp)",
+        "goldCamp": "Gold (build a mining camp)",
+        "feudal": "Click Feudal Age"
+      }
+    },
+    "dice-roller": {
+      "name": "Dice roller",
+      "desc": "Roll any dice with standard notation, like 2d6+3, 4d6kh3 or a d20 with advantage.",
+      "quick": "Quick rolls",
+      "notation": "Dice",
+      "notationHelp": "Examples: 1d20, 2d6+3, 4d6kh3 (keep the highest 3), 2d20kl1.",
+      "roll": "Roll",
+      "d20mode": "d20 mode",
+      "advantage": "Advantage",
+      "disadvantage": "Disadvantage",
+      "total": "Total",
+      "history": "History",
+      "clear": "Clear",
+      "invalid": "That roll isn't valid. Try something like 2d6+3."
+    },
+    "initiative-tracker": {
+      "name": "Initiative tracker",
+      "desc": "Keep turn order, rounds and hit points under control during combat.",
+      "nameLabel": "Name",
+      "init": "Initiative",
+      "hp": "HP",
+      "add": "Add",
+      "needFields": "Enter a name and an initiative value.",
+      "next": "Next turn",
+      "clearAll": "Clear all",
+      "round": "Round {n}",
+      "current": "current turn",
+      "empty": "Add the party and the monsters to start the fight.",
+      "amount": "Amount",
+      "damage": "Damage",
+      "heal": "Heal",
+      "remove": "Remove"
+    },
+    "fantasy-names": {
+      "name": "Fantasy name generator",
+      "desc": "Names for characters, NPCs and places in a few classic fantasy styles.",
+      "style": "Style",
+      "styles": {
+        "elf": "Elven",
+        "dwarf": "Dwarven",
+        "orc": "Orcish",
+        "human": "Human",
+        "place": "Places"
+      },
+      "generate": "Generate",
+      "tip": "Select a name to copy it."
+    },
+    "json-formatter": {
+      "name": "JSON formatter",
+      "desc": "Format, minify, sort and validate JSON, with the exact position of any error.",
+      "format": "Format",
+      "minify": "Minify",
+      "sortKeys": "Sort keys",
+      "indent": "Indent",
+      "valid": "Valid JSON",
+      "invalidAt": "Invalid JSON: check line {line}, column {col}.",
+      "invalid": "Invalid JSON."
+    },
+    "encoder": {
+      "name": "Encoder and decoder",
+      "desc": "Base64, URL and hex encoding, with full Unicode and emoji support.",
+      "mode": "Format",
+      "direction": "Direction",
+      "encode": "Encode",
+      "decode": "Decode",
+      "swap": "Swap",
+      "error": "This text can't be decoded as {format}."
+    },
+    "color-converter": {
+      "name": "Color converter",
+      "desc": "Convert HEX, RGB and HSL, get the decimal value for Discord embeds and check contrast.",
+      "color": "Color",
+      "picker": "Pick",
+      "discordInt": "Discord embed (decimal)",
+      "contrastWhite": "Contrast with white text",
+      "contrastBlack": "Contrast with black text",
+      "pass": "AA pass",
+      "fail": "AA fail",
+      "invalid": "Use a format like #00E1FF, rgb(0, 225, 255) or hsl(187, 100%, 50%)."
+    }
+  },
+  "contact": {
+    "kicker": "contact",
+    "title": "Find me around",
+    "intro": "The fastest way to reach me is Discord: send a message or join my server. You'll find me on Twitch and GitHub too.",
+    "discordUser": "Discord username",
+    "copyUser": "Copy",
+    "joinServer": "Join Finland's server",
+    "visitors": "Adventurers who passed by"
+  },
+  "footer": {
+    "madeWith": "Built with Astro, too much coffee and one polar bear.",
+    "links": "Elsewhere",
+    "source": "Source code",
+    "terminalHint": "Psst: press {key} for the terminal",
+    "backToTop": "Back to top"
+  },
+  "common": {
+    "copied": "Copied to clipboard"
+  },
+  "egg": {
+    "roar": "ROAR! You found the bear.",
+    "snow": "Let it snow"
+  },
+  "terminal": {
+    "title": "finland@nebula: terminal",
+    "placeholder": "Type help and press Enter",
+    "welcome": "Welcome, adventurer. Type help to see what you can do.",
+    "help": "help             this list\nwhoami           who's Finland\nls / cd <name>   list and jump to sections\nroll <dice>      roll dice, like roll 2d6+3\ntheme dark|light switch theme\nmotion scenic|balanced\nlang <code>      en it de es fr pt zh ko ja\ndiscord twitch github\nroar · snow · gg · date · clear · exit",
+    "whoami": "Finland: software & agentic engineer, Horde main, Discord founder, occasional streamer. Based in Italy.",
+    "noSection": "No section called {name}. Try ls.",
+    "rollUsage": "Usage: roll 2d6+3",
+    "done": "Done: {v}",
+    "snowOn": "Snow is falling. Type snow again to stop it.",
+    "snowOff": "The snow stopped.",
+    "sudo": "Nice try. Only the guild master can use sudo.",
+    "bye": "See you in Azeroth. o7",
+    "unknown": "Command not found: {cmd}. Type help."
+  },
+  "notFound": {
+    "title": "Lost in the fog of war",
+    "text": "This page doesn't exist, or it went AFK.",
+    "home": "Back to base"
+  }
+}

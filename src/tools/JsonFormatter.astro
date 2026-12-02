@@ -1,0 +1,79 @@
+---
+import Icon from '../components/Icon.astro';
+interface Props { lang: string; strings: Record<string, any> }
+const { strings: s } = Astro.props;
+---
+<div class="tool" data-tool="json-formatter" data-i18n={JSON.stringify(s)}>
+  <div class="field">
+    <label for="json-in">{s.input}</label>
+    <textarea id="json-in" class="textarea" spellcheck="false" aria-describedby="json-status" data-in>{'{"guild":"Nebula","members":[{"name":"Finland","role":"founder"}],"raid":true}'}</textarea>
+  </div>
+  <div class="tool-row">
+    <div class="tool-actions">
+      <button class="btn btn-primary" type="button" data-act="format"><Icon name="data_object" />{s.format}</button>
+      <button class="btn" type="button" data-act="minify"><Icon name="remove" />{s.minify}</button>
+      <button class="btn" type="button" data-act="sort"><Icon name="sort" />{s.sortKeys}</button>
+    </div>
+    <div class="field" style="flex:0 1 140px">
+      <label for="json-indent">{s.indent}</label>
+      <select id="json-indent" class="select" data-indent>
+        <option value="2">2</option>
+        <option value="4">4</option>
+        <option value="tab">Tab</option>
+      </select>
+    </div>
+  </div>
+  <p id="json-status" data-status role="status"></p>
+  <div class="field">
+    <span class="label">{s.output}</span>
+    <pre class="out-box" data-out></pre>
+    <div class="tool-actions"><button class="btn" type="button" data-copy-out><Icon name="content_copy" />{s.copy}</button></div>
+  </div>
+</div>
+
+<script>
+  import { copy, format } from '../scripts/util';
+  const sortDeep = (v: unknown): unknown =>
+    Array.isArray(v) ? v.map(sortDeep)
+      : v && typeof v === 'object' ? Object.fromEntries(Object.keys(v).sort().map((k) => [k, sortDeep((v as any)[k])]))
+      : v;
+
+  document.querySelectorAll<HTMLElement>('[data-tool="json-formatter"]').forEach((root) => {
+    const s = JSON.parse(root.dataset.i18n!);
+    const input = root.querySelector<HTMLTextAreaElement>('[data-in]')!;
+    const out = root.querySelector<HTMLElement>('[data-out]')!;
+    const status = root.querySelector<HTMLElement>('[data-status]')!;
+    const indentSel = root.querySelector<HTMLSelectElement>('[data-indent]')!;
+
+    const position = (msg: string, text: string) => {
+      const m = msg.match(/line (\d+) column (\d+)/i);
+      if (m) return { line: +m[1], col: +m[2] };
+      const p = msg.match(/position (\d+)/i);
+      if (!p) return null;
+      const before = text.slice(0, +p[1]).split('\n');
+      return { line: before.length, col: before.at(-1)!.length + 1 };
+    };
+    const run = (act: string) => {
+      const text = input.value;
+      try {
+        let data = JSON.parse(text);
+        if (act === 'sort') data = sortDeep(data);
+        const ind = indentSel.value === 'tab' ? '\t' : Number(indentSel.value);
+        out.textContent = act === 'minify' ? JSON.stringify(data) : JSON.stringify(data, null, ind);
+        status.className = 'ok-text';
+        status.textContent = s.valid;
+        input.removeAttribute('aria-invalid');
+      } catch (e) {
+        const msg = (e as Error).message;
+        const pos = position(msg, text);
+        status.className = 'error-text';
+        status.textContent = pos ? format(s.invalidAt, { line: pos.line, col: pos.col }) : s.invalid;
+        input.setAttribute('aria-invalid', 'true');
+        out.textContent = '';
+      }
+    };
+    root.querySelectorAll<HTMLElement>('[data-act]').forEach((b) => b.addEventListener('click', () => run(b.dataset.act!)));
+    root.querySelector('[data-copy-out]')!.addEventListener('click', () => copy(out.textContent ?? '', s.copied));
+    run('format');
+  });
+</script>

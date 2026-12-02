@@ -1,0 +1,13 @@
+---
+import { siGithub, siDiscord, siTwitch, siX } from 'simple-icons';
+
+const icons = { github: siGithub, discord: siDiscord, twitch: siTwitch, x: siX };
+interface Props {
+  name: keyof typeof icons;
+  size?: number;
+  class?: string;
+}
+const { name, size = 22, class: className } = Astro.props;
+const icon = icons[name];
+---
+<svg class:list={['brand-icon', className]} width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d={icon.path} /></svg>

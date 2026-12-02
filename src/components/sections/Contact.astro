@@ -1,0 +1,93 @@
+---
+import Icon from '../Icon.astro';
+import BrandIcon from '../BrandIcon.astro';
+import type { Locale } from '../../i18n/config';
+import { useTranslations } from '../../i18n';
+import { site } from '../../data/site';
+
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+type Social = { name: 'twitch' | 'github' | 'x'; label: string; handle: string; href: string };
+const socials: Social[] = [
+  { name: 'twitch', label: 'Twitch', handle: site.twitch, href: `https://www.twitch.tv/${site.twitch}` },
+  { name: 'github', label: 'GitHub', handle: site.github, href: `https://github.com/${site.github}` },
+  ...(site.x ? [{ name: 'x' as const, label: 'X', handle: `@${site.x}`, href: `https://x.com/${site.x}` }] : []),
+];
+---
+<section id="contact" class="section contact" aria-labelledby="contact-title">
+  <div class="container">
+    <div class="contact-card card" data-reveal>
+      <div class="contact-copy">
+        <p class="kicker">{t('contact.kicker')}</p>
+        <h2 id="contact-title" class="section-title">{t('contact.title')}</h2>
+        <p class="section-intro">{t('contact.intro')}</p>
+      </div>
+
+      <div class="discord-box">
+        <p class="label">{t('contact.discordUser')}</p>
+        <div class="user-row">
+          <BrandIcon name="discord" size={26} />
+          <code class="username">{site.discordUsername}</code>
+          <button class="btn btn-sm" type="button" data-copy={site.discordUsername}><Icon name="content_copy" />{t('contact.copyUser')}</button>
+        </div>
+        <a class="btn btn-primary" href={`https://discord.gg/${site.personalServerInvite}`} target="_blank" rel="noopener">
+          <Icon name="login" />{t('contact.joinServer')}
+        </a>
+      </div>
+
+      <ul class="socials" role="list">
+        {socials.map((s) => (
+          <li>
+            <a class="social" href={s.href} target="_blank" rel="me noopener">
+              <BrandIcon name={s.name} size={22} />
+              <span><strong>{s.label}</strong><span class="meta">{s.handle}</span></span>
+              <Icon name="arrow_outward" />
+            </a>
+          </li>
+        ))}
+      </ul>
+
+      {site.goatcounter && (
+        <div class="counter" data-counter={site.goatcounter}>
+          <p class="label">{t('contact.visitors')}</p>
+          <p class="odometer mono" data-odometer aria-live="polite">––––</p>
+        </div>
+      )}
+    </div>
+  </div>
+</section>
+
+<style>
+  .contact-card {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 2rem 3rem;
+    padding: clamp(1.5rem, 5vw, 3.5rem);
+    overflow: hidden;
+    background:
+      radial-gradient(600px circle at 100% 0%, color-mix(in oklab, var(--blue-600) 25%, transparent), transparent 60%),
+      linear-gradient(180deg, var(--surface), var(--bg-2));
+  }
+  .contact-copy { display: grid; gap: 0.9rem; align-content: start; }
+  .discord-box { display: grid; gap: 1rem; align-content: start; justify-items: start; padding: 1.25rem; border-radius: var(--radius); border: 1px solid var(--border); background: var(--bg-2); }
+  .user-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; color: #8c9eff; }
+  .username { font-size: 1.15rem; color: var(--text); }
+  .socials { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 0.75rem; list-style: none; padding: 0; margin: 0; }
+  .social {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    padding: 0.9rem 1.1rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    color: var(--text);
+    text-decoration: none;
+    transition: border-color var(--dur), transform var(--dur) var(--ease-out);
+  }
+  .social > span { display: grid; flex: 1; }
+  .social:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .counter { grid-column: 1 / -1; display: flex; align-items: center; gap: 1rem; }
+  .odometer { font-size: 1.6rem; font-weight: 700; color: var(--accent); letter-spacing: 0.06em; }
+  @media (max-width: 860px) { .contact-card { grid-template-columns: 1fr; } }
+</style>

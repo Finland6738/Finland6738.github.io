@@ -1,0 +1,26 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import bear from '../assets/brand/bear.png';
+import Icon from '../components/Icon.astro';
+import { useTranslations } from '../i18n';
+
+const t = useTranslations('en');
+---
+<Base lang="en" title={t('notFound.title')}>
+  <section class="section nf">
+    <div class="container nf-inner">
+      <Image src={bear} alt="" width={220} height={220} class="nf-bear" />
+      <p class="kicker">404</p>
+      <h1 class="section-title">{t('notFound.title')}</h1>
+      <p class="section-intro">{t('notFound.text')}</p>
+      <a class="btn btn-primary" href="/" data-home><Icon name="home" />{t('notFound.home')}</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .nf-inner { display: grid; justify-items: center; text-align: center; gap: 1rem; }
+  .nf-bear { width: 200px; filter: grayscale(0.3) drop-shadow(0 20px 50px var(--glow)); animation: float 6s ease-in-out infinite; }
+  @keyframes float { 50% { transform: translateY(-12px) rotate(4deg); } }
+</style>

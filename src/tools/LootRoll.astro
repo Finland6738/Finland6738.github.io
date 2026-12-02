@@ -1,0 +1,86 @@
+---
+import Icon from '../components/Icon.astro';
+interface Props { lang: string; strings: Record<string, any> }
+const { strings: s } = Astro.props;
+---
+<div class="tool" data-tool="loot-roll" data-i18n={JSON.stringify(s)}>
+  <div class="tool-cols">
+    <div class="tool" style="align-content:start">
+      <div class="field">
+        <label for="lr-item">{s.item}</label>
+        <input id="lr-item" class="input" data-item placeholder={s.itemPlaceholder} />
+      </div>
+      <div class="field">
+        <label for="lr-players">{s.players}</label>
+        <textarea id="lr-players" class="textarea" data-players aria-describedby="lr-help"></textarea>
+        <span class="hint" id="lr-help">{s.playersHelp}</span>
+      </div>
+      <div class="tool-actions">
+        <button class="btn btn-primary" type="button" data-roll><Icon name="casino" />{s.roll}</button>
+        <button class="btn" type="button" data-copy-result hidden><Icon name="content_copy" />{s.copyResult}</button>
+      </div>
+      <p class="error-text" data-error role="alert"></p>
+    </div>
+    <div aria-live="polite">
+      <ol class="list-plain" data-out></ol>
+      <p class="hint" style="margin-top:1rem">{s.fairness}</p>
+    </div>
+  </div>
+</div>
+
+<style>
+  .roll-val { font-family: var(--font-mono); font-weight: 700; font-size: 1.2rem; min-width: 3ch; text-align: right; }
+  .winner-badge { color: #ffc65c; display: inline-flex; align-items: center; gap: 0.3rem; font-weight: 700; }
+</style>
+
+<script>
+  import { copy, randInt } from '../scripts/util';
+  document.querySelectorAll<HTMLElement>('[data-tool="loot-roll"]').forEach((root) => {
+    const s = JSON.parse(root.dataset.i18n!);
+    const players = root.querySelector<HTMLTextAreaElement>('[data-players]')!;
+    const item = root.querySelector<HTMLInputElement>('[data-item]')!;
+    const out = root.querySelector<HTMLElement>('[data-out]')!;
+    const err = root.querySelector<HTMLElement>('[data-error]')!;
+    const copyBtn = root.querySelector<HTMLButtonElement>('[data-copy-result]')!;
+    let text = '';
+
+    root.querySelector('[data-roll]')!.addEventListener('click', () => {
+      const names = [...new Set(players.value.split('\n').map((l) => l.trim()).filter(Boolean))];
+      if (names.length < 1) { err.textContent = s.needPlayers; players.setAttribute('aria-invalid', 'true'); return; }
+      err.textContent = '';
+      players.removeAttribute('aria-invalid');
+      const rolls = names.map((name) => ({ name, v: randInt(1, 100), tie: [] as number[] }));
+      // re-roll ties for the top spot
+      let top = rolls.filter((r) => r.v === Math.max(...rolls.map((x) => x.v)));
+      while (top.length > 1) {
+        top.forEach((r) => r.tie.push(randInt(1, 100)));
+        const best = Math.max(...top.map((r) => r.tie.at(-1)!));
+        top = top.filter((r) => r.tie.at(-1) === best);
+      }
+      const winner = top[0];
+      rolls.sort((a, b) => (a === winner ? -1 : b === winner ? 1 : b.v - a.v));
+      out.replaceChildren(...rolls.map((r) => {
+        const li = document.createElement('li');
+        li.className = 'row-item' + (r === winner ? ' highlight' : '');
+        const name = document.createElement('span');
+        name.className = 'grow';
+        name.textContent = r.name;
+        if (r === winner) {
+          const b = document.createElement('span');
+          b.className = 'winner-badge';
+          b.textContent = ` ★ ${s.winner}`;
+          name.append(b);
+        }
+        const v = document.createElement('span');
+        v.className = 'roll-val';
+        v.textContent = r.tie.length ? `${r.v} → ${r.tie.join(' → ')}` : String(r.v);
+        li.append(name, v);
+        return li;
+      }));
+      const title = item.value.trim();
+      text = `🎲 ${title ? `**${title}**` : s.roll}\n` + rolls.map((r) => `${r === winner ? '🏆' : '▫️'} ${r.name}: ${r.v}${r.tie.length ? ` (${r.tie.join(', ')})` : ''}`).join('\n');
+      copyBtn.hidden = false;
+    });
+    copyBtn.addEventListener('click', () => copy(text, s.copied));
+  });
+</script>

@@ -1,0 +1,107 @@
+---
+import Icon from '../Icon.astro';
+import BrandIcon from '../BrandIcon.astro';
+import { LOCALE_META, type Locale } from '../../i18n/config';
+import { useTranslations } from '../../i18n';
+import { wowAddons, otherProjects, type Project } from '../../data/projects';
+import { site } from '../../data/site';
+import { getRepos } from '../../lib/remote';
+
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const repos = await getRepos();
+const dateFmt = new Intl.DateTimeFormat(LOCALE_META[lang].intl, { month: 'short', year: 'numeric' });
+
+const info = (p: Project) => {
+  const r = repos[p.repo];
+  return {
+    url: r?.url ?? `https://github.com/${site.github}/${p.repo}`,
+    stars: r?.stars ?? 0,
+    language: r?.language ?? null,
+    updated: r?.updated ? dateFmt.format(new Date(r.updated)) : null,
+  };
+};
+---
+<section id="projects" class="section projects" aria-labelledby="projects-title">
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <p class="kicker">{t('projects.kicker')}</p>
+      <h2 id="projects-title" class="section-title">{t('projects.title')}</h2>
+      <p class="section-intro">{t('projects.intro')}</p>
+    </div>
+
+    <h3 class="group-title" data-reveal><Icon name="extension" />{t('projects.wowTitle')}</h3>
+    <ul class="grid grid-3 cards" role="list">
+      {wowAddons.map((p, i) => {
+        const r = info(p);
+        return (
+          <li class="card interactive project" data-tilt data-reveal style={`--i:${i % 3}`}>
+            <div class="project-top">
+              <span class="card-icon"><Icon name={p.icon} /></span>
+              {r.stars > 0 && <span class="meta stars" title={t('projects.stars')}><Icon name="star" filled />{r.stars}<span class="sr-only"> {t('projects.stars')}</span></span>}
+            </div>
+            <h4 class="project-title"><a class="stretched" href={r.url} target="_blank" rel="noopener">{p.title}</a></h4>
+            <p class="project-desc">{t(`projects.items.${p.id}`)}</p>
+            <p class="project-meta meta">
+              {r.language && <span class="lang-dot">{r.language}</span>}
+              {r.updated && <span>{t('projects.updated', { date: r.updated })}</span>}
+            </p>
+          </li>
+        );
+      })}
+    </ul>
+
+    <h3 class="group-title" data-reveal><Icon name="auto_stories" />{t('projects.otherTitle')}</h3>
+    <ul class="grid grid-3 cards" role="list">
+      {otherProjects.map((p, i) => {
+        const r = info(p);
+        return (
+          <li class="card interactive project compact" data-tilt data-reveal style={`--i:${i % 3}`}>
+            <div class="project-top">
+              <span class="card-icon"><Icon name={p.icon} /></span>
+            </div>
+            <h4 class="project-title"><a class="stretched" href={r.url} target="_blank" rel="noopener">{p.title}</a></h4>
+            <p class="project-desc">{t(`projects.items.${p.id}`)}</p>
+            <p class="project-meta meta">
+              {r.language && <span class="lang-dot">{r.language}</span>}
+              {r.updated && <span>{t('projects.updated', { date: r.updated })}</span>}
+            </p>
+          </li>
+        );
+      })}
+    </ul>
+
+    <div class="more" data-reveal>
+      <a class="btn" href={`https://github.com/${site.github}?tab=repositories`} target="_blank" rel="noopener">
+        <BrandIcon name="github" size={18} />{t('projects.allRepos')}<Icon name="arrow_outward" />
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .group-title {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 1.2rem;
+    margin: 0 0 1.25rem;
+    color: var(--text);
+  }
+  .group-title :global(.icon) { color: var(--accent); }
+  .cards { list-style: none; padding: 0; margin: 0 0 3rem; }
+  .project { display: flex; flex-direction: column; gap: 0.8rem; }
+  .project-top { display: flex; justify-content: space-between; align-items: center; }
+  .stars { display: inline-flex; align-items: center; gap: 0.25rem; color: #ffc65c; }
+  .project-title { font-size: 1.2rem; }
+  .project-title a { color: var(--text); text-decoration: none; }
+  .project:hover .project-title a { color: var(--accent); }
+  .project-desc { color: var(--text-2); flex: 1; }
+  .project-meta { display: flex; flex-wrap: wrap; gap: 1rem; }
+  .lang-dot { display: inline-flex; align-items: center; gap: 0.4rem; }
+  .lang-dot::before { content: ''; width: 9px; height: 9px; border-radius: 50%; background: var(--blue-400); }
+  .more { display: flex; justify-content: center; }
+  .project :global(a:focus-visible) { box-shadow: none; }
+  .project:has(a:focus-visible) { box-shadow: var(--focus); }
+</style>

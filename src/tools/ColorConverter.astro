@@ -1,0 +1,128 @@
+---
+import Icon from '../components/Icon.astro';
+interface Props { lang: string; strings: Record<string, any> }
+const { strings: s } = Astro.props;
+const rows = [
+  ['hex', 'HEX'], ['rgb', 'RGB'], ['hsl', 'HSL'], ['discord', s.discordInt],
+];
+---
+<div class="tool" data-tool="color-converter" data-i18n={JSON.stringify(s)}>
+  <div class="tool-row">
+    <div class="field">
+      <label for="cc-in">{s.color}</label>
+      <input id="cc-in" class="input mono" value="#00E1FF" spellcheck="false" autocomplete="off" aria-describedby="cc-err" data-in />
+    </div>
+    <div class="field" style="flex:0 0 auto">
+      <label for="cc-pick">{s.picker}</label>
+      <input id="cc-pick" type="color" value="#00e1ff" class="picker" data-pick />
+    </div>
+  </div>
+  <p class="error-text" id="cc-err" data-error role="alert"></p>
+
+  <div class="tool-cols">
+    <div class="swatch-big" data-swatch>
+      <span class="on-white">Aa</span><span class="on-black">Aa</span>
+    </div>
+    <ul class="list-plain">
+      {rows.map(([k, label]) => (
+        <li class="row-item">
+          <span class="grow"><span class="label">{label}</span><br /><code data-val={k}></code></span>
+          <button class="btn btn-sm" type="button" data-copy-val={k} aria-label={`${s.copy}: ${label}`}><Icon name="content_copy" />{s.copy}</button>
+        </li>
+      ))}
+      <li class="row-item"><span class="grow">{s.contrastWhite}</span><span class="tag" data-cw></span></li>
+      <li class="row-item"><span class="grow">{s.contrastBlack}</span><span class="tag" data-cb></span></li>
+    </ul>
+  </div>
+</div>
+
+<style>
+  .picker { width: 64px; height: 46px; padding: 0; border: 1px solid var(--border-strong); border-radius: 12px; background: none; cursor: pointer; }
+  .swatch-big { min-height: 220px; border-radius: var(--radius-lg); border: 1px solid var(--border); display: grid; grid-template-columns: 1fr 1fr; overflow: hidden; }
+  .swatch-big span { display: grid; place-items: center; font-family: var(--font-display); font-weight: 800; font-size: 2.5rem; }
+  .on-white { color: #fff; }
+  .on-black { color: #000; }
+</style>
+
+<script>
+  import { copy } from '../scripts/util';
+  type RGB = [number, number, number];
+  const clamp = (n: number, a = 0, b = 255) => Math.min(b, Math.max(a, n));
+  function parse(v: string): RGB | null {
+    const t = v.trim().toLowerCase();
+    let m = t.match(/^#?([0-9a-f]{3}|[0-9a-f]{6})$/);
+    if (m) {
+      const h = m[1].length === 3 ? m[1].replace(/./g, '$&$&') : m[1];
+      return [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16)) as RGB;
+    }
+    m = t.match(/^rgba?\(\s*(\d+)[\s,]+(\d+)[\s,]+(\d+)/);
+    if (m) return [+m[1], +m[2], +m[3]].map((n) => clamp(n)) as RGB;
+    m = t.match(/^hsla?\(\s*(-?[\d.]+)(?:deg)?[\s,]+([\d.]+)%[\s,]+([\d.]+)%/);
+    if (m) return hslToRgb(+m[1], +m[2] / 100, +m[3] / 100);
+    if (/^\d+$/.test(t) && +t <= 0xffffff) { const n = +t; return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; }
+    return null;
+  }
+  function hslToRgb(h: number, s: number, l: number): RGB {
+    h = ((h % 360) + 360) % 360;
+    const k = (n: number) => (n + h / 30) % 12;
+    const a = s * Math.min(l, 1 - l);
+    const f = (n: number) => l - a * Math.max(-1, Math.min(k(n) - 3, Math.min(9 - k(n), 1)));
+    return [f(0), f(8), f(4)].map((x) => Math.round(x * 255)) as RGB;
+  }
+  function rgbToHsl([r, g, b]: RGB) {
+    r /= 255; g /= 255; b /= 255;
+    const max = Math.max(r, g, b), min = Math.min(r, g, b);
+    const l = (max + min) / 2;
+    let h = 0, s = 0;
+    if (max !== min) {
+      const d = max - min;
+      s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+      h = max === r ? (g - b) / d + (g < b ? 6 : 0) : max === g ? (b - r) / d + 2 : (r - g) / d + 4;
+      h *= 60;
+    }
+    return [Math.round(h), Math.round(s * 100), Math.round(l * 100)];
+  }
+  const lum = (rgb: RGB) => {
+    const [r, g, b] = rgb.map((c) => { c /= 255; return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); });
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  };
+  const ratio = (a: number, b: number) => (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+
+  document.querySelectorAll<HTMLElement>('[data-tool="color-converter"]').forEach((root) => {
+    const s = JSON.parse(root.dataset.i18n!);
+    const input = root.querySelector<HTMLInputElement>('[data-in]')!;
+    const pick = root.querySelector<HTMLInputElement>('[data-pick]')!;
+    const err = root.querySelector<HTMLElement>('[data-error]')!;
+    const swatch = root.querySelector<HTMLElement>('[data-swatch]')!;
+    const vals: Record<string, string> = {};
+
+    const update = (rgb: RGB, fromPicker = false) => {
+      const hex = '#' + rgb.map((c) => c.toString(16).padStart(2, '0')).join('').toUpperCase();
+      const [h, sat, l] = rgbToHsl(rgb);
+      vals.hex = hex;
+      vals.rgb = `rgb(${rgb.join(', ')})`;
+      vals.hsl = `hsl(${h}, ${sat}%, ${l}%)`;
+      vals.discord = String((rgb[0] << 16) + (rgb[1] << 8) + rgb[2]);
+      root.querySelectorAll<HTMLElement>('[data-val]').forEach((el) => (el.textContent = vals[el.dataset.val!]));
+      swatch.style.background = hex;
+      const L = lum(rgb);
+      const cw = ratio(L, 1), cb = ratio(L, 0);
+      root.querySelector('[data-cw]')!.textContent = `${cw.toFixed(2)}:1 · ${cw >= 4.5 ? s.pass : s.fail}`;
+      root.querySelector('[data-cb]')!.textContent = `${cb.toFixed(2)}:1 · ${cb >= 4.5 ? s.pass : s.fail}`;
+      if (!fromPicker) pick.value = hex.toLowerCase();
+    };
+    input.addEventListener('input', () => {
+      const rgb = parse(input.value);
+      if (!rgb) { err.textContent = s.invalid; input.setAttribute('aria-invalid', 'true'); return; }
+      err.textContent = '';
+      input.removeAttribute('aria-invalid');
+      update(rgb);
+    });
+    pick.addEventListener('input', () => { input.value = pick.value.toUpperCase(); err.textContent = ''; update(parse(pick.value)!, true); });
+    root.addEventListener('click', (e) => {
+      const b = (e.target as HTMLElement).closest<HTMLElement>('[data-copy-val]');
+      if (b) copy(vals[b.dataset.copyVal!], s.copied);
+    });
+    update(parse(input.value)!);
+  });
+</script>

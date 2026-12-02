@@ -1,0 +1,412 @@
+{
+  "meta": {
+    "title": "Finland · Développeur, gamer, créateur de communautés",
+    "description": "Le coin d'internet de Finland : addons pour World of Warcraft: Forever, outils gratuits pour Discord, le jeu vidéo et le jeu de rôle, les communautés que je gère et mes lives sur Twitch."
+  },
+  "nav": {
+    "home": "Finland, page d'accueil",
+    "main": "Principal",
+    "about": "À propos",
+    "projects": "Projets",
+    "gaming": "Gaming",
+    "community": "Communauté",
+    "stream": "Live",
+    "tools": "Outils",
+    "live": "En direct",
+    "language": "Langue",
+    "toDark": "Passer au thème sombre",
+    "toLight": "Passer au thème clair",
+    "motionScenic": "Animations spectaculaires",
+    "motionReduced": "Ton système demande moins d'animations, le mode spectaculaire reste donc désactivé.",
+    "motionOn": "Mode spectaculaire activé",
+    "motionOff": "Mode équilibré activé",
+    "menu": "Menu",
+    "close": "Fermer",
+    "skip": "Aller au contenu"
+  },
+  "hero": {
+    "eyebrow": "Développeur · Gamer · Créateur de communautés",
+    "tagline": "Je code pour le travail et par passion, je raide avec ma guilde le soir et, entre les deux, je construis des communautés sur Discord.",
+    "ctaTools": "Ouvrir la boîte à outils",
+    "ctaCommunity": "Rejoindre {name}",
+    "chipsLabel": "Ce que je fais",
+    "chipDev": "Software & agentic engineer",
+    "chipGamer": "MMORPG, MOBA, RTS, FPS",
+    "chipCommunity": "Fondateur et admin sur Discord",
+    "chipStream": "Lives sur Twitch",
+    "bearLabel": "L'ours polaire. Clique dessus plusieurs fois.",
+    "scroll": "Défiler"
+  },
+  "about": {
+    "kicker": "à propos",
+    "title": "Player one, prêt",
+    "p1": "Je suis Finland, ingénieur logiciel et agents IA, basé en Italie. Le jour, je construis des systèmes pour les entreprises ; le soir, des choses pour les jeux et les communautés que j'aime.",
+    "p2": "Concrètement : des addons pour World of Warcraft: Forever, des outils pour les serveurs Discord, des campagnes de jeu de rôle et beaucoup de lore. Ces derniers temps, je travaille avec des agents IA et j'affine des modèles pour prototyper plus vite.",
+    "p3": "Avant tout, j'aime construire à plusieurs. Si tu fais partie d'une de mes communautés, une bonne partie de ce site a été pensée pour toi.",
+    "sheetTitle": "Fiche de personnage",
+    "level": "niv. 60",
+    "sheet": {
+      "class": "Classe",
+      "classValue": "Software & Agentic Engineer",
+      "guild": "Guilde principale",
+      "guildValue": "Nebula",
+      "faction": "Faction",
+      "factionValue": "Horde",
+      "origin": "Chez moi",
+      "originValue": "Italie"
+    },
+    "statsTitle": "Caractéristiques",
+    "stats": {
+      "code": "Code",
+      "design": "Game design",
+      "lore": "Lore et narration",
+      "community": "Communauté",
+      "ai": "IA et agents"
+    },
+    "questTitle": "Journal de quêtes",
+    "quests": {
+      "q1": "Peaufiner mes addons pour WoW: Forever",
+      "q2": "Ajouter de nouveaux outils à ce site",
+      "q3": "Lancer un live sur Twitch quand j'ai le temps"
+    }
+  },
+  "projects": {
+    "kicker": "projets",
+    "title": "Forgés dans le Lua et le lore",
+    "intro": "Ce que je construis sur mon temps libre. Les addons pour WoW: Forever sont en pair-à-pair : pas de serveur, tu installes et tu joues.",
+    "wowTitle": "Addons pour World of Warcraft: Forever",
+    "otherTitle": "Design, lore et IA",
+    "stars": "étoiles",
+    "updated": "Mis à jour : {date}",
+    "allRepos": "Tous mes dépôts",
+    "items": {
+      "accord": "Une fenêtre de guilde plus riche : liste étendue, métiers et recettes, demandes à la banque de guilde, outils de raid et de butin, recherche de guildes. En 9 langues.",
+      "threatwarden": "Moniteur de menace et coach de combat : il te prévient avant que tu prennes l'aggro, enregistre les combats et explique ce qui s'est passé.",
+      "prestige": "Rangs de prestige, badges et classements qui récompensent ce que tu accomplis : 35 rangs dans 8 catégories.",
+      "guildFinder": "Recherche de guilde en jeu : parcours les guildes par langue, activité, horaires et classes recherchées, puis postule en un clic.",
+      "unspoken": "Un compagnon narratif qui donne vie aux pensées tues et aux histoires jamais racontées pendant que tu joues.",
+      "dkp": "Système de butin à crédits pour les raids : un partage juste et vérifiable. Créé pour la guilde italienne Nebula.",
+      "wowProposal": "Une proposition de design de la communauté : aventures de niveau 60 pensées pour le groupe, progression horizontale et monde vivant.",
+      "loreforge": "Un centre de connaissances pour l'édition, le développement narratif, les archives de recherche et la documentation à long terme.",
+      "runeterra": "Une base de connaissances sur le lore de Runeterra, entretenue par un LLM, pour écrire de la fiction originale."
+    }
+  },
+  "gaming": {
+    "kicker": "gaming",
+    "title": "Où me trouver en jeu",
+    "intro": "Je joue un peu à tout, des longs raids en MMORPG aux parties rapides de MOBA. Si tu me vois en ligne, passe dire bonjour.",
+    "filterLabel": "Filtrer par genre",
+    "all": "Tous",
+    "genres": {
+      "mmorpg": "MMORPG",
+      "moba": "MOBA",
+      "rts": "RTS",
+      "survival": "Survie",
+      "fps": "FPS"
+    },
+    "favorite": "Jeu principal",
+    "fields": {
+      "faction": "Faction",
+      "realm": "Royaume",
+      "role": "Rôle",
+      "civ": "Civilisation préférée",
+      "main": "Main",
+      "playstyle": "Ce que je fais"
+    },
+    "values": {
+      "horde": "Horde",
+      "normal": "Normal",
+      "support": "Support",
+      "huns": "Huns",
+      "killjoy": "Killjoy",
+      "lucio": "Lúcio",
+      "albion": "PvE dans les zones sûres, surtout des donjons",
+      "valheim": "Construire : bases, halls et villages"
+    },
+    "moreSoon": "D'autres jeux arriveront ici au fil de mes découvertes."
+  },
+  "community": {
+    "kicker": "communauté",
+    "title": "Guildes et serveurs que je gère",
+    "intro": "Je fonde, conçois et gère des communautés sur Discord. Choisis-en une et viens dire bonjour.",
+    "main": "Communauté principale",
+    "lang": {
+      "it": "Italienne",
+      "intl": "Internationale",
+      "multi": "Tout le monde est bienvenu"
+    },
+    "items": {
+      "nebula": "La communauté italienne, et ma principale : vie de guilde, raids, événements et bonne compagnie.",
+      "finland": "Mon hub personnel : nouvelles des addons, des outils, des lives et de tout ce que je construis.",
+      "sparkle": "Ma plus ancienne communauté internationale, toujours ouverte à ceux qui veulent passer."
+    },
+    "rolesLabel": "Mon rôle",
+    "roles": {
+      "founder": "Fondateur",
+      "admin": "Admin",
+      "designer": "Designer"
+    },
+    "members": { "one": "{n} membre", "other": "{n} membres" },
+    "online": "{n} en ligne",
+    "join": "Rejoindre {name}"
+  },
+  "stream": {
+    "kicker": "live",
+    "title": "En live sur Twitch, de temps en temps",
+    "intro": "Quand j'ai un peu de temps libre, je lance un live. Passe, dis bonjour dans le chat et dis-moi à quoi jouer la prochaine fois.",
+    "checking": "Vérification du statut…",
+    "live": "En direct",
+    "offline": "Hors ligne pour le moment",
+    "liveFor": "En direct depuis {time}",
+    "follow": "Suivre sur Twitch",
+    "loadPlayer": "Charger le lecteur Twitch",
+    "privacy": "Le lecteur ne se charge que si tu cliques : d'ici là, Twitch ne reçoit aucune donnée sur ta visite.",
+    "playerTitle": "Le live Twitch de Finland"
+  },
+  "tools": {
+    "pageTitle": "Outils",
+    "kicker": "boîte à outils",
+    "title": "Des outils gratuits pour joueurs et devs",
+    "intro": "De petits utilitaires que j'ai faits pour moi et mes communautés. Ils tournent dans ton navigateur : ce que tu tapes ne quitte jamais ton appareil.",
+    "viewAll": "Voir tous les outils",
+    "search": "Rechercher un outil",
+    "noResults": "Aucun outil ne correspond. Essaie un autre mot.",
+    "open": "Ouvrir",
+    "moreSoon": "D'autres outils arrivent. Une idée ? Écris-moi sur Discord.",
+    "privacy": "Fonctionne en local dans ton navigateur",
+    "back": "Outils",
+    "breadcrumb": "Fil d'Ariane",
+    "related": "Autres outils : {category}",
+    "categories": {
+      "discord": { "name": "Discord", "desc": "Horodatages, texte coloré et aides pour les admins et les membres." },
+      "gaming": { "name": "Gaming", "desc": "Équipes équilibrées, jets de butin et un coach de build orders." },
+      "ttrpg": { "name": "Jeu de rôle et D&D", "desc": "Dés, initiative et noms pour ta prochaine séance." },
+      "dev": { "name": "Développeurs", "desc": "Des aides du quotidien pour le JSON, l'encodage et les couleurs." }
+    },
+    "common": {
+      "copy": "Copier",
+      "copied": "Copié dans le presse-papiers",
+      "clear": "Effacer",
+      "input": "Entrée",
+      "output": "Sortie"
+    },
+    "discord-timestamp": {
+      "name": "Horodatages Discord",
+      "desc": "Transforme une date en horodatage Discord que chacun voit dans son propre fuseau horaire.",
+      "date": "Date et heure",
+      "now": "Maintenant",
+      "formatsLabel": "Formats d'horodatage",
+      "formats": {
+        "t": "Heure courte",
+        "T": "Heure longue",
+        "d": "Date courte",
+        "D": "Date longue",
+        "f": "Date et heure",
+        "F": "Date complète et heure",
+        "R": "Relatif"
+      },
+      "tip": "Colle le code dans un message Discord : chaque membre le voit dans son fuseau horaire et sa langue."
+    },
+    "discord-ansi": {
+      "name": "Texte coloré pour Discord",
+      "desc": "Écris du texte coloré, en gras et souligné pour Discord avec les blocs de code ANSI.",
+      "editor": "Ton texte",
+      "help": "Sélectionne une partie du texte, puis choisis une couleur ou un style.",
+      "sample": "Bienvenue sur Nebula ! Raid ce soir à 21h00.",
+      "fg": "Couleur du texte",
+      "bg": "Fond",
+      "colors": {
+        "gray": "Gris", "red": "Rouge", "green": "Vert", "yellow": "Jaune",
+        "blue": "Bleu", "pink": "Rose", "cyan": "Cyan", "white": "Blanc",
+        "darkBlue": "Bleu foncé", "orange": "Orange", "slate": "Ardoise", "grayBlue": "Gris bleuté",
+        "lightGray": "Gris clair", "indigo": "Indigo", "silver": "Argent", "cream": "Crème"
+      },
+      "bold": "Gras",
+      "underline": "Souligné",
+      "resetStyle": "Retirer le style",
+      "output": "Message à coller dans Discord"
+    },
+    "team-balancer": {
+      "name": "Équilibreur d'équipes",
+      "desc": "Répartis les joueurs en équipes équilibrées, au hasard ou selon leur score.",
+      "players": "Joueurs",
+      "placeholder": "Thrall, 1800\nJaina, 1650\nSylvanas\n…",
+      "playersHelp": "Un par ligne. Ajoute un score après une virgule pour équilibrer selon le niveau, par exemple Thrall, 1800.",
+      "teams": "Nombre d'équipes",
+      "make": "Créer les équipes",
+      "copyAll": "Copier pour Discord",
+      "needPlayers": "Ajoute au moins deux joueurs.",
+      "team": "Équipe {n}",
+      "total": "Total"
+    },
+    "loot-roll": {
+      "name": "Jet de butin",
+      "desc": "Des jets équitables de 1 à 100 pour le butin de raid, avec un résultat à coller dans le chat.",
+      "item": "Objet",
+      "itemPlaceholder": "Épée légendaire",
+      "players": "Qui lance",
+      "playersHelp": "Un nom par ligne.",
+      "roll": "Lancer",
+      "copyResult": "Copier pour Discord",
+      "needPlayers": "Ajoute au moins un nom.",
+      "winner": "Gagnant",
+      "fairness": "Les jets utilisent le générateur aléatoire cryptographique de ton navigateur. Les égalités pour la première place sont relancées automatiquement."
+    },
+    "aoe2-coach": {
+      "name": "Coach de build orders AoE2",
+      "desc": "Te dit où envoyer chaque nouveau villageois, au rythme de ton forum.",
+      "build": "Build order",
+      "builds": {
+        "scouts": "Éclaireurs, Âge féodal à 21 villageois",
+        "archers": "Archers, Âge féodal à 23 villageois"
+      },
+      "speed": "Vitesse de jeu",
+      "speedNormal": "Normale (1,7×)",
+      "speedSlow": "Lente (1,0×)",
+      "start": "Démarrer",
+      "pause": "Pause",
+      "skip": "Villageois suivant",
+      "reset": "Recommencer",
+      "sound": "Bip à chaque villageois",
+      "showAll": "Voir tout le build",
+      "villager": "Villageois {n}",
+      "next": "Ensuite",
+      "done": "Build terminé. Bonne chance !",
+      "note": "Lance le coach au début de la partie. Les villageois 1 à 3 arrivent avec ton forum. Ce sont des builds simplifiés pour apprendre, pas des timings de pro.",
+      "tasks": {
+        "sheep": "Moutons",
+        "lumberCamp": "Bois (construis un camp de bûcherons)",
+        "lureBoar": "Attire le sanglier",
+        "millBerries": "Construis un moulin près des baies",
+        "berries": "Baies",
+        "lureBoar2": "Attire le deuxième sanglier, puis nourriture",
+        "lumberCamp2": "Bois (deuxième camp de bûcherons)",
+        "goldCamp": "Or (construis un camp de mineurs)",
+        "feudal": "Passe à l'Âge féodal"
+      }
+    },
+    "dice-roller": {
+      "name": "Lanceur de dés",
+      "desc": "Lance n'importe quel dé en notation standard, comme 2d6+3, 4d6kh3 ou un d20 avec avantage.",
+      "quick": "Jets rapides",
+      "notation": "Dés",
+      "notationHelp": "Exemples : 1d20, 2d6+3, 4d6kh3 (garder les 3 meilleurs), 2d20kl1.",
+      "roll": "Lancer",
+      "d20mode": "Mode d20",
+      "advantage": "Avantage",
+      "disadvantage": "Désavantage",
+      "total": "Total",
+      "history": "Historique",
+      "clear": "Effacer",
+      "invalid": "Ce jet n'est pas valide. Essaie quelque chose comme 2d6+3."
+    },
+    "initiative-tracker": {
+      "name": "Suivi d'initiative",
+      "desc": "Garde le contrôle de l'ordre des tours, des rounds et des points de vie en combat.",
+      "nameLabel": "Nom",
+      "init": "Initiative",
+      "hp": "PV",
+      "add": "Ajouter",
+      "needFields": "Saisis un nom et une valeur d'initiative.",
+      "next": "Tour suivant",
+      "clearAll": "Tout effacer",
+      "round": "Round {n}",
+      "current": "tour en cours",
+      "empty": "Ajoute le groupe et les monstres pour commencer le combat.",
+      "amount": "Quantité",
+      "damage": "Dégâts",
+      "heal": "Soin",
+      "remove": "Retirer"
+    },
+    "fantasy-names": {
+      "name": "Générateur de noms fantasy",
+      "desc": "Des noms de personnages, de PNJ et de lieux dans plusieurs styles de fantasy classique.",
+      "style": "Style",
+      "styles": {
+        "elf": "Elfique",
+        "dwarf": "Nain",
+        "orc": "Orque",
+        "human": "Humain",
+        "place": "Lieux"
+      },
+      "generate": "Générer",
+      "tip": "Sélectionne un nom pour le copier."
+    },
+    "json-formatter": {
+      "name": "Formateur JSON",
+      "desc": "Formate, minifie, trie et valide du JSON, avec la position exacte de chaque erreur.",
+      "format": "Formater",
+      "minify": "Minifier",
+      "sortKeys": "Trier les clés",
+      "indent": "Indentation",
+      "valid": "JSON valide",
+      "invalidAt": "JSON invalide : vérifie la ligne {line}, colonne {col}.",
+      "invalid": "JSON invalide."
+    },
+    "encoder": {
+      "name": "Encodeur et décodeur",
+      "desc": "Encodage Base64, URL et hexadécimal, avec prise en charge complète de l'Unicode et des emojis.",
+      "mode": "Format",
+      "direction": "Sens",
+      "encode": "Encoder",
+      "decode": "Décoder",
+      "swap": "Inverser",
+      "error": "Ce texte ne peut pas être décodé en {format}."
+    },
+    "color-converter": {
+      "name": "Convertisseur de couleurs",
+      "desc": "Convertis HEX, RGB et HSL, obtiens la valeur décimale pour les embeds Discord et vérifie le contraste.",
+      "color": "Couleur",
+      "picker": "Choisir",
+      "discordInt": "Embed Discord (décimal)",
+      "contrastWhite": "Contraste avec un texte blanc",
+      "contrastBlack": "Contraste avec un texte noir",
+      "pass": "AA réussi",
+      "fail": "AA échoué",
+      "invalid": "Utilise un format comme #00E1FF, rgb(0, 225, 255) ou hsl(187, 100%, 50%)."
+    }
+  },
+  "contact": {
+    "kicker": "contact",
+    "title": "Où me trouver",
+    "intro": "Le plus rapide pour me joindre, c'est Discord : envoie-moi un message ou rejoins mon serveur. Tu me trouves aussi sur Twitch et GitHub.",
+    "discordUser": "Nom d'utilisateur Discord",
+    "copyUser": "Copier",
+    "joinServer": "Rejoindre le serveur de Finland",
+    "visitors": "Aventuriers passés par ici"
+  },
+  "footer": {
+    "madeWith": "Construit avec Astro, trop de café et un ours polaire.",
+    "links": "Ailleurs",
+    "source": "Code source",
+    "terminalHint": "Psst : appuie sur {key} pour le terminal",
+    "backToTop": "Haut de page"
+  },
+  "common": {
+    "copied": "Copié dans le presse-papiers"
+  },
+  "egg": {
+    "roar": "ROAR ! Tu as trouvé l'ours.",
+    "snow": "Qu'il neige"
+  },
+  "terminal": {
+    "title": "finland@nebula : terminal",
+    "placeholder": "Tape help puis Entrée",
+    "welcome": "Bienvenue, aventurier. Tape help pour voir ce que tu peux faire.",
+    "help": "help             cette liste\nwhoami           qui est Finland\nls / cd <nom>    lister les sections et y aller\nroll <dés>       lancer des dés, comme roll 2d6+3\ntheme dark|light changer de thème\nmotion scenic|balanced\nlang <code>      en it de es fr pt zh ko ja\ndiscord twitch github\nroar · snow · gg · date · clear · exit",
+    "whoami": "Finland : software & agentic engineer, main Horde, fondateur sur Discord, streamer à ses heures. Basé en Italie.",
+    "noSection": "Aucune section nommée {name}. Essaie ls.",
+    "rollUsage": "Utilisation : roll 2d6+3",
+    "done": "Fait : {v}",
+    "snowOn": "Il neige. Tape snow à nouveau pour arrêter.",
+    "snowOff": "La neige s'est arrêtée.",
+    "sudo": "Bien essayé. Seul le maître de guilde peut utiliser sudo.",
+    "bye": "À bientôt en Azeroth. o7",
+    "unknown": "Commande introuvable : {cmd}. Tape help."
+  },
+  "notFound": {
+    "title": "Perdu dans le brouillard de guerre",
+    "text": "Cette page n'existe pas, ou elle est partie AFK.",
+    "home": "Retour à la base"
+  }
+}

@@ -1,0 +1,412 @@
+{
+  "meta": {
+    "title": "Finland · 開発者、ゲーマー、コミュニティビルダー",
+    "description": "Finland のネット上の拠点：World of Warcraft: Forever のアドオン、Discord・ゲーム・TRPG 向けの無料ツール、運営しているコミュニティ、そして Twitch 配信。"
+  },
+  "nav": {
+    "home": "Finland ホーム",
+    "main": "メイン",
+    "about": "自己紹介",
+    "projects": "プロジェクト",
+    "gaming": "ゲーム",
+    "community": "コミュニティ",
+    "stream": "配信",
+    "tools": "ツール",
+    "live": "配信中",
+    "language": "言語",
+    "toDark": "ダークテーマに切り替え",
+    "toLight": "ライトテーマに切り替え",
+    "motionScenic": "演出強めのアニメーション",
+    "motionReduced": "システムで視差効果を減らす設定になっているため、演出モードはオフのままです。",
+    "motionOn": "演出モードをオンにしました",
+    "motionOff": "バランスモードをオンにしました",
+    "menu": "メニュー",
+    "close": "閉じる",
+    "skip": "本文へスキップ"
+  },
+  "hero": {
+    "eyebrow": "開発者 · ゲーマー · コミュニティビルダー",
+    "tagline": "仕事でも趣味でもコードを書き、夜はギルドとレイドに行き、その合間に Discord コミュニティを作っています。",
+    "ctaTools": "ツールボックスを開く",
+    "ctaCommunity": "{name} に参加",
+    "chipsLabel": "やっていること",
+    "chipDev": "ソフトウェア & エージェントエンジニア",
+    "chipGamer": "MMORPG、MOBA、RTS、FPS",
+    "chipCommunity": "Discord の創設者・管理者",
+    "chipStream": "Twitch で配信",
+    "bearLabel": "シロクマです。何回かクリックしてみて。",
+    "scroll": "スクロール"
+  },
+  "about": {
+    "kicker": "自己紹介",
+    "title": "プレイヤー1、準備完了",
+    "p1": "イタリア在住のソフトウェア & エージェントエンジニア、Finland です。昼は企業向けシステムを作り、夜は大好きなゲームとコミュニティのためのものを作っています。",
+    "p2": "World of Warcraft: Forever のアドオン、Discord サーバー向けツール、TRPG のキャンペーン、そしてたくさんの世界観設定。最近は AI エージェントと一緒に作業し、モデルをファインチューニングしてプロトタイプを素早く作っています。",
+    "p3": "何よりも、みんなで一緒に作るのが好きです。私のコミュニティにいるなら、このサイトの多くはあなたのために作りました。",
+    "sheetTitle": "キャラクターシート",
+    "level": "Lv 60",
+    "sheet": {
+      "class": "クラス",
+      "classValue": "ソフトウェア & エージェントエンジニア",
+      "guild": "メインギルド",
+      "guildValue": "Nebula",
+      "faction": "陣営",
+      "factionValue": "ホード",
+      "origin": "拠点",
+      "originValue": "イタリア"
+    },
+    "statsTitle": "ステータス",
+    "stats": {
+      "code": "コード",
+      "design": "ゲームデザイン",
+      "lore": "世界観と物語",
+      "community": "コミュニティ",
+      "ai": "AI とエージェント"
+    },
+    "questTitle": "クエストログ",
+    "quests": {
+      "q1": "WoW: Forever のアドオンを磨く",
+      "q2": "このサイトに新しいツールを追加する",
+      "q3": "時間があるときに Twitch で配信する"
+    }
+  },
+  "projects": {
+    "kicker": "プロジェクト",
+    "title": "Lua と伝承で鍛えたもの",
+    "intro": "空き時間に作っているものです。WoW: Forever のアドオンは P2P 方式なのでサーバー不要。インストールしてすぐ遊べます。",
+    "wowTitle": "World of Warcraft: Forever アドオン",
+    "otherTitle": "デザイン、世界観、AI",
+    "stars": "スター",
+    "updated": "更新：{date}",
+    "allRepos": "すべてのリポジトリ",
+    "items": {
+      "accord": "より充実したギルドウィンドウ：拡張メンバー一覧、専門職とレシピ、ギルドバンクへのリクエスト、レイドとルートのツール、ギルド検索。9 言語対応。",
+      "threatwarden": "ヘイトモニター兼戦闘コーチ：タゲを取る前に警告し、戦闘を記録して何が起きたかを説明します。",
+      "prestige": "達成したことに報いるプレステージランク、バッジ、ランキング：8 カテゴリ・35 ランク。",
+      "guildFinder": "ゲーム内ギルド検索：言語、活動量、スケジュール、募集クラスでギルドを探し、ワンクリックで応募できます。",
+      "unspoken": "プレイ中に、語られなかった想いや物語に命を吹き込む物語のお供。",
+      "dkp": "レイド向けのクレジット制ルートシステム：公平で検証可能な分配。イタリアのギルド Nebula のために作りました。",
+      "wowProposal": "コミュニティからのデザイン提案：グループ前提の Lv60 冒険、横方向の成長、生きた世界。",
+      "loreforge": "出版、物語開発、調査アーカイブ、長期的なドキュメントのためのナレッジハブ。",
+      "runeterra": "LLM が管理するルーンテラの世界観ナレッジベース。オリジナル小説の執筆用です。"
+    }
+  },
+  "gaming": {
+    "kicker": "ゲーム",
+    "title": "ゲーム内での居場所",
+    "intro": "長い MMORPG のレイドから手軽な MOBA の一戦まで、いろいろ遊んでいます。オンラインで見かけたら声をかけてね。",
+    "filterLabel": "ジャンルで絞り込む",
+    "all": "すべて",
+    "genres": {
+      "mmorpg": "MMORPG",
+      "moba": "MOBA",
+      "rts": "RTS",
+      "survival": "サバイバル",
+      "fps": "FPS"
+    },
+    "favorite": "メインのゲーム",
+    "fields": {
+      "faction": "陣営",
+      "realm": "レルム",
+      "role": "ロール",
+      "civ": "好きな文明",
+      "main": "メイン",
+      "playstyle": "やっていること"
+    },
+    "values": {
+      "horde": "ホード",
+      "normal": "ノーマル",
+      "support": "サポート",
+      "huns": "フン",
+      "killjoy": "キルジョイ",
+      "lucio": "ルシオ",
+      "albion": "安全地帯での PvE、特にダンジョン",
+      "valheim": "建築：拠点、館、村"
+    },
+    "moreSoon": "新しく始めたゲームはここに追加していきます。"
+  },
+  "community": {
+    "kicker": "コミュニティ",
+    "title": "運営しているギルドとサーバー",
+    "intro": "Discord コミュニティを立ち上げ、設計し、運営しています。気になるところに顔を出してみてください。",
+    "main": "メインコミュニティ",
+    "lang": {
+      "it": "イタリア語",
+      "intl": "インターナショナル",
+      "multi": "誰でも歓迎"
+    },
+    "items": {
+      "nebula": "イタリアのコミュニティで、私のメイン：ギルド生活、レイド、イベント、そして良い仲間。",
+      "finland": "個人のハブ：アドオン、ツール、配信、そして作っているものすべての最新情報。",
+      "sparkle": "以前から続く国際コミュニティ。今も誰でも立ち寄れます。"
+    },
+    "rolesLabel": "私の役割",
+    "roles": {
+      "founder": "創設者",
+      "admin": "管理者",
+      "designer": "デザイナー"
+    },
+    "members": { "one": "メンバー {n} 人", "other": "メンバー {n} 人" },
+    "online": "{n} 人がオンライン",
+    "join": "{name} に参加"
+  },
+  "stream": {
+    "kicker": "配信",
+    "title": "ときどき Twitch で配信中",
+    "intro": "時間があるときに配信しています。チャットで挨拶して、次に何を遊ぶか教えてください。",
+    "checking": "状態を確認中…",
+    "live": "配信中",
+    "offline": "現在オフライン",
+    "liveFor": "配信中（{time}）",
+    "follow": "Twitch でフォロー",
+    "loadPlayer": "Twitch プレイヤーを読み込む",
+    "privacy": "プレイヤーはクリックしたときだけ読み込まれます。それまで Twitch にあなたの訪問データは送られません。",
+    "playerTitle": "Finland の Twitch 配信"
+  },
+  "tools": {
+    "pageTitle": "ツールボックス",
+    "kicker": "ツールボックス",
+    "title": "ゲーマーと開発者のための無料ツール",
+    "intro": "自分とコミュニティのために作った小さなユーティリティです。ブラウザ上で動くので、入力した内容が端末の外に出ることはありません。",
+    "viewAll": "すべてのツールを見る",
+    "search": "ツールを検索",
+    "noResults": "一致するツールがありません。別の言葉で試してください。",
+    "open": "開く",
+    "moreSoon": "ツールは今後も増えます。アイデアがあれば Discord で教えてください。",
+    "privacy": "ブラウザ内でローカルに動作",
+    "back": "ツール",
+    "breadcrumb": "パンくずリスト",
+    "related": "{category}のほかのツール",
+    "categories": {
+      "discord": { "name": "Discord", "desc": "タイムスタンプ、カラーテキスト、管理者とメンバー向けの便利ツール。" },
+      "gaming": { "name": "ゲーム", "desc": "公平なチーム分け、ルートのダイス、ビルドオーダーのコーチ。" },
+      "ttrpg": { "name": "TRPG と D&D", "desc": "次のセッションに使えるダイス、イニシアチブ、名前。" },
+      "dev": { "name": "開発者", "desc": "JSON、エンコード、色のための日常ツール。" }
+    },
+    "common": {
+      "copy": "コピー",
+      "copied": "クリップボードにコピーしました",
+      "clear": "クリア",
+      "input": "入力",
+      "output": "出力"
+    },
+    "discord-timestamp": {
+      "name": "Discord タイムスタンプ",
+      "desc": "日付を、各自のタイムゾーンで表示される Discord タイムスタンプに変換します。",
+      "date": "日時",
+      "now": "現在",
+      "formatsLabel": "タイムスタンプの形式",
+      "formats": {
+        "t": "短い時刻",
+        "T": "長い時刻",
+        "d": "短い日付",
+        "D": "長い日付",
+        "f": "日付と時刻",
+        "F": "曜日付きの日時",
+        "R": "相対時間"
+      },
+      "tip": "Discord のメッセージにコードを貼り付けると、メンバーそれぞれのタイムゾーンと言語で表示されます。"
+    },
+    "discord-ansi": {
+      "name": "Discord カラーテキスト",
+      "desc": "ANSI コードブロックで、Discord 用の色付き・太字・下線のテキストを作ります。",
+      "editor": "テキスト",
+      "help": "テキストの一部を選択してから、色やスタイルを選んでください。",
+      "sample": "Nebula へようこそ！今夜 21:00 からレイドです。",
+      "fg": "文字色",
+      "bg": "背景",
+      "colors": {
+        "gray": "グレー", "red": "赤", "green": "緑", "yellow": "黄",
+        "blue": "青", "pink": "ピンク", "cyan": "シアン", "white": "白",
+        "darkBlue": "紺", "orange": "オレンジ", "slate": "スレート", "grayBlue": "グレーブルー",
+        "lightGray": "ライトグレー", "indigo": "インディゴ", "silver": "シルバー", "cream": "クリーム"
+      },
+      "bold": "太字",
+      "underline": "下線",
+      "resetStyle": "スタイルを解除",
+      "output": "Discord に貼り付けるメッセージ"
+    },
+    "team-balancer": {
+      "name": "チームバランサー",
+      "desc": "プレイヤーをランダム、またはレーティングで公平なチームに分けます。",
+      "players": "プレイヤー",
+      "placeholder": "Thrall, 1800\nJaina, 1650\nSylvanas\n…",
+      "playersHelp": "1 行に 1 人。実力で分けるにはカンマの後にレーティングを書きます（例：Thrall, 1800）。",
+      "teams": "チーム数",
+      "make": "チームを作る",
+      "copyAll": "Discord 用にコピー",
+      "needPlayers": "プレイヤーを 2 人以上追加してください。",
+      "team": "チーム {n}",
+      "total": "合計"
+    },
+    "loot-roll": {
+      "name": "ルートロール",
+      "desc": "レイドのルート用に公平な 1〜100 のロール。結果はそのままチャットに貼れます。",
+      "item": "アイテム",
+      "itemPlaceholder": "伝説の剣",
+      "players": "ロールする人",
+      "playersHelp": "1 行に 1 名。",
+      "roll": "ロール",
+      "copyResult": "Discord 用にコピー",
+      "needPlayers": "名前を 1 つ以上追加してください。",
+      "winner": "当選",
+      "fairness": "ロールにはブラウザの暗号学的乱数生成器を使っています。1 位が同点の場合は自動で振り直します。"
+    },
+    "aoe2-coach": {
+      "name": "AoE2 ビルドオーダーコーチ",
+      "desc": "町の中心の生産タイミングに合わせて、新しい村人の行き先を教えます。",
+      "build": "ビルドオーダー",
+      "builds": {
+        "scouts": "斥候騎兵、村人 21 人で領主の時代",
+        "archers": "弓兵、村人 23 人で領主の時代"
+      },
+      "speed": "ゲーム速度",
+      "speedNormal": "標準 (1.7×)",
+      "speedSlow": "低速 (1.0×)",
+      "start": "開始",
+      "pause": "一時停止",
+      "skip": "次の村人",
+      "reset": "リセット",
+      "sound": "村人ごとに通知音",
+      "showAll": "ビルド全体を表示",
+      "villager": "村人 {n}",
+      "next": "次",
+      "done": "ビルド完了。健闘を祈ります！",
+      "note": "ゲーム開始と同時にコーチをスタートしてください。村人 1〜3 は町の中心と一緒に最初からいます。学習用に簡略化したビルドで、プロ並みのタイミングではありません。",
+      "tasks": {
+        "sheep": "羊",
+        "lumberCamp": "木（伐採所を建てる）",
+        "lureBoar": "イノシシを誘い込む",
+        "millBerries": "ベリーの近くに粉ひき所を建てる",
+        "berries": "ベリー",
+        "lureBoar2": "2 頭目のイノシシを誘い込み、その後は食料",
+        "lumberCamp2": "木（2 つ目の伐採所）",
+        "goldCamp": "金（採掘所を建てる）",
+        "feudal": "領主の時代へ進化"
+      }
+    },
+    "dice-roller": {
+      "name": "ダイスローラー",
+      "desc": "2d6+3、4d6kh3、有利付き d20 など、標準表記でどんなダイスも振れます。",
+      "quick": "クイックロール",
+      "notation": "ダイス",
+      "notationHelp": "例：1d20、2d6+3、4d6kh3（高い 3 つを残す）、2d20kl1",
+      "roll": "振る",
+      "d20mode": "d20 モード",
+      "advantage": "有利",
+      "disadvantage": "不利",
+      "total": "合計",
+      "history": "履歴",
+      "clear": "クリア",
+      "invalid": "そのロールは無効です。2d6+3 のように入力してください。"
+    },
+    "initiative-tracker": {
+      "name": "イニシアチブトラッカー",
+      "desc": "戦闘中の手番順、ラウンド、ヒットポイントを管理します。",
+      "nameLabel": "名前",
+      "init": "イニシアチブ",
+      "hp": "HP",
+      "add": "追加",
+      "needFields": "名前とイニシアチブの値を入力してください。",
+      "next": "次の手番",
+      "clearAll": "すべてクリア",
+      "round": "ラウンド {n}",
+      "current": "現在の手番",
+      "empty": "パーティとモンスターを追加して戦闘を始めましょう。",
+      "amount": "量",
+      "damage": "ダメージ",
+      "heal": "回復",
+      "remove": "削除"
+    },
+    "fantasy-names": {
+      "name": "ファンタジー名ジェネレーター",
+      "desc": "キャラクター、NPC、地名に使える、定番ファンタジー風の名前。",
+      "style": "スタイル",
+      "styles": {
+        "elf": "エルフ",
+        "dwarf": "ドワーフ",
+        "orc": "オーク",
+        "human": "人間",
+        "place": "地名"
+      },
+      "generate": "生成",
+      "tip": "名前を選ぶとコピーされます。"
+    },
+    "json-formatter": {
+      "name": "JSON フォーマッター",
+      "desc": "JSON の整形、圧縮、並べ替え、検証。エラーの位置も正確に示します。",
+      "format": "整形",
+      "minify": "圧縮",
+      "sortKeys": "キーを並べ替え",
+      "indent": "インデント",
+      "valid": "有効な JSON",
+      "invalidAt": "無効な JSON：{line} 行目、{col} 列目を確認してください。",
+      "invalid": "無効な JSON です。"
+    },
+    "encoder": {
+      "name": "エンコーダー & デコーダー",
+      "desc": "Base64、URL、16 進数のエンコード。Unicode と絵文字に完全対応。",
+      "mode": "形式",
+      "direction": "方向",
+      "encode": "エンコード",
+      "decode": "デコード",
+      "swap": "入れ替え",
+      "error": "このテキストは {format} としてデコードできません。"
+    },
+    "color-converter": {
+      "name": "カラーコンバーター",
+      "desc": "HEX、RGB、HSL を変換し、Discord 埋め込み用の 10 進数値を出して、コントラストも確認します。",
+      "color": "色",
+      "picker": "選択",
+      "discordInt": "Discord 埋め込み（10 進数）",
+      "contrastWhite": "白い文字とのコントラスト",
+      "contrastBlack": "黒い文字とのコントラスト",
+      "pass": "AA 合格",
+      "fail": "AA 不合格",
+      "invalid": "#00E1FF、rgb(0, 225, 255)、hsl(187, 100%, 50%) のような形式で入力してください。"
+    }
+  },
+  "contact": {
+    "kicker": "連絡先",
+    "title": "私の居場所",
+    "intro": "いちばん早い連絡手段は Discord です。メッセージを送るか、私のサーバーに参加してください。Twitch と GitHub にもいます。",
+    "discordUser": "Discord ユーザー名",
+    "copyUser": "コピー",
+    "joinServer": "Finland のサーバーに参加",
+    "visitors": "立ち寄った冒険者"
+  },
+  "footer": {
+    "madeWith": "Astro と、多すぎるコーヒーと、一頭のシロクマで作りました。",
+    "links": "ほかの場所",
+    "source": "ソースコード",
+    "terminalHint": "ないしょ：{key} でターミナルが開きます",
+    "backToTop": "ページの先頭へ"
+  },
+  "common": {
+    "copied": "クリップボードにコピーしました"
+  },
+  "egg": {
+    "roar": "ガオー！クマを見つけたね。",
+    "snow": "雪よ降れ"
+  },
+  "terminal": {
+    "title": "finland@nebula：ターミナル",
+    "placeholder": "help と入力して Enter",
+    "welcome": "ようこそ、冒険者。help と入力すると、できることが表示されます。",
+    "help": "help             この一覧\nwhoami           Finland とは\nls / cd <名前>   セクションの一覧と移動\nroll <ダイス>    ダイスを振る（例：roll 2d6+3）\ntheme dark|light テーマ切り替え\nmotion scenic|balanced\nlang <コード>    en it de es fr pt zh ko ja\ndiscord twitch github\nroar · snow · gg · date · clear · exit",
+    "whoami": "Finland：ソフトウェア & エージェントエンジニア、ホード派、Discord 創設者、ときどき配信者。イタリア在住。",
+    "noSection": "{name} というセクションはありません。ls を試してください。",
+    "rollUsage": "使い方：roll 2d6+3",
+    "done": "完了：{v}",
+    "snowOn": "雪が降っています。止めるにはもう一度 snow と入力してください。",
+    "snowOff": "雪がやみました。",
+    "sudo": "いい挑戦だね。sudo はギルドマスターしか使えません。",
+    "bye": "アゼロスで会おう。o7",
+    "unknown": "コマンドが見つかりません：{cmd}。help と入力してください。"
+  },
+  "notFound": {
+    "title": "戦場の霧で迷子に",
+    "text": "このページは存在しないか、離席中です。",
+    "home": "拠点に戻る"
+  }
+}

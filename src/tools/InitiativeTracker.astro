@@ -1,0 +1,152 @@
+---
+import Icon from '../components/Icon.astro';
+interface Props { lang: string; strings: Record<string, any> }
+const { strings: s } = Astro.props;
+---
+<div class="tool" data-tool="initiative-tracker" data-i18n={JSON.stringify(s)}>
+  <form class="tool-row" data-form>
+    <div class="field">
+      <label for="it-name">{s.nameLabel}</label>
+      <input id="it-name" class="input" required autocomplete="off" data-name />
+    </div>
+    <div class="field small">
+      <label for="it-init">{s.init}</label>
+      <input id="it-init" class="input" type="number" inputmode="numeric" required data-init />
+    </div>
+    <div class="field small">
+      <label for="it-hp">{s.hp}</label>
+      <input id="it-hp" class="input" type="number" inputmode="numeric" min="0" data-hp />
+    </div>
+    <button class="btn btn-primary" type="submit"><Icon name="add" />{s.add}</button>
+  </form>
+  <p class="error-text" data-error role="alert"></p>
+
+  <div class="tool-row bar">
+    <p class="round" data-round aria-live="polite"></p>
+    <div class="tool-actions">
+      <button class="btn btn-primary" type="button" data-next><Icon name="skip_next" />{s.next}</button>
+      <button class="btn btn-ghost" type="button" data-clear><Icon name="delete" />{s.clearAll}</button>
+    </div>
+  </div>
+
+  <ol class="list-plain" data-list></ol>
+  <p class="hint" data-empty>{s.empty}</p>
+</div>
+
+<style>
+  .field.small { flex: 0 1 120px; }
+  .bar { justify-content: space-between; align-items: center; }
+  .round { font-family: var(--font-display); font-weight: 800; font-size: 1.3rem; }
+  .init-badge { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 12px; background: var(--surface-2); font-family: var(--font-mono); font-weight: 700; flex: none; }
+  .row-item.current .init-badge { background: var(--accent); color: var(--accent-ink); }
+  .hp { display: flex; align-items: center; gap: 0.35rem; }
+  .hp input { width: 4.5rem; min-height: 40px; }
+  .hp-val { font-family: var(--font-mono); min-width: 3ch; text-align: right; }
+  .hp-val.down { color: var(--danger); }
+</style>
+
+<script>
+  import { format, store } from '../scripts/util';
+  interface C { id: number; name: string; init: number; hp: number | null }
+  document.querySelectorAll<HTMLElement>('[data-tool="initiative-tracker"]').forEach((root) => {
+    const s = JSON.parse(root.dataset.i18n!);
+    const form = root.querySelector<HTMLFormElement>('[data-form]')!;
+    const nameIn = root.querySelector<HTMLInputElement>('[data-name]')!;
+    const initIn = root.querySelector<HTMLInputElement>('[data-init]')!;
+    const hpIn = root.querySelector<HTMLInputElement>('[data-hp]')!;
+    const list = root.querySelector<HTMLElement>('[data-list]')!;
+    const roundEl = root.querySelector<HTMLElement>('[data-round]')!;
+    const empty = root.querySelector<HTMLElement>('[data-empty]')!;
+    const err = root.querySelector<HTMLElement>('[data-error]')!;
+    const saved = JSON.parse(store.get('initiative') ?? 'null');
+    let items: C[] = saved?.items ?? [];
+    let turn: number = saved?.turn ?? 0;
+    let round: number = saved?.round ?? 1;
+
+    const save = () => store.set('initiative', JSON.stringify({ items, turn, round }));
+    const sorted = () => [...items].sort((a, b) => b.init - a.init || a.id - b.id);
+
+    const render = () => {
+      const order = sorted();
+      if (turn >= order.length) turn = 0;
+      empty.hidden = order.length > 0;
+      roundEl.textContent = order.length ? format(s.round, { n: round }) : '';
+      list.replaceChildren(...order.map((c, i) => {
+        const li = document.createElement('li');
+        li.className = 'row-item' + (i === turn ? ' current' : '');
+        if (i === turn) li.setAttribute('aria-current', 'step');
+        const badge = document.createElement('span');
+        badge.className = 'init-badge';
+        badge.textContent = String(c.init);
+        const name = document.createElement('span');
+        name.className = 'grow';
+        name.textContent = c.name;
+        if (i === turn) {
+          const sr = document.createElement('span');
+          sr.className = 'sr-only';
+          sr.textContent = ` (${s.current})`;
+          name.append(sr);
+        }
+        li.append(badge, name);
+        if (c.hp !== null) {
+          const hp = document.createElement('span');
+          hp.className = 'hp';
+          const val = document.createElement('span');
+          val.className = 'hp-val' + (c.hp <= 0 ? ' down' : '');
+          val.textContent = `${c.hp} ${s.hp}`;
+          const amt = document.createElement('input');
+          amt.type = 'number';
+          amt.className = 'input';
+          amt.inputMode = 'numeric';
+          amt.setAttribute('aria-label', `${s.amount}: ${c.name}`);
+          const dmg = document.createElement('button');
+          dmg.type = 'button';
+          dmg.className = 'btn btn-sm';
+          dmg.textContent = '−';
+          dmg.setAttribute('aria-label', `${s.damage}: ${c.name}`);
+          dmg.title = s.damage;
+          dmg.onclick = () => { c.hp = (c.hp ?? 0) - (Number(amt.value) || 1); save(); render(); };
+          const heal = document.createElement('button');
+          heal.type = 'button';
+          heal.className = 'btn btn-sm';
+          heal.textContent = '+';
+          heal.setAttribute('aria-label', `${s.heal}: ${c.name}`);
+          heal.title = s.heal;
+          heal.onclick = () => { c.hp = (c.hp ?? 0) + (Number(amt.value) || 1); save(); render(); };
+          hp.append(val, amt, dmg, heal);
+          li.append(hp);
+        }
+        const rm = document.createElement('button');
+        rm.type = 'button';
+        rm.className = 'btn btn-sm btn-ghost';
+        rm.textContent = '✕';
+        rm.setAttribute('aria-label', `${s.remove}: ${c.name}`);
+        rm.onclick = () => { items = items.filter((x) => x !== c); save(); render(); };
+        li.append(rm);
+        return li;
+      }));
+    };
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!nameIn.value.trim() || initIn.value === '') { err.textContent = s.needFields; return; }
+      err.textContent = '';
+      items.push({ id: Date.now(), name: nameIn.value.trim(), init: Number(initIn.value), hp: hpIn.value === '' ? null : Number(hpIn.value) });
+      nameIn.value = '';
+      initIn.value = '';
+      hpIn.value = '';
+      nameIn.focus();
+      save();
+      render();
+    });
+    root.querySelector('[data-next]')!.addEventListener('click', () => {
+      if (!items.length) return;
+      turn++;
+      if (turn >= items.length) { turn = 0; round++; }
+      save();
+      render();
+    });
+    root.querySelector('[data-clear]')!.addEventListener('click', () => { items = []; turn = 0; round = 1; save(); render(); });
+    render();
+  });
+</script>

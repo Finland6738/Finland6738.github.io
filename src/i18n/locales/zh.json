@@ -1,0 +1,412 @@
+{
+  "meta": {
+    "title": "Finland · 开发者、玩家、社区建设者",
+    "description": "Finland 的网上小天地：《魔兽世界：Forever》插件、免费的 Discord、游戏和桌面角色扮演工具、我运营的社区，以及我的 Twitch 直播。"
+  },
+  "nav": {
+    "home": "Finland 首页",
+    "main": "主导航",
+    "about": "关于我",
+    "projects": "项目",
+    "gaming": "游戏",
+    "community": "社区",
+    "stream": "直播",
+    "tools": "工具",
+    "live": "直播中",
+    "language": "语言",
+    "toDark": "切换到深色主题",
+    "toLight": "切换到浅色主题",
+    "motionScenic": "炫酷动画",
+    "motionReduced": "你的系统设置了减少动态效果，所以炫酷模式保持关闭。",
+    "motionOn": "已开启炫酷模式",
+    "motionOff": "已开启均衡模式",
+    "menu": "菜单",
+    "close": "关闭",
+    "skip": "跳到正文"
+  },
+  "hero": {
+    "eyebrow": "开发者 · 玩家 · 社区建设者",
+    "tagline": "写代码是我的工作也是我的爱好，晚上和公会一起打团，其余时间在 Discord 上经营社区。",
+    "ctaTools": "打开工具箱",
+    "ctaCommunity": "加入 {name}",
+    "chipsLabel": "我在做什么",
+    "chipDev": "软件与智能体工程师",
+    "chipGamer": "MMORPG、MOBA、RTS、FPS",
+    "chipCommunity": "Discord 创始人兼管理员",
+    "chipStream": "Twitch 直播",
+    "bearLabel": "北极熊。多点几下试试。",
+    "scroll": "向下滚动"
+  },
+  "about": {
+    "kicker": "关于我",
+    "title": "一号玩家，准备就绪",
+    "p1": "我是 Finland，来自意大利的软件与智能体工程师。白天我构建企业级系统，晚上为我热爱的游戏和社区做东西。",
+    "p2": "包括《魔兽世界：Forever》插件、Discord 服务器工具、桌面角色扮演战役，还有大量世界观设定。最近我和 AI 智能体一起工作，并微调模型来更快地做原型。",
+    "p3": "我最喜欢的是大家一起创造。如果你在我的某个社区里，这个网站有很大一部分就是为你做的。",
+    "sheetTitle": "角色卡",
+    "level": "60 级",
+    "sheet": {
+      "class": "职业",
+      "classValue": "软件与智能体工程师",
+      "guild": "主公会",
+      "guildValue": "Nebula",
+      "faction": "阵营",
+      "factionValue": "部落",
+      "origin": "所在地",
+      "originValue": "意大利"
+    },
+    "statsTitle": "属性",
+    "stats": {
+      "code": "编程",
+      "design": "游戏设计",
+      "lore": "世界观与叙事",
+      "community": "社区",
+      "ai": "AI 与智能体"
+    },
+    "questTitle": "任务日志",
+    "quests": {
+      "q1": "打磨我的《魔兽世界：Forever》插件",
+      "q2": "为这个网站添加新工具",
+      "q3": "有空时在 Twitch 开播"
+    }
+  },
+  "projects": {
+    "kicker": "项目",
+    "title": "以 Lua 与传说锻造",
+    "intro": "这些是我业余时间做的东西。《魔兽世界：Forever》插件采用点对点方式：不需要服务器，安装即可使用。",
+    "wowTitle": "《魔兽世界：Forever》插件",
+    "otherTitle": "设计、世界观与 AI",
+    "stars": "星标",
+    "updated": "更新于 {date}",
+    "allRepos": "我的全部仓库",
+    "items": {
+      "accord": "更丰富的公会窗口：扩展成员名单、专业与配方、公会银行申请、团队与拾取工具、公会发现。支持 9 种语言。",
+      "threatwarden": "仇恨监控与战斗教练：在你拉到仇恨前提醒你，记录战斗并解释发生了什么。",
+      "prestige": "声望等级、徽章和排行榜，奖励你完成的内容：8 个类别共 35 个等级。",
+      "guildFinder": "游戏内公会查找：按语言、活跃度、时间安排和所需职业浏览公会，一键申请。",
+      "unspoken": "一个叙事伙伴，在你游戏时让未说出口的想法和未讲述的故事变得鲜活。",
+      "dkp": "基于积分的团队拾取系统：公平、可验证的分配方式。为意大利公会 Nebula 打造。",
+      "wowProposal": "来自社区的设计提案：以小队为核心的 60 级冒险、横向成长和一个鲜活的世界。",
+      "loreforge": "一个知识中心，用于出版、叙事开发、研究档案和长期文档。",
+      "runeterra": "由 LLM 维护的符文之地世界观知识库，用于创作原创小说。"
+    }
+  },
+  "gaming": {
+    "kicker": "游戏",
+    "title": "在游戏里哪里能找到我",
+    "intro": "我什么游戏都玩一点，从漫长的 MMORPG 团本到快节奏的 MOBA 对局。看到我在线就来打个招呼吧。",
+    "filterLabel": "按类型筛选",
+    "all": "全部",
+    "genres": {
+      "mmorpg": "MMORPG",
+      "moba": "MOBA",
+      "rts": "即时战略",
+      "survival": "生存",
+      "fps": "FPS"
+    },
+    "favorite": "主玩游戏",
+    "fields": {
+      "faction": "阵营",
+      "realm": "服务器",
+      "role": "位置",
+      "civ": "最爱文明",
+      "main": "本命",
+      "playstyle": "我在玩什么"
+    },
+    "values": {
+      "horde": "部落",
+      "normal": "普通",
+      "support": "辅助",
+      "huns": "匈人",
+      "killjoy": "奇乐",
+      "lucio": "卢西奥",
+      "albion": "在安全区 PvE，以地下城为主",
+      "valheim": "建造：基地、大厅和村庄"
+    },
+    "moreSoon": "开始玩新游戏后，会陆续加到这里。"
+  },
+  "community": {
+    "kicker": "社区",
+    "title": "我运营的公会和服务器",
+    "intro": "我在 Discord 上创立、设计并运营社区。挑一个进来打个招呼吧。",
+    "main": "主社区",
+    "lang": {
+      "it": "意大利语",
+      "intl": "国际",
+      "multi": "欢迎所有人"
+    },
+    "items": {
+      "nebula": "意大利社区，也是我的主社区：公会生活、团本、活动和好伙伴。",
+      "finland": "我的个人中心：插件、工具、直播以及我所做一切的最新消息。",
+      "sparkle": "我较早的国际社区，依然欢迎任何人来看看。"
+    },
+    "rolesLabel": "我的角色",
+    "roles": {
+      "founder": "创始人",
+      "admin": "管理员",
+      "designer": "设计师"
+    },
+    "members": { "one": "{n} 名成员", "other": "{n} 名成员" },
+    "online": "{n} 人在线",
+    "join": "加入 {name}"
+  },
+  "stream": {
+    "kicker": "直播",
+    "title": "偶尔在 Twitch 直播",
+    "intro": "有空的时候我会开播。来聊天室打个招呼，告诉我下次玩什么。",
+    "checking": "正在检查状态…",
+    "live": "正在直播",
+    "offline": "当前未开播",
+    "liveFor": "正在直播，已开播 {time}",
+    "follow": "在 Twitch 关注",
+    "loadPlayer": "加载 Twitch 播放器",
+    "privacy": "只有在你点击后播放器才会加载：在此之前，Twitch 不会收到你这次访问的任何数据。",
+    "playerTitle": "Finland 的 Twitch 直播"
+  },
+  "tools": {
+    "pageTitle": "工具箱",
+    "kicker": "工具箱",
+    "title": "给玩家和开发者的免费工具",
+    "intro": "我为自己和社区做的小工具。它们在你的浏览器中运行：你输入的内容永远不会离开你的设备。",
+    "viewAll": "查看全部工具",
+    "search": "搜索工具",
+    "noResults": "没有匹配的工具。换个词试试。",
+    "open": "打开",
+    "moreSoon": "更多工具正在路上。有想法？在 Discord 上告诉我。",
+    "privacy": "在你的浏览器中本地运行",
+    "back": "工具",
+    "breadcrumb": "面包屑导航",
+    "related": "更多{category}工具",
+    "categories": {
+      "discord": { "name": "Discord", "desc": "时间戳、彩色文字，以及给管理员和成员的小帮手。" },
+      "gaming": { "name": "游戏", "desc": "公平分队、拾取掷骰和出兵顺序教练。" },
+      "ttrpg": { "name": "桌游与 D&D", "desc": "为下一次跑团准备的骰子、先攻和名字。" },
+      "dev": { "name": "开发者", "desc": "处理 JSON、编码和颜色的日常小帮手。" }
+    },
+    "common": {
+      "copy": "复制",
+      "copied": "已复制到剪贴板",
+      "clear": "清空",
+      "input": "输入",
+      "output": "输出"
+    },
+    "discord-timestamp": {
+      "name": "Discord 时间戳",
+      "desc": "把日期变成 Discord 时间戳，每个人看到的都是自己时区的时间。",
+      "date": "日期和时间",
+      "now": "现在",
+      "formatsLabel": "时间戳格式",
+      "formats": {
+        "t": "短时间",
+        "T": "长时间",
+        "d": "短日期",
+        "D": "长日期",
+        "f": "日期和时间",
+        "F": "完整日期和时间",
+        "R": "相对时间"
+      },
+      "tip": "把代码粘贴到任意 Discord 消息中：每位成员都会以自己的时区和语言看到它。"
+    },
+    "discord-ansi": {
+      "name": "Discord 彩色文字",
+      "desc": "用 ANSI 代码块为 Discord 写出彩色、加粗和带下划线的文字。",
+      "editor": "你的文字",
+      "help": "选中一部分文字，然后选择颜色或样式。",
+      "sample": "欢迎来到 Nebula！今晚 21:00 开团。",
+      "fg": "文字颜色",
+      "bg": "背景",
+      "colors": {
+        "gray": "灰色", "red": "红色", "green": "绿色", "yellow": "黄色",
+        "blue": "蓝色", "pink": "粉色", "cyan": "青色", "white": "白色",
+        "darkBlue": "深蓝", "orange": "橙色", "slate": "石板灰", "grayBlue": "灰蓝",
+        "lightGray": "浅灰", "indigo": "靛蓝", "silver": "银色", "cream": "奶油色"
+      },
+      "bold": "加粗",
+      "underline": "下划线",
+      "resetStyle": "移除样式",
+      "output": "粘贴到 Discord 的消息"
+    },
+    "team-balancer": {
+      "name": "分队平衡器",
+      "desc": "把玩家分成实力均衡的队伍，可随机分，也可按评分分。",
+      "players": "玩家",
+      "placeholder": "Thrall, 1800\nJaina, 1650\nSylvanas\n…",
+      "playersHelp": "每行一个。在逗号后加上评分即可按实力平衡，例如 Thrall, 1800。",
+      "teams": "队伍数量",
+      "make": "开始分队",
+      "copyAll": "复制到 Discord",
+      "needPlayers": "请至少添加两名玩家。",
+      "team": "第 {n} 队",
+      "total": "总分"
+    },
+    "loot-roll": {
+      "name": "拾取掷骰",
+      "desc": "为团本拾取进行公平的 1–100 掷骰，结果可直接粘贴到聊天中。",
+      "item": "物品",
+      "itemPlaceholder": "传说之剑",
+      "players": "参与掷骰的人",
+      "playersHelp": "每行一个名字。",
+      "roll": "掷骰",
+      "copyResult": "复制到 Discord",
+      "needPlayers": "请至少添加一个名字。",
+      "winner": "获胜者",
+      "fairness": "掷骰使用浏览器的加密随机数生成器。第一名平局会自动重掷。"
+    },
+    "aoe2-coach": {
+      "name": "帝国时代 2 出兵顺序教练",
+      "desc": "跟着城镇中心的节奏，告诉你每个新村民该去哪里。",
+      "build": "出兵顺序",
+      "builds": {
+        "scouts": "侦察骑兵，21 村民升封建",
+        "archers": "弓箭手，23 村民升封建"
+      },
+      "speed": "游戏速度",
+      "speedNormal": "正常（1.7×）",
+      "speedSlow": "慢速（1.0×）",
+      "start": "开始",
+      "pause": "暂停",
+      "skip": "下一个村民",
+      "reset": "重置",
+      "sound": "每个村民提示音",
+      "showAll": "显示完整顺序",
+      "villager": "村民 {n}",
+      "next": "接下来",
+      "done": "顺序完成。祝你好运！",
+      "note": "游戏开始时启动教练。第 1 到 3 个村民随城镇中心一起出现。这些是用于学习的简化顺序，不是职业级时间。",
+      "tasks": {
+        "sheep": "羊",
+        "lumberCamp": "木头（建伐木场）",
+        "lureBoar": "引野猪",
+        "millBerries": "在浆果旁建磨坊",
+        "berries": "浆果",
+        "lureBoar2": "引第二头野猪，然后采食物",
+        "lumberCamp2": "木头（第二个伐木场）",
+        "goldCamp": "黄金（建采矿场）",
+        "feudal": "升级到封建时代"
+      }
+    },
+    "dice-roller": {
+      "name": "掷骰器",
+      "desc": "用标准记法掷任意骰子，例如 2d6+3、4d6kh3 或带优势的 d20。",
+      "quick": "快速掷骰",
+      "notation": "骰子",
+      "notationHelp": "示例：1d20、2d6+3、4d6kh3（保留最高的 3 个）、2d20kl1。",
+      "roll": "掷骰",
+      "d20mode": "d20 模式",
+      "advantage": "优势",
+      "disadvantage": "劣势",
+      "total": "总计",
+      "history": "历史",
+      "clear": "清空",
+      "invalid": "这个掷骰无效。试试 2d6+3 这样的写法。"
+    },
+    "initiative-tracker": {
+      "name": "先攻追踪器",
+      "desc": "在战斗中管理回合顺序、轮次和生命值。",
+      "nameLabel": "名字",
+      "init": "先攻",
+      "hp": "生命值",
+      "add": "添加",
+      "needFields": "请输入名字和先攻值。",
+      "next": "下一回合",
+      "clearAll": "全部清空",
+      "round": "第 {n} 轮",
+      "current": "当前回合",
+      "empty": "添加队伍和怪物，开始战斗。",
+      "amount": "数值",
+      "damage": "伤害",
+      "heal": "治疗",
+      "remove": "移除"
+    },
+    "fantasy-names": {
+      "name": "奇幻名字生成器",
+      "desc": "为角色、NPC 和地点生成几种经典奇幻风格的名字。",
+      "style": "风格",
+      "styles": {
+        "elf": "精灵",
+        "dwarf": "矮人",
+        "orc": "兽人",
+        "human": "人类",
+        "place": "地名"
+      },
+      "generate": "生成",
+      "tip": "选择一个名字即可复制。"
+    },
+    "json-formatter": {
+      "name": "JSON 格式化工具",
+      "desc": "格式化、压缩、排序和校验 JSON，并标出每个错误的准确位置。",
+      "format": "格式化",
+      "minify": "压缩",
+      "sortKeys": "键排序",
+      "indent": "缩进",
+      "valid": "JSON 有效",
+      "invalidAt": "JSON 无效：请检查第 {line} 行第 {col} 列。",
+      "invalid": "JSON 无效。"
+    },
+    "encoder": {
+      "name": "编码与解码",
+      "desc": "Base64、URL 和十六进制编码，完整支持 Unicode 和表情符号。",
+      "mode": "格式",
+      "direction": "方向",
+      "encode": "编码",
+      "decode": "解码",
+      "swap": "互换",
+      "error": "这段文字无法按 {format} 解码。"
+    },
+    "color-converter": {
+      "name": "颜色转换器",
+      "desc": "转换 HEX、RGB 和 HSL，获取 Discord 嵌入用的十进制值，并检查对比度。",
+      "color": "颜色",
+      "picker": "取色",
+      "discordInt": "Discord 嵌入（十进制）",
+      "contrastWhite": "与白色文字的对比度",
+      "contrastBlack": "与黑色文字的对比度",
+      "pass": "AA 通过",
+      "fail": "AA 未通过",
+      "invalid": "请使用 #00E1FF、rgb(0, 225, 255) 或 hsl(187, 100%, 50%) 这样的格式。"
+    }
+  },
+  "contact": {
+    "kicker": "联系",
+    "title": "在哪里找到我",
+    "intro": "联系我最快的方式是 Discord：给我发消息，或者加入我的服务器。你也可以在 Twitch 和 GitHub 上找到我。",
+    "discordUser": "Discord 用户名",
+    "copyUser": "复制",
+    "joinServer": "加入 Finland 的服务器",
+    "visitors": "来访过的冒险者"
+  },
+  "footer": {
+    "madeWith": "用 Astro、太多咖啡和一只北极熊打造。",
+    "links": "其他地方",
+    "source": "源代码",
+    "terminalHint": "悄悄告诉你：按 {key} 打开终端",
+    "backToTop": "回到顶部"
+  },
+  "common": {
+    "copied": "已复制到剪贴板"
+  },
+  "egg": {
+    "roar": "吼！你发现了这只熊。",
+    "snow": "下雪啦"
+  },
+  "terminal": {
+    "title": "finland@nebula：终端",
+    "placeholder": "输入 help 并按回车",
+    "welcome": "欢迎你，冒险者。输入 help 看看能做什么。",
+    "help": "help             本列表\nwhoami           Finland 是谁\nls / cd <名称>   列出并跳转到各个板块\nroll <骰子>      掷骰，例如 roll 2d6+3\ntheme dark|light 切换主题\nmotion scenic|balanced\nlang <代码>      en it de es fr pt zh ko ja\ndiscord twitch github\nroar · snow · gg · date · clear · exit",
+    "whoami": "Finland：软件与智能体工程师，部落玩家，Discord 创始人，偶尔直播。住在意大利。",
+    "noSection": "没有叫 {name} 的板块。试试 ls。",
+    "rollUsage": "用法：roll 2d6+3",
+    "done": "完成：{v}",
+    "snowOn": "开始下雪了。再次输入 snow 即可停止。",
+    "snowOff": "雪停了。",
+    "sudo": "想得美。只有会长才能用 sudo。",
+    "bye": "艾泽拉斯见。o7",
+    "unknown": "找不到命令：{cmd}。输入 help。"
+  },
+  "notFound": {
+    "title": "迷失在战争迷雾中",
+    "text": "这个页面不存在，或者它暂时离开了。",
+    "home": "返回基地"
+  }
+}

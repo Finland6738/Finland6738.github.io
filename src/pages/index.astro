@@ -1,0 +1,43 @@
+---
+import { LOCALES, LOCALE_META } from '../i18n/config';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Finland</title>
+    <meta name="description" content="Finland: developer, gamer and Discord community builder." />
+    <meta name="theme-color" content="#030b1f" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="canonical" href="https://finland6738.github.io/en/" />
+    {LOCALES.map((l) => <link rel="alternate" hreflang={LOCALE_META[l].htmlLang} href={`https://finland6738.github.io/${l}/`} />)}
+    <script is:inline define:vars={{ locales: LOCALES }}>
+      (function () {
+        var pick = null;
+        try { pick = localStorage.getItem('lang'); } catch (e) {}
+        if (locales.indexOf(pick) === -1) {
+          pick = 'en';
+          var prefs = navigator.languages || [navigator.language || 'en'];
+          for (var i = 0; i < prefs.length; i++) {
+            var code = String(prefs[i]).toLowerCase().split('-')[0];
+            if (locales.indexOf(code) !== -1) { pick = code; break; }
+          }
+        }
+        location.replace('/' + pick + '/' + location.hash);
+      })();
+    </script>
+    <style>
+      body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #030b1f; color: #f5f8ff; font: 1.1rem/1.6 system-ui, sans-serif; }
+      ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center; }
+      a { color: #6fd3ff; }
+    </style>
+  </head>
+  <body>
+    <noscript>
+      <ul>
+        {LOCALES.map((l) => <li><a href={`/${l}/`} lang={LOCALE_META[l].htmlLang}>{LOCALE_META[l].name}</a></li>)}
+      </ul>
+    </noscript>
+  </body>
+</html>

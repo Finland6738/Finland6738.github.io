@@ -1,0 +1,89 @@
+---
+import Icon from '../components/Icon.astro';
+interface Props { lang: string; strings: Record<string, any> }
+const { strings: s } = Astro.props;
+---
+<div class="tool" data-tool="team-balancer" data-i18n={JSON.stringify(s)}>
+  <div class="tool-cols">
+    <div class="field">
+      <label for="tb-players">{s.players}</label>
+      <textarea id="tb-players" class="textarea" aria-describedby="tb-help" data-players placeholder={s.placeholder}></textarea>
+      <span class="hint" id="tb-help">{s.playersHelp}</span>
+    </div>
+    <div class="tool" style="align-content:start">
+      <div class="field">
+        <label for="tb-teams">{s.teams}</label>
+        <input id="tb-teams" class="input" type="number" min="2" max="10" value="2" inputmode="numeric" data-teams />
+      </div>
+      <div class="tool-actions">
+        <button class="btn btn-primary" type="button" data-make><Icon name="shuffle" />{s.make}</button>
+        <button class="btn" type="button" data-copy-teams hidden><Icon name="content_copy" />{s.copyAll}</button>
+      </div>
+      <p class="error-text" data-error role="alert"></p>
+    </div>
+  </div>
+  <div class="grid grid-3" data-out aria-live="polite"></div>
+</div>
+
+<style>
+  .team h3 { font-size: 1.1rem; display: flex; justify-content: space-between; gap: 0.5rem; }
+  .team ul { margin-top: 0.75rem; }
+</style>
+
+<script>
+  import { copy, format, shuffle } from '../scripts/util';
+  document.querySelectorAll<HTMLElement>('[data-tool="team-balancer"]').forEach((root) => {
+    const s = JSON.parse(root.dataset.i18n!);
+    const players = root.querySelector<HTMLTextAreaElement>('[data-players]')!;
+    const teamsIn = root.querySelector<HTMLInputElement>('[data-teams]')!;
+    const out = root.querySelector<HTMLElement>('[data-out]')!;
+    const err = root.querySelector<HTMLElement>('[data-error]')!;
+    const copyBtn = root.querySelector<HTMLButtonElement>('[data-copy-teams]')!;
+    let text = '';
+
+    root.querySelector('[data-make]')!.addEventListener('click', () => {
+      const list = players.value.split('\n').map((l) => l.trim()).filter(Boolean).map((l) => {
+        const m = l.match(/^(.*?)[,;\t]\s*(-?\d+(?:\.\d+)?)$/);
+        return m ? { name: m[1].trim(), r: Number(m[2]) } : { name: l, r: null as number | null };
+      });
+      const n = Math.max(2, Math.min(10, Number(teamsIn.value) || 2));
+      if (list.length < 2) { err.textContent = s.needPlayers; players.setAttribute('aria-invalid', 'true'); return; }
+      err.textContent = '';
+      players.removeAttribute('aria-invalid');
+      const rated = list.some((p) => p.r !== null);
+      const teams = Array.from({ length: n }, () => ({ members: [] as typeof list, total: 0 }));
+      const order = rated ? shuffle(list).sort((a, b) => (b.r ?? 0) - (a.r ?? 0)) : shuffle(list);
+      for (const p of order) {
+        const minSize = Math.min(...teams.map((t) => t.members.length));
+        const pool = teams.filter((t) => t.members.length === minSize);
+        const team = rated ? pool.sort((a, b) => a.total - b.total)[0] : pool[0];
+        team.members.push(p);
+        team.total += p.r ?? 0;
+      }
+      out.replaceChildren(...teams.map((t, i) => {
+        const card = document.createElement('div');
+        card.className = 'card team';
+        const h = document.createElement('h3');
+        h.textContent = format(s.team, { n: i + 1 });
+        if (rated) {
+          const tot = document.createElement('span');
+          tot.className = 'tag';
+          tot.textContent = `${s.total}: ${t.total}`;
+          h.append(tot);
+        }
+        const ul = document.createElement('ul');
+        ul.className = 'list-plain';
+        t.members.forEach((m) => {
+          const li = document.createElement('li');
+          li.textContent = m.r !== null ? `${m.name} (${m.r})` : m.name;
+          ul.append(li);
+        });
+        card.append(h, ul);
+        return card;
+      }));
+      text = teams.map((t, i) => `**${format(s.team, { n: i + 1 })}**${rated ? ` (${t.total})` : ''}\n${t.members.map((m) => `- ${m.name}`).join('\n')}`).join('\n\n');
+      copyBtn.hidden = false;
+    });
+    copyBtn.addEventListener('click', () => copy(text, s.copied));
+  });
+</script>

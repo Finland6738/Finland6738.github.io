@@ -1,0 +1,67 @@
+---
+import Icon from '../Icon.astro';
+import type { Locale } from '../../i18n/config';
+import { useTranslations } from '../../i18n';
+import { games, genreIcons, type Genre } from '../../data/site';
+
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const genres = [...new Set(games.map((g) => g.genre))] as Genre[];
+---
+<section id="gaming" class="section gaming" aria-labelledby="gaming-title">
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <p class="kicker">{t('gaming.kicker')}</p>
+      <h2 id="gaming-title" class="section-title">{t('gaming.title')}</h2>
+      <p class="section-intro">{t('gaming.intro')}</p>
+    </div>
+
+    <div class="filters segmented" role="group" aria-label={t('gaming.filterLabel')} data-game-filters data-reveal>
+      <button type="button" aria-pressed="true" data-filter="all">{t('gaming.all')}</button>
+      {genres.map((g) => (
+        <button type="button" aria-pressed="false" data-filter={g}><Icon name={genreIcons[g]} />{t(`gaming.genres.${g}`)}</button>
+      ))}
+    </div>
+
+    <ul class="grid grid-4 games" role="list" data-games>
+      {games.map((g, i) => (
+        <li class:list={['card', 'interactive', 'game', { favorite: g.favorite }]} data-genre={g.genre} data-tilt data-reveal style={`--i:${i % 4}`}>
+          <div class="game-top">
+            <span class="card-icon"><Icon name={g.icon} /></span>
+            <span class="genre-tag">{t(`gaming.genres.${g.genre}`)}</span>
+          </div>
+          <h3 class="game-name">{g.name}</h3>
+          {g.favorite && <p class="fav"><Icon name="favorite" filled />{t('gaming.favorite')}</p>}
+          <dl class="game-details">
+            {g.details.map(([label, value]) => (
+              <div>
+                <dt>{t(`gaming.fields.${label}`)}</dt>
+                <dd>{t(`gaming.values.${value}`)}</dd>
+              </div>
+            ))}
+          </dl>
+        </li>
+      ))}
+    </ul>
+    <p class="more-soon meta" data-reveal><Icon name="add" />{t('gaming.moreSoon')}</p>
+  </div>
+</section>
+
+<style>
+  .filters { margin-bottom: 1.75rem; }
+  .filters button :global(.icon) { font-size: 1.1rem; }
+  .games { list-style: none; padding: 0; margin: 0; }
+  .game { display: flex; flex-direction: column; gap: 0.8rem; }
+  .game[hidden] { display: none; }
+  .game.favorite { border-color: color-mix(in oklab, var(--accent) 45%, var(--border)); }
+  .game-top { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; }
+  .genre-tag { font-family: var(--font-mono); font-size: 0.75rem; padding: 0.2rem 0.55rem; border-radius: 6px; background: var(--surface-2); color: var(--text-2); }
+  .game-name { font-size: 1.15rem; }
+  .fav { display: inline-flex; align-items: center; gap: 0.35rem; color: #ff7a9a; font-size: 0.875rem; font-weight: 700; }
+  .game-details { display: grid; gap: 0.4rem; margin: 0; }
+  .game-details div { display: grid; gap: 0.05rem; }
+  .game-details dt { font-size: 0.8rem; color: var(--text-3); font-family: var(--font-mono); }
+  .game-details dd { margin: 0; color: var(--text); font-weight: 700; }
+  .more-soon { display: flex; align-items: center; gap: 0.4rem; margin-top: 1.5rem; }
+</style>

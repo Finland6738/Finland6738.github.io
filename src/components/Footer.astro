@@ -1,0 +1,90 @@
+---
+import Icon from './Icon.astro';
+import BrandIcon from './BrandIcon.astro';
+import { site } from '../data/site';
+import type { Locale } from '../i18n/config';
+import { useTranslations } from '../i18n';
+
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <span class="footer-sig" role="img" aria-label="Finland"></span>
+      <p class="footer-note">{t('footer.madeWith')}</p>
+    </div>
+
+    <ul class="footer-links" aria-label={t('footer.links')}>
+      <li><a href={`https://github.com/${site.github}`} rel="me noopener" target="_blank"><BrandIcon name="github" size={18} />GitHub</a></li>
+      <li><a href={`https://discord.gg/${site.personalServerInvite}`} rel="noopener" target="_blank"><BrandIcon name="discord" size={18} />Discord</a></li>
+      <li><a href={`https://www.twitch.tv/${site.twitch}`} rel="me noopener" target="_blank"><BrandIcon name="twitch" size={18} />Twitch</a></li>
+      {site.x && <li><a href={`https://x.com/${site.x}`} rel="me noopener" target="_blank"><BrandIcon name="x" size={16} />X</a></li>}
+    </ul>
+
+    <div class="footer-bottom">
+      <p class="meta">© {year} Finland · <a href={`https://github.com/${site.github}/${site.github}.github.io`} rel="noopener" target="_blank">{t('footer.source')}</a></p>
+      <button class="terminal-hint meta" type="button" data-open-terminal>
+        <Icon name="terminal" />
+        <span set:html={t('footer.terminalHint', { key: '<kbd>~</kbd> / <kbd>\\</kbd>' })} />
+      </button>
+      <a class="btn btn-ghost btn-sm" href="#top"><Icon name="arrow_upward" />{t('footer.backToTop')}</a>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    position: relative;
+    border-top: 1px solid var(--border);
+    padding-block: 3rem 2rem;
+    background: linear-gradient(180deg, transparent, var(--bg-2));
+  }
+  .footer-inner { display: grid; gap: 2rem; }
+  .footer-brand { display: grid; gap: 0.75rem; }
+  .footer-sig {
+    width: 150px;
+    aspect-ratio: 909 / 346;
+    background: var(--sig);
+    -webkit-mask: url('/brand/signature.png') center / contain no-repeat;
+    mask: url('/brand/signature.png') center / contain no-repeat;
+  }
+  .footer-note { color: var(--text-2); max-width: 40ch; }
+  .footer-links { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; padding: 0; margin: 0; }
+  .footer-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    padding: 0 1rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 600;
+    transition: border-color var(--dur), color var(--dur);
+  }
+  .footer-links a:hover { border-color: var(--accent); color: var(--accent); }
+  .footer-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+  }
+  .terminal-hint {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 44px;
+    padding: 0 0.5rem;
+    border: 0;
+    background: none;
+    color: var(--text-3);
+  }
+  .terminal-hint:hover { color: var(--accent); }
+</style>

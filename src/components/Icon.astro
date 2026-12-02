@@ -1,0 +1,18 @@
+---
+import codepoints from '../data/icon-codepoints.json';
+
+interface Props {
+  /** A Material Symbols name listed in src/data/icons.json */
+  name: string;
+  filled?: boolean;
+  class?: string;
+  label?: string;
+}
+const { name, filled = false, class: className = '', label } = Astro.props;
+const cp = (codepoints as Record<string, number>)[name];
+if (cp === undefined) throw new Error(`Icon "${name}" is not in src/data/icons.json; add it and run npm run icons`);
+const glyph = String.fromCodePoint(cp);
+---
+{label
+  ? <span class:list={['icon', { filled }, className]} role="img" aria-label={label}>{glyph}</span>
+  : <span class:list={['icon', { filled }, className]} aria-hidden="true">{glyph}</span>}

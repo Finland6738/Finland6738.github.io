@@ -1,0 +1,89 @@
+---
+import Icon from '../Icon.astro';
+import BrandIcon from '../BrandIcon.astro';
+import { LOCALE_META, type Locale } from '../../i18n/config';
+import { useTranslations } from '../../i18n';
+import { communities } from '../../data/site';
+import { getGuilds } from '../../lib/remote';
+
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const guilds = await getGuilds();
+const nf = new Intl.NumberFormat(LOCALE_META[lang].intl);
+const pr = new Intl.PluralRules(LOCALE_META[lang].intl);
+const membersText = (n: number) => t(`community.members.${pr.select(n) === 'one' ? 'one' : 'other'}`, { n: nf.format(n) });
+---
+<section id="community" class="section community" aria-labelledby="community-title">
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <p class="kicker">{t('community.kicker')}</p>
+      <h2 id="community-title" class="section-title">{t('community.title')}</h2>
+      <p class="section-intro">{t('community.intro')}</p>
+    </div>
+
+    <ul class="grid grid-3 servers" role="list">
+      {communities.map((c, i) => {
+        const g = guilds[c.id];
+        return (
+          <li class:list={['card', 'interactive', 'server', { main: c.main }]} data-tilt data-reveal style={`--i:${i}`} data-invite={c.invite}>
+            {c.main && <span class="main-badge"><Icon name="star_shine" filled />{t('community.main')}</span>}
+            <div class="server-head">
+              {g?.icon
+                ? <img class="server-icon" src={g.icon} alt="" width="56" height="56" loading="lazy" data-guild-icon />
+                : <span class="server-icon fallback" aria-hidden="true">{c.name.charAt(0)}</span>}
+              <div>
+                <h3 class="server-name">{c.name}</h3>
+                <p class="server-lang meta">{t(`community.lang.${c.lang}`)}</p>
+              </div>
+            </div>
+            <p class="server-desc">{t(`community.items.${c.id}`)}</p>
+            <ul class="roles" aria-label={t('community.rolesLabel')}>
+              {c.roles.map((r) => <li class="chip"><Icon name={r === 'founder' ? 'workspace_premium' : r === 'admin' ? 'shield' : 'palette'} />{t(`community.roles.${r}`)}</li>)}
+            </ul>
+            <p class="counts meta" data-counts>
+              <span class="count"><span class="dot-on" aria-hidden="true"></span><span data-online>{g?.online != null ? t('community.online', { n: nf.format(g.online) }) : ''}</span></span>
+              <span class="count"><Icon name="groups" /><span data-members>{g?.members != null ? membersText(g.members) : ''}</span></span>
+            </p>
+            <a class="btn btn-primary join" href={`https://discord.gg/${c.invite}`} target="_blank" rel="noopener">
+              <BrandIcon name="discord" size={18} />{t('community.join', { name: c.name })}
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .servers { list-style: none; padding: 0; margin: 0; }
+  .server { display: flex; flex-direction: column; gap: 1rem; }
+  .server.main { border-color: color-mix(in oklab, var(--accent) 50%, var(--border)); background: linear-gradient(160deg, color-mix(in oklab, var(--blue-600) 22%, var(--surface)), var(--surface) 60%); }
+  .main-badge {
+    position: absolute;
+    top: -0.8rem;
+    right: 1.25rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.25rem 0.7rem;
+    border-radius: 999px;
+    background: var(--accent);
+    color: var(--accent-ink);
+    font-family: var(--font-display);
+    font-size: 0.78rem;
+    font-weight: 700;
+  }
+  .main-badge :global(.icon) { font-size: 1rem; }
+  .server-head { display: flex; align-items: center; gap: 0.9rem; }
+  .server-icon { width: 56px; height: 56px; border-radius: 18px; object-fit: cover; flex: none; }
+  .server-icon.fallback { display: grid; place-items: center; background: linear-gradient(135deg, var(--blue-600), var(--cyan-400)); color: #fff; font-family: var(--font-display); font-weight: 800; font-size: 1.5rem; }
+  .server-name { font-size: 1.3rem; }
+  .server-desc { color: var(--text-2); flex: 1; }
+  .roles { display: flex; flex-wrap: wrap; gap: 0.4rem; list-style: none; padding: 0; margin: 0; }
+  .counts { display: flex; flex-wrap: wrap; gap: 1rem; min-height: 1.4em; }
+  .count { display: inline-flex; align-items: center; gap: 0.35rem; }
+  .count:has([data-online]:empty), .count:has([data-members]:empty) { display: none; }
+  .dot-on { width: 8px; height: 8px; border-radius: 50%; background: var(--success); }
+  .join { align-self: flex-start; position: relative; z-index: 1; }
+</style>

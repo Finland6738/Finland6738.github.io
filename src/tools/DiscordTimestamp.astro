@@ -1,0 +1,80 @@
+---
+import Icon from '../components/Icon.astro';
+interface Props { lang: string; strings: Record<string, any> }
+const { strings: s } = Astro.props;
+const styles = ['t', 'T', 'd', 'D', 'f', 'F', 'R'];
+---
+<div class="tool" data-tool="discord-timestamp" data-i18n={JSON.stringify(s)}>
+  <div class="tool-row">
+    <div class="field">
+      <label for="ts-date">{s.date}</label>
+      <input id="ts-date" class="input" type="datetime-local" step="60" data-date />
+    </div>
+    <button class="btn" type="button" data-now><Icon name="schedule" />{s.now}</button>
+  </div>
+  <ul class="list-plain" data-rows aria-label={s.formatsLabel}>
+    {styles.map((st) => (
+      <li class="row-item">
+        <span class="grow">
+          <span class="label">{s.formats[st]}</span><br />
+          <span class="preview" data-preview={st}></span>
+        </span>
+        <code class="tag" data-code={st}></code>
+        <button class="btn btn-sm" type="button" data-copy-style={st} aria-label={`${s.copy}: ${s.formats[st]}`}><Icon name="content_copy" />{s.copy}</button>
+      </li>
+    ))}
+  </ul>
+  <p class="hint">{s.tip}</p>
+</div>
+
+<style>
+  .preview { color: var(--text-2); }
+</style>
+
+<script>
+  import { copy, format } from '../scripts/util';
+  document.querySelectorAll<HTMLElement>('[data-tool="discord-timestamp"]').forEach((root) => {
+    const s = JSON.parse(root.dataset.i18n!);
+    const input = root.querySelector<HTMLInputElement>('[data-date]')!;
+    const lang = document.documentElement.lang;
+    const pad = (n: number) => String(n).padStart(2, '0');
+    const toLocalInput = (d: Date) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+
+    const fmts: Record<string, Intl.DateTimeFormatOptions> = {
+      t: { timeStyle: 'short' },
+      T: { timeStyle: 'medium' },
+      d: { dateStyle: 'short' },
+      D: { dateStyle: 'long' },
+      f: { dateStyle: 'long', timeStyle: 'short' },
+      F: { dateStyle: 'full', timeStyle: 'short' },
+    };
+    const rtf = new Intl.RelativeTimeFormat(lang, { numeric: 'auto' });
+    const relative = (d: Date) => {
+      const diff = (d.getTime() - Date.now()) / 1000;
+      const units: [Intl.RelativeTimeFormatUnit, number][] = [['year', 31536000], ['month', 2592000], ['day', 86400], ['hour', 3600], ['minute', 60], ['second', 1]];
+      for (const [u, sec] of units) if (Math.abs(diff) >= sec || u === 'second') return rtf.format(Math.round(diff / sec), u);
+      return '';
+    };
+
+    const render = () => {
+      const d = input.value ? new Date(input.value) : new Date();
+      const unix = Math.floor(d.getTime() / 1000);
+      root.querySelectorAll<HTMLElement>('[data-preview]').forEach((el) => {
+        const st = el.dataset.preview!;
+        el.textContent = st === 'R' ? relative(d) : new Intl.DateTimeFormat(lang, fmts[st]).format(d);
+      });
+      root.querySelectorAll<HTMLElement>('[data-code]').forEach((el) => (el.textContent = `<t:${unix}:${el.dataset.code}>`));
+    };
+
+    input.value = toLocalInput(new Date());
+    input.addEventListener('input', render);
+    root.querySelector('[data-now]')!.addEventListener('click', () => { input.value = toLocalInput(new Date()); render(); });
+    root.addEventListener('click', (e) => {
+      const b = (e.target as HTMLElement).closest<HTMLElement>('[data-copy-style]');
+      if (!b) return;
+      const code = root.querySelector(`[data-code="${b.dataset.copyStyle}"]`)!.textContent!;
+      copy(code, format(s.copied));
+    });
+    render();
+  });
+</script>

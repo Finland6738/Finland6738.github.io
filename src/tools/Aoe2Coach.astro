@@ -1,0 +1,143 @@
+---
+import Icon from '../components/Icon.astro';
+interface Props { lang: string; strings: Record<string, any> }
+const { strings: s } = Astro.props;
+---
+<div class="tool" data-tool="aoe2-coach" data-i18n={JSON.stringify(s)}>
+  <div class="tool-row">
+    <div class="field">
+      <label for="aoe-build">{s.build}</label>
+      <select id="aoe-build" class="select" data-build>
+        <option value="scouts">{s.builds.scouts}</option>
+        <option value="archers">{s.builds.archers}</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="aoe-speed">{s.speed}</label>
+      <select id="aoe-speed" class="select" data-speed>
+        <option value="1.7">{s.speedNormal}</option>
+        <option value="1">{s.speedSlow}</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="coach card">
+    <p class="meta" data-vil-label></p>
+    <p class="task" data-task aria-live="assertive"></p>
+    <div class="progress" aria-hidden="true"><span data-bar></span></div>
+    <p class="next meta" data-next></p>
+  </div>
+
+  <div class="tool-actions">
+    <button class="btn btn-primary" type="button" data-toggle><Icon name="play_arrow" filled /><span>{s.start}</span></button>
+    <button class="btn" type="button" data-skip><Icon name="skip_next" />{s.skip}</button>
+    <button class="btn" type="button" data-reset><Icon name="restart_alt" />{s.reset}</button>
+    <label class="btn btn-ghost"><input type="checkbox" data-beep checked /> {s.sound}</label>
+  </div>
+
+  <details class="steps">
+    <summary class="label">{s.showAll}</summary>
+    <ol class="list-plain" data-steps></ol>
+  </details>
+  <p class="hint">{s.note}</p>
+</div>
+
+<style>
+  .coach { display: grid; gap: 0.75rem; text-align: center; padding: 2rem 1.25rem; }
+  .task { font-family: var(--font-display); font-weight: 800; font-size: clamp(1.6rem, 5vw, 2.6rem); line-height: 1.15; color: var(--accent); }
+  .steps summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; }
+  .steps ol { margin-top: 0.75rem; }
+  .steps li.current { border-color: var(--accent); }
+</style>
+
+<script>
+  import { format } from '../scripts/util';
+  import cps from '../data/icon-codepoints.json';
+  type Step = [count: number, task: string];
+  const BUILDS: Record<string, Step[]> = {
+    // villagers 1-3 come with the town center; the coach starts from villager 4
+    scouts: [[3, 'sheep'], [4, 'lumberCamp'], [1, 'lureBoar'], [1, 'millBerries'], [3, 'berries'], [2, 'lureBoar2'], [3, 'lumberCamp2'], [1, 'feudal']],
+    archers: [[3, 'sheep'], [4, 'lumberCamp'], [1, 'lureBoar'], [1, 'millBerries'], [3, 'berries'], [2, 'lureBoar2'], [3, 'lumberCamp2'], [2, 'goldCamp'], [1, 'feudal']],
+  };
+  const TRAIN_SECONDS = 25;
+
+  document.querySelectorAll<HTMLElement>('[data-tool="aoe2-coach"]').forEach((root) => {
+    const s = JSON.parse(root.dataset.i18n!);
+    const buildSel = root.querySelector<HTMLSelectElement>('[data-build]')!;
+    const speedSel = root.querySelector<HTMLSelectElement>('[data-speed]')!;
+    const vilLabel = root.querySelector<HTMLElement>('[data-vil-label]')!;
+    const taskEl = root.querySelector<HTMLElement>('[data-task]')!;
+    const nextEl = root.querySelector<HTMLElement>('[data-next]')!;
+    const bar = root.querySelector<HTMLElement>('[data-bar]')!;
+    const toggle = root.querySelector<HTMLButtonElement>('[data-toggle]')!;
+    const stepsEl = root.querySelector<HTMLElement>('[data-steps]')!;
+    const beep = root.querySelector<HTMLInputElement>('[data-beep]')!;
+
+    let queue: string[] = [];
+    let index = 0;
+    let elapsed = 0;
+    let running = false;
+    let last = 0;
+    let raf = 0;
+
+    const expand = () => {
+      queue = BUILDS[buildSel.value].flatMap(([n, task]) => Array(n).fill(task));
+      stepsEl.replaceChildren(...queue.map((task, i) => {
+        const li = document.createElement('li');
+        li.className = 'row-item';
+        li.textContent = `${format(s.villager, { n: i + 4 })}: ${s.tasks[task]}`;
+        return li;
+      }));
+    };
+    const show = () => {
+      const done = index >= queue.length;
+      vilLabel.textContent = done ? '' : format(s.villager, { n: index + 4 });
+      taskEl.textContent = done ? s.done : s.tasks[queue[index]];
+      nextEl.textContent = !done && queue[index + 1] ? `${s.next}: ${s.tasks[queue[index + 1]]}` : '';
+      stepsEl.querySelectorAll('li').forEach((li, i) => li.classList.toggle('current', i === index));
+    };
+    const ping = () => {
+      if (!beep.checked) return;
+      try {
+        const ctx = new AudioContext();
+        const o = ctx.createOscillator();
+        const g = ctx.createGain();
+        o.frequency.value = 880;
+        g.gain.setValueAtTime(0.12, ctx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.25);
+        o.connect(g).connect(ctx.destination);
+        o.start();
+        o.stop(ctx.currentTime + 0.25);
+        setTimeout(() => ctx.close(), 400);
+      } catch { /* no audio */ }
+    };
+    const setRunning = (on: boolean) => {
+      running = on;
+      toggle.querySelector('span:last-child')!.textContent = on ? s.pause : s.start;
+      toggle.querySelector('.icon')!.textContent = String.fromCodePoint(on ? cps.pause : cps.play_arrow);
+      if (on) { last = performance.now(); raf = requestAnimationFrame(tick); } else cancelAnimationFrame(raf);
+    };
+    const advance = () => {
+      index++;
+      elapsed = 0;
+      show();
+      ping();
+      if (index >= queue.length) setRunning(false);
+    };
+    const tick = (now: number) => {
+      if (!running) return;
+      elapsed += ((now - last) / 1000) * Number(speedSel.value);
+      last = now;
+      bar.style.width = `${Math.min(100, (elapsed / TRAIN_SECONDS) * 100)}%`;
+      if (elapsed >= TRAIN_SECONDS) advance();
+      if (running) raf = requestAnimationFrame(tick);
+    };
+    const reset = () => { setRunning(false); index = 0; elapsed = 0; bar.style.width = '0%'; expand(); show(); };
+
+    toggle.addEventListener('click', () => { if (index >= queue.length) reset(); setRunning(!running); });
+    root.querySelector('[data-skip]')!.addEventListener('click', () => { if (index < queue.length) advance(); });
+    root.querySelector('[data-reset]')!.addEventListener('click', reset);
+    buildSel.addEventListener('change', reset);
+    reset();
+  });
+</script>

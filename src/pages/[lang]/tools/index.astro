@@ -1,0 +1,89 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Icon from '../../../components/Icon.astro';
+import { localeStaticPaths, useTranslations, localePath } from '../../../i18n';
+import type { Locale } from '../../../i18n/config';
+import { categories, tools } from '../../../tools/registry';
+
+export const getStaticPaths = localeStaticPaths;
+const lang = Astro.params.lang as Locale;
+const t = useTranslations(lang);
+---
+<Base lang={lang} title={t('tools.pageTitle')} description={t('tools.intro')}>
+  <section class="section tools-page" aria-labelledby="tools-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="kicker">{t('tools.kicker')}</p>
+        <h1 id="tools-title" class="section-title">{t('tools.title')}</h1>
+        <p class="section-intro">{t('tools.intro')}</p>
+      </div>
+
+      <div class="search">
+        <label class="sr-only" for="tool-search">{t('tools.search')}</label>
+        <Icon name="search" class="search-icon" />
+        <input id="tool-search" class="input" type="search" placeholder={t('tools.search')} data-tool-search autocomplete="off" />
+      </div>
+      <p class="no-results" data-no-results hidden>{t('tools.noResults')}</p>
+
+      {categories.map((c) => (
+        <section class="cat-block" id={c.id} aria-labelledby={`cat-${c.id}`} data-cat-block>
+          <h2 id={`cat-${c.id}`} class="cat-title"><span class="card-icon"><Icon name={c.icon} /></span>{t(`tools.categories.${c.id}.name`)}</h2>
+          <p class="cat-desc">{t(`tools.categories.${c.id}.desc`)}</p>
+          <ul class="grid grid-3 tool-list" role="list">
+            {tools.filter((x) => x.category === c.id).map((x) => (
+              <li class="card interactive tool-card" data-tilt data-tool-item data-search={`${t(`tools.${x.slug}.name`)} ${t(`tools.${x.slug}.desc`)} ${x.slug}`.toLowerCase()}>
+                <span class="card-icon"><Icon name={x.icon} /></span>
+                <h3><a class="stretched" href={localePath(lang, `/tools/${x.slug}/`)}>{t(`tools.${x.slug}.name`)}</a></h3>
+                <p>{t(`tools.${x.slug}.desc`)}</p>
+                <span class="open meta">{t('tools.open')}<Icon name="arrow_forward" /></span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+
+      <p class="soon card"><Icon name="construction" />{t('tools.moreSoon')}</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .search { position: relative; max-width: 520px; margin-bottom: 2.5rem; }
+  .search .input { padding-left: 2.8rem; border-radius: 999px; }
+  .search :global(.search-icon) { position: absolute; left: 1rem; top: 50%; translate: 0 -50%; color: var(--text-3); }
+  .no-results { color: var(--text-2); margin-bottom: 2rem; }
+  .cat-block { margin-bottom: 3.5rem; }
+  .cat-block[hidden] { display: none; }
+  .cat-title { display: flex; align-items: center; gap: 0.8rem; font-size: 1.6rem; }
+  .cat-desc { color: var(--text-2); margin: 0.6rem 0 1.5rem; }
+  .tool-list { list-style: none; padding: 0; margin: 0; }
+  .tool-card { display: flex; flex-direction: column; gap: 0.7rem; }
+  .tool-card[hidden] { display: none; }
+  .tool-card h3 { font-size: 1.15rem; }
+  .tool-card h3 a { color: var(--text); text-decoration: none; }
+  .tool-card:hover h3 a { color: var(--accent); }
+  .tool-card p { color: var(--text-2); flex: 1; }
+  .open { display: inline-flex; align-items: center; gap: 0.3rem; color: var(--accent); }
+  .tool-card:has(a:focus-visible) { box-shadow: var(--focus); }
+  .tool-card :global(a:focus-visible) { box-shadow: none; }
+  .soon { display: flex; align-items: center; gap: 0.75rem; color: var(--text-2); }
+</style>
+
+<script>
+  const input = document.querySelector<HTMLInputElement>('[data-tool-search]');
+  input?.addEventListener('input', () => {
+    const q = input.value.trim().toLowerCase();
+    let any = false;
+    document.querySelectorAll<HTMLElement>('[data-cat-block]').forEach((block) => {
+      let visible = 0;
+      block.querySelectorAll<HTMLElement>('[data-tool-item]').forEach((item) => {
+        const hit = !q || (item.dataset.search ?? '').includes(q);
+        item.hidden = !hit;
+        if (hit) visible++;
+      });
+      block.hidden = visible === 0;
+      if (visible) any = true;
+    });
+    document.querySelector<HTMLElement>('[data-no-results]')!.hidden = any;
+  });
+</script>

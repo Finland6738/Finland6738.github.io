@@ -1,0 +1,85 @@
+---
+import Icon from '../components/Icon.astro';
+interface Props { lang: string; strings: Record<string, any> }
+const { strings: s } = Astro.props;
+---
+<div class="tool" data-tool="encoder" data-i18n={JSON.stringify(s)}>
+  <div class="tool-row">
+    <fieldset class="segmented">
+      <legend class="sr-only">{s.mode}</legend>
+      <label><input type="radio" name="enc-format" value="base64" checked />Base64</label>
+      <label><input type="radio" name="enc-format" value="url" />URL</label>
+      <label><input type="radio" name="enc-format" value="hex" />Hex</label>
+    </fieldset>
+    <fieldset class="segmented">
+      <legend class="sr-only">{s.direction}</legend>
+      <label><input type="radio" name="enc-dir" value="encode" checked />{s.encode}</label>
+      <label><input type="radio" name="enc-dir" value="decode" />{s.decode}</label>
+    </fieldset>
+  </div>
+  <div class="tool-cols">
+    <div class="field">
+      <label for="enc-in">{s.input}</label>
+      <textarea id="enc-in" class="textarea" spellcheck="false" data-in>Finland 🐻‍❄️ Nebula</textarea>
+    </div>
+    <div class="field">
+      <label for="enc-out">{s.output}</label>
+      <textarea id="enc-out" class="textarea" readonly data-out></textarea>
+    </div>
+  </div>
+  <p class="error-text" data-error role="alert"></p>
+  <div class="tool-actions">
+    <button class="btn" type="button" data-swap><Icon name="swap_horiz" />{s.swap}</button>
+    <button class="btn btn-primary" type="button" data-copy-out><Icon name="content_copy" />{s.copy}</button>
+  </div>
+</div>
+
+<script>
+  import { copy, format } from '../scripts/util';
+  const enc = new TextEncoder();
+  const dec = new TextDecoder('utf-8', { fatal: true });
+  const fns: Record<string, { encode(s: string): string; decode(s: string): string }> = {
+    base64: {
+      encode: (t) => btoa(String.fromCharCode(...enc.encode(t))),
+      decode: (t) => dec.decode(Uint8Array.from(atob(t.replace(/-/g, '+').replace(/_/g, '/').replace(/\s+/g, '')), (c) => c.charCodeAt(0))),
+    },
+    url: { encode: encodeURIComponent, decode: (t) => decodeURIComponent(t.replace(/\+/g, ' ')) },
+    hex: {
+      encode: (t) => [...enc.encode(t)].map((b) => b.toString(16).padStart(2, '0')).join(' '),
+      decode: (t) => {
+        const clean = t.replace(/0x|[\s,:]/gi, '');
+        if (!/^([0-9a-f]{2})*$/i.test(clean)) throw new Error('hex');
+        return dec.decode(Uint8Array.from(clean.match(/../g) ?? [], (h) => parseInt(h, 16)));
+      },
+    },
+  };
+  document.querySelectorAll<HTMLElement>('[data-tool="encoder"]').forEach((root) => {
+    const s = JSON.parse(root.dataset.i18n!);
+    const input = root.querySelector<HTMLTextAreaElement>('[data-in]')!;
+    const out = root.querySelector<HTMLTextAreaElement>('[data-out]')!;
+    const err = root.querySelector<HTMLElement>('[data-error]')!;
+    const val = (n: string) => root.querySelector<HTMLInputElement>(`input[name="${n}"]:checked`)!.value;
+    const run = () => {
+      const f = val('enc-format');
+      try {
+        out.value = fns[f][val('enc-dir') as 'encode' | 'decode'](input.value);
+        err.textContent = '';
+        input.removeAttribute('aria-invalid');
+      } catch {
+        out.value = '';
+        err.textContent = format(s.error, { format: f.toUpperCase() });
+        input.setAttribute('aria-invalid', 'true');
+      }
+    };
+    root.addEventListener('input', run);
+    root.addEventListener('change', run);
+    root.querySelector('[data-swap]')!.addEventListener('click', () => {
+      input.value = out.value;
+      const other = val('enc-dir') === 'encode' ? 'decode' : 'encode';
+      root.querySelector<HTMLInputElement>(`input[name="enc-dir"][value="${other}"]`)!.checked = true;
+      run();
+    });
+    root.querySelector('[data-copy-out]')!.addEventListener('click', () => copy(out.value, s.copied));
+    run();
+  });
+</script>
