@@ -9,6 +9,7 @@
     "preview": "astro preview",
     "check": "astro check",
     "i18n:check": "node scripts/check-i18n.mjs",
+    "logo:check": "node scripts/check-guild-logo.mjs",
     "icons": "python scripts/build-icons.py",
     "brand": "python scripts/build-brand.py"
   },

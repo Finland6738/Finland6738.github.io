@@ -25,6 +25,7 @@ export const tools: ToolDef[] = [
   { slug: 'team-balancer', category: 'gaming', icon: 'diversity_3' },
   { slug: 'loot-roll', category: 'gaming', icon: 'military_tech' },
   { slug: 'aoe2-coach', category: 'gaming', icon: 'castle' },
+  { slug: 'wow-guild-logo', category: 'gaming', icon: 'shield' },
   { slug: 'dice-roller', category: 'ttrpg', icon: 'casino' },
   { slug: 'initiative-tracker', category: 'ttrpg', icon: 'format_list_numbered' },
   { slug: 'fantasy-names', category: 'ttrpg', icon: 'history_edu' },

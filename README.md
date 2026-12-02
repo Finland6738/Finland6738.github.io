@@ -11,6 +11,7 @@ npm run dev        # http://localhost:4321
 npm run build      # genera dist/
 npm run check      # controllo dei tipi
 npm run i18n:check # chiavi mancanti nelle traduzioni
+npm run logo:check # il logo della gilda di WoW uguale al riferimento di Azeroth Accord
 ```
 
 ## Dove si modifica cosa
@@ -33,6 +34,9 @@ il workflow ricostruisce il sito ogni giorno, quindi i numeri si aggiornano da s
 2. Registralo in `src/tools/registry.ts` e in `src/tools/components.ts`.
 3. Aggiungi i testi sotto `tools.<slug>` in `src/i18n/locales/en.json`
    (le altre lingue usano l'inglese finché non le traduci; `npm run i18n:check` ti dice cosa manca).
+
+Le specifiche dei tool più grandi sono in `docs/specs/` (per esempio
+[il logo della gilda di WoW](docs/specs/wow-guild-logo.md), il convertitore di immagini per Azeroth Accord).
 
 ## Icone
 

@@ -1,0 +1,259 @@
+---
+import Icon from '../components/Icon.astro';
+interface Props { lang: string; strings: Record<string, any> }
+const { strings: s } = Astro.props;
+// *word* in a string marks a name of Accord's interface (kept in English, see docs/specs/wow-guild-logo.md).
+const esc = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const rich = (t: string) => esc(t).replace(/\*([^*]+)\*/g, '<em>$1</em>');
+---
+<div class="tool" data-tool="wow-guild-logo" data-i18n={JSON.stringify(s)}>
+  <div class="tool-cols">
+    <div class="gl-col">
+      <div class="field">
+        <span class="label" id="gl-image">{s.image}</span>
+        <div class="gl-drop" role="button" tabindex="0" aria-labelledby="gl-image" aria-describedby="gl-drop-hint gl-file" data-drop>
+          <Icon name="arrow_upward" />
+          <span>{s.drop}</span>
+        </div>
+        <input type="file" accept="image/png,image/jpeg,image/webp" hidden data-file />
+        <p class="hint" id="gl-drop-hint">{s.dropHint}</p>
+        <p class="hint" id="gl-file" aria-live="polite" data-file-name></p>
+      </div>
+
+      <fieldset class="gl-set">
+        <legend class="label">{s.fit}</legend>
+        <div class="segmented">
+          <label><input type="radio" name="gl-fit" value="contain" checked /><span>{s.contain}</span></label>
+          <label><input type="radio" name="gl-fit" value="cover" /><span>{s.cover}</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="gl-set">
+        <legend class="label">{s.background}</legend>
+        <div class="segmented">
+          <label><input type="radio" name="gl-bg" value="black" checked /><span>{s.black}</span></label>
+          <label><input type="radio" name="gl-bg" value="white" /><span>{s.white}</span></label>
+        </div>
+      </fieldset>
+
+      <div class="field">
+        <label for="gl-colors">{s.colors}: <output for="gl-colors" data-colors-out>32</output></label>
+        <input id="gl-colors" type="range" min="2" max="32" value="32" aria-describedby="gl-colors-hint" data-colors />
+        <p class="hint" id="gl-colors-hint">{s.colorsHint}</p>
+      </div>
+    </div>
+
+    <div class="gl-col">
+      <span class="label">{s.preview}</span>
+      <div class="gl-previews">
+        <figure>
+          <canvas width="300" height="300" class="gl-big" role="img" aria-label={s.guildPage} data-big></canvas>
+          <figcaption class="hint">{s.guildPage}</figcaption>
+        </figure>
+        <figure>
+          <canvas width="48" height="48" role="img" aria-label={s.lists} data-small></canvas>
+          <figcaption class="hint">{s.lists}</figcaption>
+        </figure>
+      </div>
+      <p class="hint" aria-live="polite" data-stats>{s.empty}</p>
+      <p class="error-text" role="alert" data-error></p>
+
+      <div class="field">
+        <label for="gl-code">{s.code}</label>
+        <textarea id="gl-code" class="textarea mono gl-code" readonly spellcheck="false" placeholder={s.codePlaceholder} data-code></textarea>
+      </div>
+      <div class="tool-actions">
+        <button class="btn btn-primary" type="button" disabled data-copy><Icon name="content_copy" />{s.copy}</button>
+      </div>
+    </div>
+  </div>
+
+  <section class="gl-how" aria-labelledby="gl-how-title">
+    <h2 id="gl-how-title" class="gl-how-title">{s.howTitle}</h2>
+    <ol>
+      <li set:html={rich(s.how1)} />
+      <li set:html={rich(s.how2)} />
+      <li set:html={rich(s.how3)} />
+    </ol>
+    <p class="hint" set:html={rich(s.note)} />
+  </section>
+</div>
+
+<style>
+  .gl-col { display: grid; gap: 1.25rem; align-content: start; min-width: 0; }
+  .gl-set { border: 0; padding: 0; margin: 0; display: grid; gap: 0.4rem; }
+  .gl-drop {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.5rem;
+    min-height: 150px; padding: 1.25rem; text-align: center; cursor: pointer;
+    border: 2px dashed var(--border-strong); border-radius: var(--radius); background: var(--bg-2); color: var(--text-2);
+    transition: border-color var(--dur) var(--ease-out), background var(--dur) var(--ease-out);
+  }
+  .gl-drop :global(.icon) { font-size: 2rem; color: var(--accent); }
+  .gl-drop:hover, .gl-drop.over { border-color: var(--accent); background: color-mix(in oklab, var(--accent) 8%, var(--bg-2)); }
+  input[type='range'] { width: 100%; accent-color: var(--accent); }
+  .gl-previews { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 1.25rem; }
+  .gl-previews figure { margin: 0; display: grid; gap: 0.35rem; justify-items: center; }
+  .gl-big { width: min(300px, 100%); height: auto; aspect-ratio: 1; }
+  .gl-code { min-height: 7rem; font-size: 0.8rem; word-break: break-all; }
+  .gl-how { border-top: 1px solid var(--border); padding-top: 1.25rem; }
+  .gl-how-title { font-size: 1.15rem; margin-bottom: 0.75rem; }
+  .gl-how ol { margin: 0 0 0.75rem; padding-left: 1.25rem; display: grid; gap: 0.4rem; color: var(--text-2); }
+</style>
+
+<script>
+  import { toast, format } from '../scripts/util';
+  import * as L from '../scripts/guild-logo';
+
+  const MAX_SIDE = 4096;
+  const ART = '/tools/wow-guild-logo/';
+
+  const loadArt = (name: string) => new Promise<HTMLImageElement | null>((resolve) => {
+    const img = new Image();
+    img.onload = () => resolve(img);
+    img.onerror = () => resolve(null);
+    img.src = `${ART}${name}.png`;
+  });
+
+  document.querySelectorAll<HTMLElement>('[data-tool="wow-guild-logo"]').forEach((root) => {
+    const s = JSON.parse(root.dataset.i18n!);
+    const q = <T extends HTMLElement>(sel: string) => root.querySelector<T>(sel)!;
+    const drop = q('[data-drop]'), file = q<HTMLInputElement>('[data-file]'), fileName = q('[data-file-name]');
+    const colors = q<HTMLInputElement>('[data-colors]'), colorsOut = q<HTMLOutputElement>('[data-colors-out]');
+    const big = q<HTMLCanvasElement>('[data-big]'), small = q<HTMLCanvasElement>('[data-small]');
+    const stats = q('[data-stats]'), error = q('[data-error]'), codeBox = q<HTMLTextAreaElement>('[data-code]');
+    const copyBtn = q<HTMLButtonElement>('[data-copy]');
+    const art: Record<string, HTMLImageElement | null> = {};
+    let image: { pixels: Uint8ClampedArray; w: number; h: number } | null = null;
+    let result: L.Result | null = null;
+    let code = '';
+    let run = 0;
+
+    const option = (name: string) => root.querySelector<HTMLInputElement>(`input[name="${name}"]:checked`)!.value;
+    const fail = (text: string) => { error.textContent = text; };
+
+    // The field texture in one colour: Accord tints it with the logo's edge colour.
+    function tinted(img: HTMLImageElement, rgb: L.RGB, size: number) {
+      const c = document.createElement('canvas');
+      c.width = c.height = size;
+      const g = c.getContext('2d')!;
+      g.drawImage(img, 0, 0, size, size);
+      g.globalCompositeOperation = 'source-in';
+      g.fillStyle = `rgb(${rgb.join(',')})`;
+      g.fillRect(0, 0, size, size);
+      return c;
+    }
+
+    function draw(canvas: HTMLCanvasElement, size: number, framed: boolean) {
+      const g = canvas.getContext('2d')!;
+      g.clearRect(0, 0, canvas.width, canvas.height);
+      if (art.field) {
+        const e = result ? L.edge(result.idx) : 0;
+        g.drawImage(tinted(art.field, e > 0 ? result!.palette[e - 1] : [40, 34, 54], size), 0, 0);
+      }
+      if (result) {
+        for (const [x, y, w, h, v] of L.placed(result.idx, size)) {
+          g.fillStyle = `rgb(${result.palette[v - 1].join(',')})`;
+          g.fillRect(x, y, w, h);
+        }
+      }
+      if (framed) {
+        if (art.gloss) g.drawImage(art.gloss, 0, 0, size, size);
+        if (art.frame) g.drawImage(art.frame, 0, 0, size, size);
+      }
+    }
+
+    const redraw = () => { draw(big, 300, true); draw(small, 48, false); };
+
+    function clearCode() {
+      code = '';
+      codeBox.value = '';
+      copyBtn.disabled = true;
+    }
+
+    async function convert() {
+      if (!image) { redraw(); return; }
+      const mine = ++run;
+      error.textContent = '';
+      try {
+        result = L.convert(L.sample(image.pixels, image.w, image.h, option('gl-fit') as L.Fit, option('gl-bg') as L.Background), +colors.value);
+      } catch {
+        result = null;
+        clearCode();
+        stats.textContent = '';
+        fail(s.errDetailed);
+        redraw();
+        return;
+      }
+      redraw();
+      const r = result;
+      try {
+        const c = await L.encode(r.idx, r.palette);
+        if (mine !== run) return;
+        code = c;
+        codeBox.value = c;
+        copyBtn.disabled = false;
+        let line = format(s.stats, { colors: r.colors, textures: L.rects(r.idx).length, chars: c.length });
+        if (r.simplified) line += ' ' + format(s.simplified, { max: L.MAX_RECTS });
+        stats.textContent = line;
+      } catch {
+        if (mine !== run) return;
+        clearCode();
+        stats.textContent = '';
+        fail(s.errLong);
+      }
+    }
+
+    function readImage(f: File | null | undefined) {
+      if (!f || !/^image\/(png|jpeg|webp)$/.test(f.type)) { fail(s.errType); return; }
+      const url = URL.createObjectURL(f);
+      const img = new Image();
+      img.onload = () => {
+        URL.revokeObjectURL(url);
+        const w = img.naturalWidth, h = img.naturalHeight;
+        if (!w || !h) { fail(s.errRead); return; }
+        if (w > MAX_SIDE || h > MAX_SIDE) { fail(format(s.errBig, { max: MAX_SIDE })); return; }
+        const c = document.createElement('canvas');
+        c.width = w; c.height = h;
+        const g = c.getContext('2d', { willReadFrequently: true })!;
+        g.drawImage(img, 0, 0);
+        image = { pixels: g.getImageData(0, 0, w, h).data, w, h };
+        fileName.textContent = `${f.name || s.pasted} · ${w} × ${h} px`;
+        convert();
+      };
+      img.onerror = () => { URL.revokeObjectURL(url); fail(s.errRead); };
+      img.src = url;
+    }
+
+    drop.addEventListener('click', () => file.click());
+    drop.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); file.click(); }
+    });
+    file.addEventListener('change', () => { readImage(file.files?.[0]); file.value = ''; });
+    for (const n of ['dragenter', 'dragover']) drop.addEventListener(n, (e) => { e.preventDefault(); drop.classList.add('over'); });
+    for (const n of ['dragleave', 'drop']) drop.addEventListener(n, (e) => { e.preventDefault(); drop.classList.remove('over'); });
+    drop.addEventListener('drop', (e) => readImage((e as DragEvent).dataTransfer?.files?.[0]));
+    document.addEventListener('paste', (e) => {
+      for (const item of Array.from(e.clipboardData?.items ?? [])) {
+        if (item.kind === 'file' && item.type.startsWith('image/')) { readImage(item.getAsFile()); break; }
+      }
+    });
+    root.querySelectorAll('input[name="gl-fit"], input[name="gl-bg"]').forEach((el) => el.addEventListener('change', convert));
+    colors.addEventListener('input', () => { colorsOut.value = colors.value; convert(); });
+    copyBtn.addEventListener('click', async () => {
+      if (!code) return;
+      try {
+        await navigator.clipboard.writeText(code);
+        toast(s.copied);
+        return;
+      } catch { /* clipboard blocked: select the code for Ctrl+C */ }
+      codeBox.focus();
+      codeBox.select();
+      stats.textContent = s.copyHint;
+    });
+
+    Promise.all(['emblem_field', 'emblem_gloss', 'emblem_frame'].map(loadArt)).then(([field, gloss, frame]) => {
+      Object.assign(art, { field, gloss, frame });
+      redraw();
+    });
+  });
+</script>

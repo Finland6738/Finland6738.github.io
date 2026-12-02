@@ -3,6 +3,7 @@ import DiscordAnsi from './DiscordAnsi.astro';
 import TeamBalancer from './TeamBalancer.astro';
 import LootRoll from './LootRoll.astro';
 import Aoe2Coach from './Aoe2Coach.astro';
+import WowGuildLogo from './WowGuildLogo.astro';
 import DiceRoller from './DiceRoller.astro';
 import InitiativeTracker from './InitiativeTracker.astro';
 import FantasyNames from './FantasyNames.astro';
@@ -16,6 +17,7 @@ export const toolComponents: Record<string, any> = {
   'team-balancer': TeamBalancer,
   'loot-roll': LootRoll,
   'aoe2-coach': Aoe2Coach,
+  'wow-guild-logo': WowGuildLogo,
   'dice-roller': DiceRoller,
   'initiative-tracker': InitiativeTracker,
   'fantasy-names': FantasyNames,
