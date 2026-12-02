@@ -32,19 +32,23 @@ Questo tool è il convertitore: trasforma un'immagine in quel codice, nel browse
 5. Il tool rispetta il design del sito (token di `global.css`, classi di `tools.css`, icone Material Symbols già nel
    sottoinsieme), il tema chiaro e scuro, la tastiera e i lettori di schermo, e la larghezza di un telefono.
 
-## 3. Il codice (riassunto del formato di Accord)
+## 3. Il codice (riassunto del formato 2 di Accord)
+
+Il proprietario il 2026-12-02 ha chiesto un logo **scalabile, con il massimo possibile**, il cui codice viaggia in
+Accord come **messaggio a sé** (al più 15000 caratteri), separato dal resto della sincronizzazione. Il primo formato
+(`ACL1:`, 48 × 56, 32 colori) non è mai uscito in una versione di Accord e non si legge più.
 
 | Cosa | Valore |
 | --- | --- |
-| Griglia | 48 × 56 celle sopra il riquadro dello scudo di `emblem_field.tga` (x 21–107, y 8–124 su 128) |
-| Forma | tabella `INSET` (celle vuote a sinistra e a destra di ogni riga); le celle fuori dallo scudo valgono 0 |
-| Campionamento | 6 × 6 punti per cella; *Whole image* = contenuta, *Fill the shield* = coperta e centrata; la trasparenza si mescola con nero o bianco |
-| Colori | median cut a ≤ 32 colori (2–32 scelti dall'utente); la tavolozza nell'ordine del primo uso |
-| Semplificazione | al più 640 rettangoli di un colore (corse di una riga unite con la stessa corsa sotto); oltre: despeckle, poi un colore in meno, finché basta |
-| Byte | `1, 48, 56, n`, la tavolozza (`r, g, b` × n), le corse `(indice, lunghezza ≤ 255)`, l'Adler-32 dei byte precedenti (4 byte, big-endian) |
-| Testo | zlib (RFC 1950, `CompressionStream("deflate")`), Base64, prefisso `ACL1:`, al più 4000 caratteri |
-| Liste | sotto i 64 px Accord disegna una griglia 24 × 28 (ogni blocco 2 × 2 prende l'indice più frequente, il più basso a pari merito; vuoto se meno di due celle sono nello scudo) |
-| Bordo | il campo dello scudo prende il colore più usato dalla prima e dall'ultima cella di ogni riga (il più basso a pari merito) |
+| Griglia | **scalabile**: W × altezza(W) **celle quadrate** sopra il riquadro dello scudo di `emblem_field.tga` (x 21–107, y 8–124 su 128); W da 16 a 192, altezza(W) = ⌊W · 116 / 86 + 0,5⌋ (al più **192 × 259**) |
+| Forma | tabella `ROWS`: per ognuna delle 116 righe di pixel del riquadro, i pixel tagliati per lato; la cella è dentro se il centro della sua colonna sta nella riga del suo centro; fuori vale 0 |
+| Campionamento | 4 × 4 punti per cella; *Whole image* = contenuta, *Fill the shield* = coperta, *Centered* = contenuta in un riquadro al 72 % dello scudo alzato del 5 % della sua altezza; la trasparenza si mescola con nero o bianco |
+| Colori | median cut fino a **255** colori (2–255 scelti dall'utente); la tavolozza nell'ordine del primo uso |
+| Byte | `2, W, n`, la tavolozza (`r, g, b` × n), le corse `(indice, lunghezza ≤ 255)`, l'Adler-32 dei byte precedenti (4 byte, big-endian) |
+| Testo | zlib (RFC 1950, `CompressionStream("deflate")`), Base64, prefisso `ACL2:`, al più **15000 caratteri** |
+| Semplificazione | solo per la lunghezza: un codice oltre 15000 caratteri si rifà con meno colori (× 3/4, fino a 16), poi con W − 16 e i colori chiesti, finché ci sta |
+| Disegno | Accord disegna al più **una cella per pixel fisico** dello scudo (la griglia si ricampiona: ogni cella prende quella sotto il suo centro) e al più **3000 texture** (oltre, la griglia si stringe del 15 % alla volta), agganciato ai pixel; l'anteprima del tool fa lo stesso (`level`, `placed`) |
+| Bordo | il campo dello scudo prende il colore più usato dalla prima e dall'ultima cella dentro lo scudo di ogni riga (il più basso a pari merito) |
 
 Il codice contiene solo colori di pixel: niente che possa essere eseguito.
 
@@ -55,19 +59,22 @@ Il tool si chiama **Crea emblema gilda** (*Create guild emblem*), sta nella cate
 1. **Immagine**: zona in cui trascinare un file, clic o tastiera (Invio, Spazio) per sceglierlo, oppure incolla
    (Ctrl+V). PNG, JPG o WebP, al più 4096 px per lato. Messaggi chiari per un formato sbagliato, un'immagine illeggibile
    o troppo grande.
-2. **Adattamento**: *Whole image* (predefinito), *Fill the shield* o *Centered* (l'immagine intera in un riquadro al 72% dello scudo, alzato del 5% della sua altezza perché lo scudo si stringe in basso; è solo un modo di campionare, il formato del codice non cambia); zone trasparenti **nere** (predefinito) o
-   **bianche**; cursore dei colori 2–32 (predefinito 32), con il numero accanto.
-3. **Anteprima**: lo scudo come lo disegna Accord, sulla pagina della gilda (300 px, con lucentezza e cornice metallica)
-   e nelle liste (48 px, senza cornice), disegnato con gli stessi rettangoli (`placed`) che usa l'addon. Le immagini
-   dello scudo sono in `public/tools/wow-guild-logo/` (`emblem_field.png`, `emblem_gloss.png`, `emblem_frame.png`, dalle
-   texture di Accord, GPL-3.0). Sotto: colori, texture, caratteri, e un avviso se l'immagine è stata semplificata.
+2. **Adattamento**: *Whole image* (predefinito), *Fill the shield* o *Centered*; zone trasparenti **nere**
+   (predefinito) o **bianche**; cursore del **dettaglio** 16–192 a passi di 8 (predefinito 192, mostra W × altezza) e
+   dei **colori** 2–255 (predefinito 255). I cursori convertono di nuovo quando si fermano (250 ms); una conversione
+   vecchia si ferma quando ne parte una nuova.
+3. **Anteprima**: lo scudo come lo disegna Accord, con gli stessi rettangoli (`placed`) e la stessa griglia per pixel
+   (`level`): la pagina della gilda **ingrandita** (150 unità a 2 pixel per unità, come uno schermo grande), la pagina
+   della gilda **alla misura vera** (150 px) e una riga delle **liste** (28 px, senza cornice), tutte alla densità di
+   pixel dello schermo. Le immagini dello scudo sono in `public/tools/wow-guild-logo/` (`emblem_field.png`,
+   `emblem_gloss.png`, `emblem_frame.png`, dalle texture di Accord, GPL-3.0). Sotto: pixel, colori, caratteri, e un
+   avviso se l'immagine è stata semplificata per stare nei 15000 caratteri.
 4. **Codice**: area di testo in sola lettura e pulsante *Copia* (con il toast del sito); se la clipboard è bloccata,
    il testo viene selezionato per Ctrl+C.
 5. **Come usarlo in Accord**: tre passi (dove incollare, *Save logo*, chi lo vede e *Remove logo*), la nota
    sull'impostazione *Show custom guild logos* e "usa solo immagini che hai il diritto di usare".
 
-Errori: immagine troppo dettagliata anche con 2 colori ("prova un'immagine più semplice"); codice oltre 4000 caratteri
-("prova meno colori").
+Errore: un'immagine che non sta nei 15000 caratteri nemmeno a 16 celle e 16 colori ("prova un'immagine più semplice").
 
 ## 5. File
 
@@ -82,12 +89,13 @@ Errori: immagine troppo dettagliata anche con 2 colori ("prova un'immagine più 
 
 ## 6. Verifica
 
-- `npm run logo:check`: rifà con `guild-logo.ts` le quattro immagini di prova di Accord (`star_black`, `star_white`,
-  `photo`, `photo_few`, generate dal codice come in `tools/logo_code.py fixtures`) e confronta le celle e la tavolozza
-  con quelle scritte dal riferimento Python (`scripts/fixtures/guild-logo.json`, copiate da
+- `npm run logo:check`: rifà con `guild-logo.ts` le sei immagini di prova di Accord (`star_black`, `star_white`,
+  `photo`, `photo_few`, `star_center`, `photo_max` fino a 192 × 259 e 255 colori, generate dal codice come in
+  `tools/logo_code.py fixtures`) e confronta larghezza, ogni cella, tavolozza, rettangoli e bordo con quelli scritti dal
+  riferimento Python (`scripts/fixtures/guild-logo.json`, copiate da
   `Tests/fixtures/logo_codes.lua` di Accord). Poi decodifica il proprio codice (zlib, Adler-32, corse) e controlla che
   ridia le stesse celle. Quando Accord cambia le fixture, si ricopiano qui.
 - `npm run check`, `npm run i18n:check`, `npm run build`.
-- A mano nel browser: un'immagine con trasparenza, una foto, il cursore dei colori, copia, tema chiaro, telefono.
+- A mano nel browser: un'immagine con trasparenza, una foto, i cursori del dettaglio e dei colori, copia, tema chiaro, telefono.
 - Il codice copiato dal sito deve passare il decodificatore di Accord (`python -X utf8 tools/logo_code.py decode`
   nel repository di Accord).

@@ -38,8 +38,14 @@ const rich = (t: string) => esc(t).replace(/\*([^*]+)\*/g, '<em>$1</em>');
       </fieldset>
 
       <div class="field">
-        <label for="gl-colors">{s.colors}: <output for="gl-colors" data-colors-out>32</output></label>
-        <input id="gl-colors" type="range" min="2" max="32" value="32" aria-describedby="gl-colors-hint" data-colors />
+        <label for="gl-detail">{s.detail}: <output for="gl-detail" data-detail-out>192 × 259</output></label>
+        <input id="gl-detail" type="range" min="16" max="192" step="8" value="192" aria-describedby="gl-detail-hint" data-detail />
+        <p class="hint" id="gl-detail-hint">{s.detailHint}</p>
+      </div>
+
+      <div class="field">
+        <label for="gl-colors">{s.colors}: <output for="gl-colors" data-colors-out>255</output></label>
+        <input id="gl-colors" type="range" min="2" max="255" value="255" aria-describedby="gl-colors-hint" data-colors />
         <p class="hint" id="gl-colors-hint">{s.colorsHint}</p>
       </div>
     </div>
@@ -48,11 +54,15 @@ const rich = (t: string) => esc(t).replace(/\*([^*]+)\*/g, '<em>$1</em>');
       <span class="label">{s.preview}</span>
       <div class="gl-previews">
         <figure>
-          <canvas width="300" height="300" class="gl-big" role="img" aria-label={s.guildPage} data-big></canvas>
+          <canvas class="gl-big" role="img" aria-label={s.zoom} data-big></canvas>
+          <figcaption class="hint">{s.zoom}</figcaption>
+        </figure>
+        <figure>
+          <canvas class="gl-page" role="img" aria-label={s.guildPage} data-page></canvas>
           <figcaption class="hint">{s.guildPage}</figcaption>
         </figure>
         <figure>
-          <canvas width="48" height="48" role="img" aria-label={s.lists} data-small></canvas>
+          <canvas class="gl-list" role="img" aria-label={s.lists} data-small></canvas>
           <figcaption class="hint">{s.lists}</figcaption>
         </figure>
       </div>
@@ -94,7 +104,9 @@ const rich = (t: string) => esc(t).replace(/\*([^*]+)\*/g, '<em>$1</em>');
   input[type='range'] { width: 100%; accent-color: var(--accent); }
   .gl-previews { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 1.25rem; }
   .gl-previews figure { margin: 0; display: grid; gap: 0.35rem; justify-items: center; }
-  .gl-big { width: min(300px, 100%); height: auto; aspect-ratio: 1; }
+  .gl-big { width: 300px; max-width: 100%; height: auto; aspect-ratio: 1; }
+  .gl-page { width: 150px; height: 150px; }
+  .gl-list { width: 28px; height: 28px; }
   .gl-code { min-height: 7rem; font-size: 0.8rem; word-break: break-all; }
   .gl-how { border-top: 1px solid var(--border); padding-top: 1.25rem; }
   .gl-how-title { font-size: 1.15rem; margin-bottom: 0.75rem; }
@@ -107,6 +119,8 @@ const rich = (t: string) => esc(t).replace(/\*([^*]+)\*/g, '<em>$1</em>');
 
   const MAX_SIDE = 4096;
   const ART = '/tools/wow-guild-logo/';
+  /** The emblem sizes of Accord: the guild page (150) and a list row (28), in UI units. */
+  const PAGE = 150, LIST = 28;
 
   const loadArt = (name: string) => new Promise<HTMLImageElement | null>((resolve) => {
     const img = new Image();
@@ -119,54 +133,63 @@ const rich = (t: string) => esc(t).replace(/\*([^*]+)\*/g, '<em>$1</em>');
     const s = JSON.parse(root.dataset.i18n!);
     const q = <T extends HTMLElement>(sel: string) => root.querySelector<T>(sel)!;
     const drop = q('[data-drop]'), file = q<HTMLInputElement>('[data-file]'), fileName = q('[data-file-name]');
+    const detail = q<HTMLInputElement>('[data-detail]'), detailOut = q<HTMLOutputElement>('[data-detail-out]');
     const colors = q<HTMLInputElement>('[data-colors]'), colorsOut = q<HTMLOutputElement>('[data-colors-out]');
-    const big = q<HTMLCanvasElement>('[data-big]'), small = q<HTMLCanvasElement>('[data-small]');
+    const big = q<HTMLCanvasElement>('[data-big]'), page = q<HTMLCanvasElement>('[data-page]');
+    const small = q<HTMLCanvasElement>('[data-small]');
     const stats = q('[data-stats]'), error = q('[data-error]'), codeBox = q<HTMLTextAreaElement>('[data-code]');
     const copyBtn = q<HTMLButtonElement>('[data-copy]');
     const art: Record<string, HTMLImageElement | null> = {};
     let image: { pixels: Uint8ClampedArray; w: number; h: number } | null = null;
     let result: L.Result | null = null;
-    let code = '';
     let run = 0;
+    let timer = 0;
 
     const option = (name: string) => root.querySelector<HTMLInputElement>(`input[name="${name}"]:checked`)!.value;
     const fail = (text: string) => { error.textContent = text; };
 
     // The field texture in one colour: Accord tints it with the logo's edge colour.
-    function tinted(img: HTMLImageElement, rgb: L.RGB, size: number) {
+    function tinted(img: HTMLImageElement, rgb: L.RGB, px: number) {
       const c = document.createElement('canvas');
-      c.width = c.height = size;
+      c.width = c.height = px;
       const g = c.getContext('2d')!;
-      g.drawImage(img, 0, 0, size, size);
+      g.drawImage(img, 0, 0, px, px);
       g.globalCompositeOperation = 'source-in';
       g.fillStyle = `rgb(${rgb.join(',')})`;
-      g.fillRect(0, 0, size, size);
+      g.fillRect(0, 0, px, px);
       return c;
     }
 
-    function draw(canvas: HTMLCanvasElement, size: number, framed: boolean) {
+    // An emblem `size` UI units square on a screen of `scale` pixels a unit, as Accord draws it (GuildLogo.Placed).
+    function draw(canvas: HTMLCanvasElement, size: number, scale: number, framed: boolean) {
+      const px = Math.round(size * scale);
+      if (canvas.width !== px || canvas.height !== px) { canvas.width = px; canvas.height = px; }
       const g = canvas.getContext('2d')!;
-      g.clearRect(0, 0, canvas.width, canvas.height);
+      g.clearRect(0, 0, px, px);
       if (art.field) {
         const e = result ? L.edge(result.idx) : 0;
-        g.drawImage(tinted(art.field, e > 0 ? result!.palette[e - 1] : [40, 34, 54], size), 0, 0);
+        g.drawImage(tinted(art.field, e > 0 ? result!.palette[e - 1] : [40, 34, 54], px), 0, 0);
       }
       if (result) {
-        for (const [x, y, w, h, v] of L.placed(result.idx, size)) {
+        for (const [x, y, w, h, v] of L.placed(result.idx, size, scale)) {
           g.fillStyle = `rgb(${result.palette[v - 1].join(',')})`;
           g.fillRect(x, y, w, h);
         }
       }
       if (framed) {
-        if (art.gloss) g.drawImage(art.gloss, 0, 0, size, size);
-        if (art.frame) g.drawImage(art.frame, 0, 0, size, size);
+        if (art.gloss) g.drawImage(art.gloss, 0, 0, px, px);
+        if (art.frame) g.drawImage(art.frame, 0, 0, px, px);
       }
     }
 
-    const redraw = () => { draw(big, 300, true); draw(small, 48, false); };
+    function redraw() {
+      const dpr = Math.max(1, window.devicePixelRatio || 1);
+      draw(big, PAGE, 2 * dpr, true);
+      draw(page, PAGE, dpr, true);
+      draw(small, LIST, dpr, false);
+    }
 
     function clearCode() {
-      code = '';
       codeBox.value = '';
       copyBtn.disabled = true;
     }
@@ -175,33 +198,32 @@ const rich = (t: string) => esc(t).replace(/\*([^*]+)\*/g, '<em>$1</em>');
       if (!image) { redraw(); return; }
       const mine = ++run;
       error.textContent = '';
+      stats.textContent = s.busy;
+      copyBtn.disabled = true;
       try {
-        result = L.convert(L.sample(image.pixels, image.w, image.h, option('gl-fit') as L.Fit, option('gl-bg') as L.Background), +colors.value);
+        const r = await L.convert(image.pixels, image.w, image.h, option('gl-fit') as L.Fit, option('gl-bg') as L.Background,
+          +detail.value, +colors.value, () => mine !== run);
+        if (!r || mine !== run) return;
+        result = r;
+        codeBox.value = r.code;
+        copyBtn.disabled = false;
+        let line = format(s.stats, { w: r.width, h: L.height(r.width), colors: r.colors, chars: r.code.length });
+        if (r.simplified) line += ' ' + format(s.simplified, { max: L.MAX_CODE });
+        stats.textContent = line;
       } catch {
+        if (mine !== run) return;
         result = null;
         clearCode();
         stats.textContent = '';
         fail(s.errDetailed);
-        redraw();
-        return;
       }
       redraw();
-      const r = result;
-      try {
-        const c = await L.encode(r.idx, r.palette);
-        if (mine !== run) return;
-        code = c;
-        codeBox.value = c;
-        copyBtn.disabled = false;
-        let line = format(s.stats, { colors: r.colors, textures: L.rects(r.idx).length, chars: c.length });
-        if (r.simplified) line += ' ' + format(s.simplified, { max: L.MAX_RECTS });
-        stats.textContent = line;
-      } catch {
-        if (mine !== run) return;
-        clearCode();
-        stats.textContent = '';
-        fail(s.errLong);
-      }
+    }
+
+    // The sliders convert again once they stop moving.
+    function soon() {
+      clearTimeout(timer);
+      timer = window.setTimeout(convert, 250);
     }
 
     function readImage(f: File | null | undefined) {
@@ -239,8 +261,10 @@ const rich = (t: string) => esc(t).replace(/\*([^*]+)\*/g, '<em>$1</em>');
       }
     });
     root.querySelectorAll('input[name="gl-fit"], input[name="gl-bg"]').forEach((el) => el.addEventListener('change', convert));
-    colors.addEventListener('input', () => { colorsOut.value = colors.value; convert(); });
+    detail.addEventListener('input', () => { detailOut.value = `${detail.value} × ${L.height(+detail.value)}`; soon(); });
+    colors.addEventListener('input', () => { colorsOut.value = colors.value; soon(); });
     copyBtn.addEventListener('click', async () => {
+      const code = codeBox.value;
       if (!code) return;
       try {
         await navigator.clipboard.writeText(code);
@@ -251,10 +275,12 @@ const rich = (t: string) => esc(t).replace(/\*([^*]+)\*/g, '<em>$1</em>');
       codeBox.select();
       stats.textContent = s.copyHint;
     });
+    matchMedia('(resolution: 1dppx)').addEventListener?.('change', redraw);
 
     Promise.all(['emblem_field', 'emblem_gloss', 'emblem_frame'].map(loadArt)).then(([field, gloss, frame]) => {
       Object.assign(art, { field, gloss, frame });
       redraw();
     });
+    redraw();
   });
 </script>

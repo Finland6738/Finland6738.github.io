@@ -1,11 +1,10 @@
-// Cross-check of the guild logo converter (docs/specs/wow-guild-logo.md, section 6): makes Accord's four test images
-// again with src/scripts/guild-logo.ts and compares cells, palette, rectangles and edge with the codes written by
+// Cross-check of the guild emblem tool (docs/specs/wow-guild-logo.md, section 6): makes Accord's test images again with
+// src/scripts/guild-logo.ts and compares width, palette, every cell, rectangles and edge with the codes written by
 // Accord's reference encoder (tools/logo_code.py), then decodes its own code. Exit code 1 on any difference.
 import { readFileSync } from 'node:fs';
 import * as L from '../src/scripts/guild-logo.ts';
 
 const fixtures = JSON.parse(readFileSync(new URL('./fixtures/guild-logo.json', import.meta.url), 'utf8'));
-const ALPHABET = '0123456789abcdefghijklmnopqrstuvw';
 
 // The same pictures as sample_star and sample_photo in tools/logo_code.py.
 function star(size = 128) {
@@ -40,25 +39,28 @@ function photo(w = 160, h = 120) {
 }
 
 const hex = (c) => c.map((v) => v.toString(16).padStart(2, '0')).join('').toUpperCase();
-const cellsOf = (idx) => idx.map((row) => row.map((v) => ALPHABET[v]).join('')).join('');
+const same = (a, b) => a.length === b.length && a.every((row, y) => row.length === b[y].length && row.every((v, x) => v === b[y][x]));
 let bad = 0;
 const check = (name, what, ok) => { if (!ok) { bad++; console.log(`  ${name}: ${what} differs`); } };
+const made = { star: star(), photo: photo() };
 
 for (const f of fixtures.samples) {
-  const [px, w, h] = f.name.startsWith('star') ? star() : photo();
-  const r = L.convert(L.sample(px, w, h, f.fit, f.bg), f.ask);
-  check(f.name, 'cells', cellsOf(r.idx) === f.cells);
+  const [px, w, h] = made[f.name.startsWith('star') ? 'star' : 'photo'];
+  const ref = await L.decode(f.code);
+  const r = await L.convert(px, w, h, f.fit, f.bg, f.ask, f.askColors);
+  check(f.name, 'width', r.width === f.width);
+  check(f.name, 'cells', same(r.idx, ref.idx));
   check(f.name, 'palette', r.palette.map(hex).join() === f.palette.join());
   check(f.name, 'colors', r.colors === f.colors);
   check(f.name, 'simplified', r.simplified === f.simplified);
   check(f.name, 'rectangles', L.rects(r.idx).length === f.rects);
   check(f.name, 'edge', L.edge(r.idx) === f.edge);
-  const code = await L.encode(r.idx, r.palette);
-  const back = await L.decode(code);
-  check(f.name, 'own code round trip', cellsOf(back.idx) === f.cells && back.palette.map(hex).join() === f.palette.join());
-  const ref = await L.decode(f.code);
-  check(f.name, 'reference code', cellsOf(ref.idx) === f.cells);
-  console.log(`${f.name}: ${r.colors} colours, ${L.rects(r.idx).length} rectangles, ${code.length} characters (reference ${f.code.length})`);
+  check(f.name, 'cells checksum', L.adler32(r.idx.flat()) === f.cells);
+  const back = await L.decode(r.code);
+  check(f.name, 'own code round trip', same(back.idx, r.idx) && back.palette.map(hex).join() === f.palette.join());
+  const drawn = L.placed(r.idx, 150, 1).length;
+  console.log(`${f.name}: ${r.width}x${L.height(r.width)}, ${r.colors} colours, ${L.rects(r.idx).length} rectangles `
+    + `(${drawn} drawn at 150 px), ${r.code.length} characters (reference ${f.code.length})`);
 }
 
 console.log(bad ? `${bad} difference(s)` : 'all equal to the reference');
